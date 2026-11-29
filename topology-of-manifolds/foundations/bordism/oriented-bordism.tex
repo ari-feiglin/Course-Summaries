@@ -1,0 +1,212 @@
+\subsection{Oriented Bordism}
+
+\subsubsection{Orientations and orientation bundles}
+
+If $V$ is a vector space, let $\B(V)$ be the set of all bases of $V$.
+If $n=\dim V$ then we identify $\B(V)$ with the space of all linear isomorphisms $b\colon\bR^n\to V$.
+Note that $\gl_n(\bR)$ acts freely and transitively on $\B(V)$ by composition: $(b,g)\mapsto b\circ g$.
+For a fixed $b\in\B(V)$ this defines an isomorphism between $\B(V)\cong\gl_n(\bR)$ which we can then use to topologize $\B(V)$.
+Fixing a different base results in the same topology.
+
+Because $\gl_n(\bR)$ has two connected components, so too does $\B(V)$.
+Clearly an orientation of $V$ is the same as a choice of a connected component of $\B(V)$.
+
+Define
+$$ \Det V = \set{\epsilon\colon\B(V)\to\bR}[\epsilon(b\circ g)=\det(g)^{-1}\epsilon(b)\text{ for all $b\in\B(V)$ and $g\in\gl_n(\bR)$}] , $$
+the {\emphcolor determinant line} of $V$.
+
+Note that $\Det V$ is a vector space, furthermore it is naturally isomorphic to $\bigwedge^nV$.
+Indeed, let $b=(v_1,\dots,v_n)$ be any basis of $V$, then define
+$$ \Phi\colon\Det V \to \bigwedge^nV,\qquad \Phi(\epsilon) = \epsilon(b)v_1\wedge\cdots\wedge v_n . $$
+If we take another basis $b'=(v'_1,\dots,v'_n)$ then the resulting map $\Phi'$ maps $e$ to
+$$ \Phi'(\epsilon) = \epsilon(b')v'_1\wedge\cdots\wedge v'_n = \epsilon(b\circ g)(gv_1)\wedge\cdots(gv_n) = \epsilon(b)v_1\wedge\cdots\wedge v_n = \Phi(\epsilon) $$
+where $g\in\gl_n(\bR)$ maps $b$ to $b'$.
+Thus $\Phi$ is independent of choice of $b$; this gives a natural isomorphism.
+
+Furthermore an element $\epsilon\in\Det(V)$ is determined by its value on any base $b$, as $\gl_n(\bR)$ acts transitively.
+Thus there is an obvious map $\B(V)\to\Det(V)-0$ mapping $b\in\B(V)$ to $\epsilon_b(b)=1$.
+This $\epsilon_b$ is called the {\emphcolor determinant} of $b$.
+This is a surjective map, and forms a bijection of the connected components: if $b,b'$ are in the same connected component then
+$b'=b\circ g$ for $\det(g)>0$ and so $\epsilon_b(b')=\det(g)^{-1}$ so that $\epsilon_b=\det(g)^{-1}\epsilon_{b'}$ is a positive scalar multiple,
+so that they lie in the same connected component.
+Thus a choice of orientation of $V$ is the same as a choice of connected component of $\Det V-0$.
+
+If $b\colon\bR^n\to V$ is an arbitrary linear map, then define $\epsilon(b)=0$ for $\epsilon\in\Det V$.
+Note that the transformation law $\epsilon(b\circ g)=\det g^{-1}\epsilon(b)$ still holds.
+
+If $T\colon V\to W$ is a linear map where $n=\dim V=\dim W$ then this defines a linear map $\det T\colon\Det V\to\Det W$.
+We can see this via the natural isomorphism $\Det V\cong\bigwedge^nV$:
+$$ \det T = \Det V \cong \bigwedge^nV \xtos{\bigwedge^nT} \bigwedge^nW \cong \Det W . $$
+Or we can construct this directly:
+$$ \det T(\epsilon)(b) = \epsilon(T\circ b) , $$
+where $T\circ b\colon\bR^n\to W$ is a linear map.
+Note that this is nonzero (and thus invertible) iff $T$ is: if $T$ is not invertible then $T\circ b$ is never invertible.
+
+Let us define
+$$ \o(V) = \set{\epsilon\colon\B(V)\to\set{\pm1}}[\epsilon(b\circ g)=\sgn(\det g^{-1})\epsilon(b)\text{ for all $b\in\B(V)$ and $g\in\gl_n(\bR)$}] . $$
+Thus we see that an orientation of $V$ is a point of $\o(V)$.
+
+\blemm[name={sesdet}]
+
+    Suppose there is a short exact sequence of vector spaces
+    $$ 0 \to V'\xtos i V\xtos jV''\to0 , $$
+    then this induces an isomorphism
+    $$ \Det V''\otimes\Det V' \to \Det V . $$
+
+\elemm
+
+\bproof
+
+    Let $b'\in\B(V')$ be a basis, which we can then extend $i\circ b'$ to a basis $b\in\B(V)$, and then $b''\in\B(V'')$ is obtained from $j\circ b$ and omitting the zero
+    vectors.
+    Now define
+    $$ \Det V''\otimes\Det V'\to\Det V,\qquad \epsilon''\otimes\epsilon'\mapsto\epsilon $$
+    where
+    $$ \epsilon(b) = \epsilon''(b'')\cdot\epsilon'(b') . $$
+    This is clearly a bilinear map and thus well-defined from the tensor product.
+    Furthermore it is nonzero and since both sides are one-dimensional, an isomorphism.
+
+    Now let $b'_0\in\B(V')$ be another basis, which is then somehow extended to $b_0\in\B(V)$, and $b''_0\in\B(V'')$ is obtained from dropping the zeroes in $jb$.
+    Let $\epsilon_0$ be the image of $\epsilon''\otimes\epsilon'$ here: $\epsilon_0(b_0)=\epsilon''(b''_0)\epsilon'(b'_0)$.
+    Then $b'=b'_0\circ g'$ and $b''=b''_0\circ g''$ for some $g'\in\gl_{n'}(\bR)$ and $g''\in\gl_{n''}(\bR)$ for $n'=\dim V'$ and $n''=\dim V''$.
+    Then we see that $b=b_0\circ g$ for $g=g'\oplus g''$ and thus
+    $$ \epsilon_0(b) = \det(g)^{-1}\epsilon_0(b_0) = \det(g')^{-1}\det(g'')^{-1}\epsilon''(b''_0)\epsilon'(b'_0) = \epsilon''(b'')\epsilon'(b') = \epsilon(b) $$
+    so that $\epsilon_0=\epsilon$.
+    So we see that this isomorphism is independent on choice of $b',b,b''$.
+    \qed
+
+\eproof
+
+If $E\to M$ is a vector bundle, define $\o(E)$ to be the fiber bundle whose fibers are $\o(E)_p=\o(E_p)$.
+If $\Phi\colon E|_U\to U\times\bR^n$ is a local trivialization of $E$, define
+$$ \tilde\Phi\colon\o(E)|_U \to U\times\set{\pm1},\qquad \tilde\Phi(p,\epsilon) = (p,\epsilon(\Phi_p^{-1})) , $$
+where $\Phi_p\colon E_p\to\bR^n$ is the fiber of the trivialization.
+This is a bijection as $\tilde\Phi$ has an explicit inverse:
+$$ \tilde\Phi^{-1}(p,\sigma) = \epsilon\in\o(E_p) \quad\text{where}\quad \epsilon(\Phi_p^{-1}) = \sigma . $$
+If $\Phi_i,\Phi_j$ are two local trivializations of $E$, then
+$$ \tilde\Phi_j\circ\tilde\Phi_i^{-1}(p,\sigma) = (p,\epsilon(\Phi_{j,p}^{-1})) = (p,\epsilon(\Phi_{i,p}^{-1}\circ g_{ij}^{-1})) = (p,\sgn\det(g_{ij}(p))\sigma) , $$
+where $g_{ij}$ is the transition function between the trivializations.
+Because $g_{ij}$ is by assumption smooth, these local trivializations of $\o(E)$ are smoothly compatible.
+This turns $\o(E)$ into a fiber bundle with fiber $\set{\pm1}$.
+
+\bdefn
+
+    Let $E\to M$ be a vector bundle.
+    Then the fiber bundle $\o(E)\to M$ is called the {\emphcolor orientation double cover} associated to $E$.
+    In the case that $E=TM$, this is just the {\emphcolor orientation double cover} of $M$.
+
+\edefn
+
+We easily see that an orientation of $E\to M$ is just a section of $\o(E)\to M$.
+Thus an orientation of $M$ is a section of $\o(TM)\to M$.
+
+Similarly we may define the {\emphcolor determinant line bundle} $\Det E\to M$ associated to a vector bundle $E\to M$.
+Again pointwise
+$$ \Det E = \coprod_{p\in M}\Det(E_p) . $$
+And to a trivialization $\Phi\colon E|_U\to U\times\bR^n$ of $E$ we define a trivialization of $\Det E$,
+$$ \tilde\Phi\colon(\Det E)|_U \to U\times\bR,\qquad \tilde\Phi(p,\epsilon) = (p,\epsilon(\Phi_p^{-1})) . $$
+The same computation as above shows that these form a vector bundle of $M$.
+Note that we could also have just used the natural isomorphism
+$$ \Det(E) \cong \bigwedge^n E . $$
+Then an orientation of $E$ is seen to be a nonzero section of $\Det E\to M$.
+
+Recall that if $M$ is oriented, then there is a canonical orientation of its boundary $\partial M$.
+We take the convention that a boundary chart is locally diffeomorphic to an open subset of $\bH^n=\set{\bar x\in\bR^n}[x_n=0]$.
+Then for $p\in\partial M$, let $(U,(x^i))$ be a boundary chart centered around $p$.
+Then
+$$ T_p\partial M = \set{\sum_ia^i\partial_i}[a_n=0] , $$
+and for $v=\sum_ia^i\partial_i\in T_pM$ we say it is
+\benum
+    \item {\emphcolor inward-pointing} if $a^n>0$,
+    \item {\emphcolor outward-pointing} if $a^n<0$.
+\eenum
+It is easy to see that being inward/outward-pointing is intrinsic to $v$ and independent on choice of boundary chart.
+Being inward pointing is equivalent to there being a smooth curve $\gamma\colon[0,\epsilon)\to M$ such that $\gamma(0)=p$ and $\gamma'(0)=v$.
+And being outward pointing is equivalent to the curve being defined $(-\epsilon,0]\to M$.
+
+It can be seen via a partition of unity that there always exists an outward-pointing vector field on $M$.
+That is, a vector field $N$ such that $N_p$ is outward pointing for all $p\in\partial M$.
+If $\omega$ is an orientation form on $M$ (so $v_1,\dots,v_n\in T_pM$ are positively oriented iff $\omega(v_1,\dots,v_n)>0$), then we define an orientation
+form on $\partial M$ by $\iota(N)\omega$.
+That is, $v_1,\dots,v_{n-1}\in T_p\partial M$ are positively oriented iff $N_p,v_1,\dots,v_{n-1}\in T_pM$ is.
+
+This is the {\emphcolor Stokes' orientation}, and is the orientation necessary for Stokes' theorem to hold.
+
+\subsubsection{Oriented bordism}
+
+\bdefn
+
+    Let $Y_0,Y_1$ be oriented closed manifolds.
+    An {\emphcolor oriented bordism} from $Y_0$ to $Y_1$ is triple $(X,\theta_0,\theta_1)$ where $X$ is an oriented $(n+1)$-manifold and
+    $$ \displaylines{
+        \theta_0\colon[0,+1)\times Y_0\to X\cr
+        \theta_1\colon(-1,0]\times Y_1\to X
+    } $$
+    are smooth orientation-preserving embeddings, such that the boundary of $X$ decomposes as
+    $$ \partial X = \partial(X)_0 \sqcup \partial(X)_1 \qquad\text{where}\qquad \partial(X)_i = \theta_i(Y_i) , $$
+    where $\partial(X)_i$ are open in $\partial X$.
+
+\edefn
+
+Here we must discuss the orientations of $[0,+1)$ and $(-1,0]$, and the orientation of a product of manifolds.
+By \refmath[lemma]{sesdet},
+$$ \Det(T(M\times N)) \cong \Det(TM\oplus TN) \cong \Det(TM)\otimes\Det(TN) , $$
+so nonzero sections $M\to\Det(TM)$ and $N\to\Det(TN)$ form a nonzero section $M\times N\to\Det(TM)\otimes\Det(TN)\cong\Det(T(M\times N))$.
+Explicitly, following the proof of \refmath[lemma]{sesdet}, if $v_1,\dots,v_m\in T_pM$ is oriented and $u_1,\dots,u_n\in T_qN$ is as well,
+then $(v_1,\dots,v_m,u_1,\dots,u_n)\in T_{(p,q)}(M\times N)$ is oriented.
+
+The intervals $[0,+1)$ and $(-1,0]$ are oriented from left-to-right.
+That is, the orientation is induced from the standard orientation on $\bR$.
+Now, the boundaries of these intervals are both $\set0$.
+In the case of $[0,+1)$, the boundary orientation on $\set0$ is $-1$.
+This is because $-\partial t$ is an outward-pointing vector field on $[0,+1)$, and points in the opposite direction to the orientation.
+
+On $(-1,0]$, the boundary orientation on $\set0$ is $+1$.
+This is because by convention we must use the diffeomorphism $(-1,0]\cong[0,+1)$ to form a boundary chart.
+This induces the chart $-\partial t$ on $(-1,0]$, which is opposite to the orientation chart.
+Thus the orientation chart is positively-oriented, and so $0$ has orientation $+1$.
+
+Thus the orientation of $\partial(X)_0$ is $-Y_0$ (the opposite orientation of $Y_0$), and the orientation of $\partial(X)_1$ is $Y_1$.
+So we see with the appropriate collar neighborhood theorem, that we may simplify the definition of an oriented bordism.
+
+\bprop
+
+    An oriented bordism from $Y_0$ to $Y_1$ is equivalently an oriented $(n+1)$-manifold $X$ such that
+    $$ \partial X \cong (-Y_0)\amalg(Y_1) $$
+    where $-Y$ is the opposite orientation of $Y$.
+
+\eprop
+
+If $(X,\theta_0,\theta_1)$ is a bordism from $Y_0\to Y_1$ then the dual bordism $(X^\vee,\theta_0^\vee,\theta_1^\vee)$ must be defined with a bit more care.
+Here we define
+$$ \displaylines{
+    \theta_0^\vee\colon[0,+1)\times Y_1\to X,\qquad \theta_0^\vee(t,y_1) = \theta_1(-t,y_1),\cr
+    \theta_1^\vee\colon(-1,0]\times Y_0\to X,\qquad \theta_1^\vee(t,y_0) = \theta_0(-t,y_0),
+} $$
+but this reverses orientation.
+Thus we must define $X^\vee=-X$ (we reverse $X$'s orientation).
+So oriented bordism is symmetric.
+
+If we do not reverse $X$'s orientation then this defines a bordism $-Y_1\to-Y_0$.
+Thus we see that if $Y_0$ and $Y_1$ are bordant, then so too are $-Y_0$ and $-Y_1$.
+
+Following the same result above, we see that oriented bordism is an equivalence relation.
+
+\blemm
+
+    Oriented bordism is an equivalence relation which is coarser than diffeomorphism.
+
+\elemm
+
+As before disjoint unions and products preserve oriented bordism.
+
+\blemm
+
+    Let $\Omega_n^\so$ be the collection of oriented bordism classes.
+    This forms an Abelian group whose identity is $\emptyset$, addition is disjoint union, and inversion is given by taking the reverse orientation.
+    If we define
+    $$ \Omega_\bul^\so = \bigoplus_n\Omega_n^\so , $$
+    this defines a graded ring whose multiplication is given by the direct product, and whose identity is the one-point space (which is positively oriented).
+
+\elemm
+

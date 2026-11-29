@@ -1,0 +1,160 @@
+\subsection{Bordism}
+
+\bnote
+
+    By a {\emphcolor closed} manifold we mean a compact manifold without boundary.
+
+\enote
+
+\bdefn
+
+    Let $Y_0,Y_1$ be closed $n$-manifolds.
+    A {\emphcolor bordism} from $Y_0$ to $Y_1$ is a tuple $(X,\theta_0,\theta_1)$ where $X$ is an $(n+1)$-manifold and
+    $$ \displaylines{
+        \theta_0\colon[0,+1)\times Y_0\to X\cr
+        \theta_1\colon(-1,0]\times Y_1\to X
+    } $$
+    are smooth embeddings, such that the boundary of $X$ decomposes as
+    $$ \partial X = \partial(X)_0 \sqcup \partial(X)_1 \qquad\text{where}\qquad \partial(X)_i = \theta_i(Y_i) , $$
+    where $\partial(X)_i$ are open in $\partial X$.
+
+\edefn
+
+Note that $\partial(X)_i$ are open in $\partial X$ by assumption as $\dim Y_i=\dim\partial X$ and $\theta_i$ are embeddings.
+Further because $[0,+1)$ and $(-1,0]$ are diffeomorphic, there is no real distinction between a bordism from $Y_0$ to $Y_1$ and one from $Y_1$ to $Y_0$.
+
+So if $(X,\theta_0,\theta_1)$ is a bordism $Y_0\to Y_1$, we define its {\emphcolor dual bordism} $(X^\vee,\theta_0^\vee,\theta_1^\vee)$ from $Y_1$ to $Y_0$ by
+$$ X^\vee = X,\qquad \theta_0^\vee(t,y_1) = \theta_1(-t,y_0),\qquad \theta_1^\vee(t,y_0) = \theta_0(-t,y_0) . $$
+
+\bthrm[title={Collar neighborhoods}]
+
+    Let $M$ be a manifold with boundary.
+    A {\emphcolor collar neighborhood} is a smooth embedding $[0,1)\times\partial M\inj M$ which extends the inclusion $\partial M\inj M$.
+    The image of this embedding is an open neighborhood of $M$, by considering dimensions.
+
+    The theorem is that $\partial M$ has a collar neighborhood.
+
+\ethrm
+
+From the collar neighborhood theorem we may restate the definition of a bordism.
+
+\bprop
+
+    There is a bordism from $Y_0$ to $Y_1$ iff there is a manifold $X$ such that $\partial X$ is diffeomorphic to the disjoint union $Y_0\amalg Y_1$.
+
+\eprop
+
+\bproof
+
+    Clearly there being a bordism implies this.
+    Conversely let $\theta\colon[0,1)\times\partial M\to M$ be a collar neighborhood, so that $\theta_i\colon[0,1)\times Y_i\to M$ gives the desired
+    embeddings (for $i=1$ we use a diffeomorphism $[0,1)\cong(-1,0]$).
+    \qed
+
+\eproof
+
+The purpose of including the collar neighborhoods in the definition of the bordism is to more easily define the gluing of bordisms.
+
+\blemm
+
+    Bordism is an equivalence relation.
+
+\elemm
+
+\bproof
+
+    We've already shown symmetry.
+    If $Y$ is closed, then $X=Y\times[0,1]$ is a bordism from $Y$ to itself:
+    $$ \partial X = Y\times\set0\sqcup Y\times\set1 . $$
+    Now suppose we have a bordism $(X,\theta_0,\theta_1)$ from $Y_0$ to $Y_1$ and a bordism $(X',\theta_0',\theta_1')$ from $Y_1$ to $Y_2$.
+    Now we glue $X$ and $X'$ together, where we identify $\theta_1(Y_1)$ with $\theta_0'(Y_1)$.
+
+    Define this gluing to be $X''$, and we want to show that it is a bordism from $Y_0$ to $Y_1$.
+    We give it a smooth structure: on $\Int(X),\Int(X')\subseteq X''$ we give it the existing smooth structure.
+    And on the neighborhood
+    $$ U = \theta_1([0,1)\times Y_1) \cup \theta_0'((-1,0]\times Y_1) \subseteq X'' $$
+    we define a homeomorphism $\Phi\colon(-1,1)\times Y_1\to U$ by $\Phi(t,x)=\theta_1(t,x)$ for $t\geq1$ and $\theta'_0(t,x)$ for $t\leq0$.
+    We declare this to be a diffeomorphism.
+    This is compatible with the atlas on $\Int(X),\Int(X')$ because on $X$ it is just $\theta_1$, and on $X'$ it is $\theta'_0$.
+
+    The collar neighborhoods of $Y_0$ and $Y_2$ may be taken to be disjoint from $Y_1$.
+    Thus the collar neighborhoods $\theta_0((-1,0]\times Y_0),\theta_2([0,1)\times Y_2)$ are not quotiented, and we give these the smooth structure
+    of $(-1,0]\times Y_0$ and $[0,1)\times Y_2$ respectively.
+    By construction, the boundary of $X''$ is $Y_0\sqcup Y_2$.
+    \qed
+
+\eproof
+
+\blemm
+
+    Diffeomorphic manifolds are bordant.
+
+\elemm
+
+\bproof
+
+    The definition of a bordism is diffeomorphism-invariant.
+    Thus by reflexivity, diffeomorphic manifols are bordant.
+    \qed
+
+\eproof
+
+\bdefn
+
+    Let $\Omega_n$ be the collection of closed $n$-manifolds, considered up to bordism.
+    We consider the empty set an $n$-manifold for all $n$.
+
+\edefn
+
+\blemm
+
+    $\Omega_n$ is an Abelian group whose operation is disjoint union, identity is $\emptyset$, and the inverse of $Y\in\Omega_n$ is $Y$ itself.
+
+\elemm
+
+\bproof
+
+    First of all we need to show that if $Y_0\approx Y'_0$ and $Y_1\approx Y'_1$ are bordant, then $Y_0\amalg Y_1\approx Y'_0\amalg Y'_1$.
+    If $X_0$ is a bordism from $Y_0$ to $Y'_0$ and $X_1$ a bordism from $Y_1$ to $Y'_1$, then $X_0\amalg X_1$ is a bordism between their disjoint unions.
+    So disjoint union respects bordism.
+
+    Now $X=Y\times[0,1]$ forms a bordism from $Y\amalg Y$ to $\emptyset$ because $\partial X=(Y\amalg Y)\amalg\emptyset$.
+    So we see that $Y\amalg Y\approx\emptyset$.
+    Thus we see that $\Omega_n$ is an Abelian group (all other axioms are clear).
+    \qed
+
+\eproof
+
+\bexam
+
+    \benum
+        \item $\Omega_0\cong\bZ/2\bZ$ and is generated by the one-point space.
+        This is because any closed $0$-dimensional manifold is a finite disjoint union of points.
+        Thus $\Omega_0$ is generated by the one-point space, and $*\amalg*=0$ in $\Omega_0$.
+        Furthermore, $*$ is not zero in $\Omega_0$ as it is not the boundary of a $1$-dimensional manifold.
+        Indeed, all $1$-dimensional manifolds are unions of lines and circles, whose boundaries are not single points.
+
+        \item $\Omega_1\cong0$ as a closed $1$-manifold is a finite union of circles.
+        A circle is null-bordant as it is the boundary of a disk.
+
+        \item $\Omega_2\cong\bZ/2\bZ$ is generated by $\RP^2$.
+        This follows from characterizing $2$-manifolds.
+    \eenum
+
+\eexam
+
+Let us define
+$$ \Omega_\bul = \bigoplus_{n\geq0}\Omega_n . $$
+We give $\Omega_\bul$ a ring structure via the cartesian product of manifolds.
+Clearly if this is well-defined then it induces a ring structure whose unit is the one-point space.
+If $X$ is a bordism from $Y_0$ to $Y_1$ and $Y_2$ is another closed manifold, then define $X'=X\times Y_2$ so that
+$$ \partial X' = \partial X\times Y_2 = (Y_0\times Y_2)\amalg(Y_1\times Y_2) , $$
+showing that $Y_0\times Y_2$ is bordant to $Y_1\times Y_2$.
+Thus we see that direct products respect bordism.
+
+\blemm
+
+    $(\Omega_\bul,\amalg,\times)$ is a graded ring whose homogeneous elements are bordism classes of closed manifolds.
+
+\elemm
+
