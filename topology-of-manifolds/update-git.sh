@@ -6,7 +6,7 @@ if [[ -n $* ]]; then
 fi
 
 ignore="*.txt"
-get="*.tex topology-of-manifolds.pdf update-git.sh"
+get="*.tex topology-of-manifolds.pdf update-git.sh askpass-git.sh"
 
 get_args() {
     local -n args=$1
