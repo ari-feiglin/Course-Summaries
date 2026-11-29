@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/bin/bash
 
 git_message="Topman update"
 if [[ -n $* ]]; then
@@ -29,6 +29,10 @@ mapfile -d '' add_list < <(
     find . \( "${get_cmd[@]}" \) ! \( "${ignore_cmd[@]}" \) -print0
 )
 
+export GIT_ASKPASS="$(pwd)/askpass-git.sh"
+export GIT_TERMINAL_PROMPT=0
+
 git add -- "${add_list[@]}"
 git commit -m "$git_message"
+git push origin master
 
