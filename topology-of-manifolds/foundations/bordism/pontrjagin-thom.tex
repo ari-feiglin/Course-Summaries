@@ -1,0 +1,196 @@
+\subsection{The Pontrjagin-Thom Construction}
+
+\bdefn
+
+    Let $S\subseteq M$ be a submanifold.
+    A {\emphcolor framing} of $S$ is a trivialization of its normal bundle $\nu_S=TM|_S/TS$.
+    If $S$ has a framing, it is said to be {\emphcolor framed}.
+
+\edefn
+
+A trivialization of a vector bundle can be viewed equivalently as a global frame, or an isomorphism $\ul{\bR^n}\cong E$
+where $\ul{\bR^n}$ is the trivial bundle $S\times\bR^n$.
+
+\bexam
+
+    If $f\colon M\to N$ is smooth map and $q\in N$ is a regular value, then $S=f^{-1}q\subseteq M$ is a submanifold.
+    For $x\in S$, $f$ induces an isomorphism $\d f_x\colon\nu_{S,x}\isoto T_pN$.
+    This is because $\nu_{S,x}$ has dimension $n$, and $T_xS=\ker\d f_x$.
+    Thus any basis $e_1,\dots,e_n\in T_pN$ pulls back to a global frame of $\nu_{S,x}$.
+
+    So $f^{-1}q\subseteq M$ is a framed submanifold.
+
+\eexam
+
+\bdefn
+
+    Let $M$ be a closed manifold with dimension $m$.
+    Let $S_0,S_1\subseteq M$ be framed submanifolds of dimension $n$, with framings $\phi_0,\phi_1$.
+    A {\emphcolor framed bordism} from $S_0$ to $S_1$ is an $(n+1)$-dimensional submanifold $X\subseteq[0,1]\times M$ with boundary such that
+    \benum
+        \item There is an $\epsilon>0$ such that $[0,\epsilon)\times S_0$ and $(1-\epsilon,1]\times S_1$ are contained in $X$.
+        \item $\partial X=(\set0\times S_0)\sqcup(\set1\times S_1)$.
+        \item $X$ is a framed submanifold of $[0,1]\times M$ with framing $\phi\colon\bR^{m-n}\times[0,1]\times M\isoto\nu_X$, such that
+        $$ \displaylines{
+            \phi(x,0,p) = (0,\phi_0(x))\qquad\text{for $p\in S_0$}\cr
+            \phi(x,1,p) = (0,\phi_1(x))\qquad\text{for $p\in S_1$}
+        } $$
+    \eenum
+
+\edefn
+
+Here we must explain (3) a bit more.
+We have that for $(t,p)\in X$,
+$$ \nu_{X,(t,p)} = \frac{T_t[0,1]\times T_pM}{T_{(t,p)}X} \cong \frac{\bR\times T_pM}{T_{(t,p)}X} . $$
+If $t<\epsilon$ then $T_{(t,p)}[0,\epsilon)\times S_0=\bR\times T_pS_0\leq T_{(t,p)}X$ is a subspace.
+Thus there is a natural map
+$$ \bR\times\nu_{S,p} \to \frac{\bR\times T_pM}{\bR\times T_pS_0} \to \frac{\bR\times T_pM}{T_{(t,p)}X} = \nu_{X,(t,p)} . $$
+Thus $(0,\phi_t(x))$ can be viewed as an element of $\nu_{X,(t,p)}$.
+
+Framed bordism is easily seen to be an equivalence relation.
+We define
+$$ \Omega^\fr_{n;M} $$
+to be the set of framed bordism classes of closed $n$-submanifolds of $M$.
+
+We will need the following theorem.
+
+\bthrm[title={Thom's transversality}, name={thomtrans}]
+
+    Let $f\colon M\to N$ be smooth and $Y\subseteq N$ a submanifold.
+    Then there is a smooth map $g\colon M\to N$ homotopic to $f$ such that $g$ and $Y$ are transversal.
+    If there is a submanifold $X\subseteq M$ such that $f|_X$ is transverse to $Y$, then $g$ can be chosen to agree with $f$ on a neighborhood of $X$.
+
+\ethrm
+
+\blemm
+
+    If $f_0,f_1\colon M\to N$ are homotopic smooth maps with a common regular value $p\in N$, then $f_0^{-1}p$ and $f_1^{-1}p$ are framed bordant.
+
+\elemm
+
+\bproof
+
+    Let $f\colon[0,1]\times M\to N$ be a smooth homotopy from $f_0$ to $f_1$.
+    By \refmath{thomtrans}, there is a smooth homotopy $f'\colon[0,1]\times M\to N$ which has $p$ as a regular value.
+    Because $f_0,f_1$ are already transversal to $p$, we may take $f'$ to agree with $f$ on a neighborhood of $\set{0,1}\times M$.
+    So we may assume from the get-go that $f\colon[0,1]\times M\to N$ is a homotopy from $f_0$ to $f_1$ with regular value $p$.
+
+    Then $f^{-1}p\subseteq[0,1]\times M$ is a framed bordism between $f_0^{-1}p$ and $f_1^{-1}p$.
+    \qed
+
+\eproof
+
+\blemm
+
+    Let $N$ be a closed connected manifold.
+    If $f\colon M\to N$ is a smooth map with regular values $p_0,p_1\in N$, then $f^{-1}p_0$ and $f^{-1}p_1$ are framed bordant.
+
+\elemm
+
+\bproof
+
+    Let $\gamma$ be a smooth path from $p_0$ to $p_1$.
+    Then we may construct a time-dependent vector field $X_t$ on $N$ such that
+    $$ X_t(\gamma(t)) = \dot\gamma(t) , $$
+    then if we let $\phi_t$ be its time-dependent flow we have
+    $$ X_t(\phi_t(q)) = \dot\phi_t(q),\qquad \phi_0=\id $$
+    for all $q$.
+    In particular for $q=p_0$ we have
+    $$ X_t(\phi_t(p_0)) = \dot\phi_t(p_0),\qquad \phi_0(p_0) = p_0 , $$
+    so by the uniqueness of solutions to ODEs, $\phi_t(p_0)=\gamma(t)$, and in particular $\phi_1(p_0)=p_1$.
+    We know that each $\phi_t$ is a diffeomorphism of $M$ homotopic to the identity ($\phi_t$ is literally a homotopy and $\phi_0=\id$).
+    Thus $g=\phi_1\circ f$ is homotopic to $f$ and has regular value $p_1$ where
+    $$ g^{-1}(p_1) = f^{-1}(p_0) . $$
+    Thus by the above lemma, $f^{-1}(p_0)$ and $f^{-1}(p_1)$ are framed bordant.
+    \qed
+
+\eproof
+
+Connecting these two lemmas, the following map is well-defined
+$$ \Phi\colon[M,N] \to \Omega^\fr_{m-n;M},\qquad \Phi([f]) = [f^{-1}p] , $$
+where $[M,N]$ is the space of homotopy classes of smooth maps $M\to N$, $m=\dim M$ and $n=\dim N$, and $p$ is a regular value of $f$.
+
+When $N=S^n$ this is an isomorphism.
+Its inverse is constructed as so.
+For a codimension-$n$ submanifold $Y\subseteq M$, there is a tubular neighborhood $U\subseteq M$.
+Let $j\colon\nu_Y\isoto U$ be the diffeomorphism, so we have a commutative square
+\diagram{
+    \nu&U\cr
+    Y&M
+}{
+    \diagarrow{from={1,1}, to={1,2}, text=\sim, y distance=.15cm}
+    \diagarrow{from={2,1}, to={2,2}, left cap={(}}
+    \diagarrow{from={1,2}, to={2,2}, left cap={(}}
+    \diagarrow{from={1,1}, to={2,1}}
+    \diagarrow{from={1,2}, to={2,1}}
+}
+If $Y$ is framed, then there is an isomorphism $\nu\isoto Y\times\bR^n$.
+Thus there is a map $h\colon U\to\bR^n$ obtained from
+$$ h = U \xtos{j^{-1}} \nu \isoto Y\times\bR^n \xtos{\proj} \bR^n . $$
+Now define the {\emphcolor collapse map} $f_Y\colon M\to S^n$ by
+$$ f_Y(p) = \cases{\displaystyle\frac{h(p)}{\rho(\abs{h(p)})}&if $p\in U$\cr \infty&else} . $$
+Here we identify $S^n=\bR^n\cup\set\infty$.
+The map $\rho\colon\bR\to[0,1]$ is a smooth bump function centered at $0$.
+
+We want to show that $Y\mapsto f_Y$ is independent on the choices made here (bump function $\rho$ and tubular neighborhood $U$) and
+maps framed bordant submanifolds to homotopic maps.
+
+\blemm
+
+    The map
+    $$ \Psi\colon\Omega^\fr_{m-n;M} \to [M,S^n],\qquad \Psi([Y]) = f_Y $$
+    is well-defined, and independent of choices made in the construction above.
+
+    This map $\Psi$ is called the {\emphcolor Pontrjagin-Thom collapse}.
+
+\elemm
+
+\bproof
+
+    If $X$ is a framed bordism from $Y_0$ to $Y_1$, then it has a tubular neighborhood.
+    And then we can construct a collapse of $X$, $F_X\colon[0,1]\times M\to S^n$, and this is seen to be a homotopy between the collapses of $Y_0$ and $Y_1$.
+    \qed
+
+\eproof
+
+We want to show that $\Phi,\Psi$ are inverses.
+Note that
+$$ \Phi(f_Y) = f_Y^{-1}(0) = Y $$
+so that $\Phi\circ\Psi=\id$.
+
+Now if $f\colon M\to S^n$ has regular value $x$, then by changing coordinates we may assume $x=0$.
+Let $Y=f^{-1}0$, the the collapse $f_Y\colon M\to S^n$ has regular value $0$ and $f_Y^{-1}0=Y$.
+Furthermore for $p\in Y$
+$$ \d(f_Y)_y = d\parens{\frac1{\rho(\abs h)}}_yh(y) + \frac1{\rho(0)}\d h_y = \d h_y . $$
+The framing of $Y$ is given by
+$$ \nu_Y \xtos{\d f} \bR^n , $$
+so that $h$ is essentially $\d f$, so its differential is $\d f$.
+Thus we have
+$$ \d(f_Y)_y = \d f_y . $$
+Appealing to the following lemma, we see that $\Psi\circ\Phi=\id$.
+
+\blemm
+
+    Let $Y\subseteq M$ be a framed submanifold of a closed manifold $M$.
+    Suppose $f_0,f_1\colon M\to S^n$ are smooth such that $0\in S^n$ is a regular value for both and $f_0^{-1}0=f_1^{-1}0=Y$.
+    Further suppose that $\d f_0|_Y=\d f_1|_Y$.
+    Then $f_0$ and $f_1$ are homotopic.
+
+\elemm
+
+Thus we have proven the following.
+
+\bthrm[title={Pontrjagin-Thom isomorphism}, name={pontrthom}]
+
+    The maps
+    $$ \Phi\colon[M,S^n] \tof \Omega^\fr_{m-n;M} \colon \Psi $$
+    defined by
+    $$ \eqalign{
+        \Phi([f]) = [f^{-1}p]&\qquad\text{for a regular value $p\in S^n$ of $f$}\cr
+        \Psi(Y) = f_Y
+    } $$
+    are mutual inverses.
+    The map $\Psi$ is called the {\emphcolor Pontrjagin-Thom collapse}.
+
+\ethrm
+
