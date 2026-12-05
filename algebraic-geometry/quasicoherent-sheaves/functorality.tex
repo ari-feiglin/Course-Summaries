@@ -1,0 +1,178 @@
+\subsection{Functorality}
+
+If $X$ is a topological space with two sheaves of rings, $\O_X$ and $\O_X'$ with a morphism of sheaves $\phi\colon\O_X\to\O_X'$
+then there is a forgetful functor $\Mod_{\O_X'}\to\Mod_{\O_X}$ which maps an $\O_X'$-module $\F$ to the same sheaf, but
+$\O_X$ acts on $\F$ through $\phi$.
+That is, if $U\subseteq X$ is open then multiplication is given by
+$$ \O_X(U)\times\F(U) \xtos{\phi(U)\times\id} \O_X'(U)\times\F(U) \xtos{\text{mult}} \F(U) . $$
+
+This forgetful map has a left-adjoint given by tensoring.
+Define $\Mod_{\O_X}\to\Mod_{\O_X'}$ by mapping $\F$ to $\O_X'\otimes_{\O_X}\F$ (the sheaf tensor).
+This is seen to be a left-adjoint.
+
+If $\pi\colon X\to Y$ is a morphism of ringed spaces, then it defines a pushforward functor
+$$ \pi_*\colon\Mod_{\O_X}\to\Mod_{\O_Y}, $$
+which is just induced from the sheaf pushforward.
+That is, we consider the composition
+$$ \Mod_{\O_X} \xtos{\pi_*} \Mod_{\pi_*\O_X} \xtos{\text{forget}} \Mod_{\O_Y} , $$
+where the first arrow is the pushforward $\F\mapsto\pi_*\F$, and the second arrow is the forgetful functor induced by $\O_Y\to\pi_*\O_X$.
+
+A morphism $\pi\colon X\to Y$ also pulls back $\O_Y$-modules.
+Indeed, $(X,\pi^{-1}\O_Y)$ is a ringed space, and $\pi$ factors as
+$$ (X,\O_X) \to (X,\pi^{-1}\O_Y) \to (Y,\O_Y) . $$
+The first map has underlying topological map $\id$, and the morphism of sheaves $\pi^{-1}\O_Y\to\O_X$ is the transposition of $\O_Y\to\pi_*\O_X$
+under the adjunction $\pi^{-1}\dashv\pi_*$.
+The second map has underlying topological map $\pi$, and the morphism of sheaves $\O_Y\to\pi_*\pi^{-1}\O_Y$ is the unit of the aforemention
+adjunction (the transposition of the identity).
+The composition of the morphisms of sheaves is
+$$ \O_Y \to \pi_*\pi^{-1}\O_Y \to \pi_*\O_X $$
+which is just $\pi$.
+Indeed given an adjunction $F\dashv G$ with unit $\eta$, the transpose of $f$ is given by $G(f)\circ\eta$.
+So this composition is the transpose of the transpose of $\pi$, i.e.\ $\pi$ itself.
+
+So consider
+$$ \Mod_{\O_Y} \xtos{\pi^{-1}} \Mod_{\pi^{-1}\O_Y} \xtos{\text{tensor}} \Mod_{\O_X} . $$
+This is easily seen to be the left-adjoint of the pushforward.
+
+\bprop
+
+    Let $\pi\colon(X,\O_X)\to(Y,\O_Y)$ be a morphism of ringed spaces.
+    Then there is an adjunction
+    $$ \Mod_{\O_Y} \adjarrow{\pi^*}{\pi_*} \Mod_{\O_X} $$
+    where $\pi_*$ is just the pushforward of an $\O_X$ module, and
+    $$ \pi^*\F = \O_X \otimes_{\pi^{-1}\O_Y} \pi^{-1}\F . $$
+
+\eprop
+
+We can now consider what properties are preserved under pushforwards and pullbacks.
+
+Given a morphism of rings $B\to A$, denote the forgetful functor by $\bul_B\colon\Mod_A\to\Mod_B$.
+Now consider the induced map $\pi\colon\spec A\to\spec B$, and let $\tilde M$ be a quasicoherent sheaf on $\spec A$.
+That is, $M$ is an $A$-module.
+Then for a distinguished open ($f\in B$, we use $\pi$ also for the ring map)
+$$ \pi_*\tilde M(\dof f)=\tilde M(\pi^{-1}\dof f)=\tilde M(\dof\pi f) = M_{\pi f} = (M_B)_f . $$
+Thus we see $\pi_*\tilde M=\tilde{M_B}$.
+
+And so we see that if $\pi\colon X\to Y$ is affine, then the pushforward maps quasicoherent sheaves to quasicoherent sheaves.
+More than that, because the forgetful functor is exact, so too is the pushforward.
+
+\blemm[name={qcohaff}]
+
+    If $\pi\colon X\to Y$ is affine, then the pushforward forms an exact functor $\pi_*\colon\QCoh_X\to\QCoh_Y$.
+
+\elemm
+
+We can generalize this.
+
+\bprop
+
+    If $\pi\colon X\to Y$ is qcqs, then the pushforward of a quasicoherent sheaf on $X$ is quasicoherent.
+
+\eprop
+
+\bproof
+
+    Let $\spec A_f\inj\spec A\inj X$ be a distinguished open.
+    Then $f\in A$ maps to a section of $\pi^{-1}\spec A$ which we will also denote by $f$.
+    So we have $\pi^{-1}(\spec A_f)=(\pi^{-1}\spec A)_f$, and because $\pi$ is qcqs, $\pi^{-1}\spec A$ is qcqs.
+    By \refmath{qcqslemm}, restriction $\Gamma(\pi^{-1}\spec A,\F)\to\Gamma(\pi^{-1}\spec A_f,\F)$ is given by localization by $f$.
+    That is, $\Gamma(\spec A,\pi_*\F)\to\Gamma(\spec A_f,\pi_*\F)$ is given by localization by $f$, so by \refmath[lemma]{distinguishedquasicoherent}
+    we have that $\pi_*\F$ is quasicoherent.
+    \qed
+
+\eproof
+
+\bprop
+
+    Suppose $\pi\colon X\to Y$ is a finite morphism of locally Noetherian schemes.
+    Then its pushforward maps coherent sheaves to coherent sheaves.
+
+\eprop
+
+\bproof
+
+    Because the schemes are locally Noetherian, we need only show that the pushforward of a finitely generated sheaf is finitely generated.
+    And we already know by \refmath[lemma]{qcohaff} how the pushforward looks.
+    If $\pi^{-1}\spec A=\spec B$ then $\tilde M$ is mapped to $\tilde{M_B}$.
+    Because $B\to A$ is finite, if $M\in\Mod_A$ is finitely generated so too is $M_B\in\Mod_B$.
+    \qed
+
+\eproof
+
+We now consider pullbacks.
+First we consider pullbacks when the morphism is an open embedding $\pi\colon U\inj X$.
+The pushforward just maps $\F\in\Mod_U$ to $\F\in\Mod_X$ where multiplication is given by first restricting to $U$.
+It is easy to see that this has a left adjoint $\Mod_X\to\Mod_U$ given by restriction: $\F\mapsto\F|_U$.
+Thus the pullback $\pi^*\colon\Mod_X\to\Mod_U$ is given by restriction.
+In particular it maps quasicoherent sheaves to quasicoherent sheaves.
+
+Now consider a morphism of affine schemes $\pi\colon\spec A\to\spec B$.
+Then we see that the left-adjoint of the pushforward is $\tilde M\mapsto\tilde{M\otimes_BA}$.
+Thus the pullback again preserves quasicoherent sheaves.
+
+Furthermore we see that if we have a composition $X\xtos\pi Y\xtos\tau Z$, then $\tau_*\circ\pi_*=(\tau\circ\pi)_*$.
+The former is right-adjoint to $\pi^*\circ\tau^*$, while the latter is right-adjoint to $(\tau\circ\pi)^*$.
+Thus there is a natural isomorphism $\pi^*\circ\tau^*\cong(\tau\circ\pi)^*$.
+
+Now consider $\pi\colon X\to Y$ and consider open affines $U\subseteq X$ and $V\subseteq Y$ such that $U$ maps into $V$.
+We have the following commutative diagram
+
+\diagram{
+    X&Y\cr
+    U&V
+}{
+    \diagarrow{from={1,1}, to={1,2}, text=\pi, y distance=.15cm}
+    \diagarrow{from={2,1}, to={2,2}, text=\bar\pi, y distance=.15cm}
+    \diagarrow{from={2,1}, to={1,1}, left cap={(}, text=i, x distance=-.15cm}
+    \diagarrow{from={2,2}, to={1,2}, left cap={(}, text=j, x distance=.15cm}
+}
+
+and thus we have
+$$ \bar\pi^*\circ j^* = (j\circ\bar\pi)^* = (\pi\circ i)^* = i^*\circ\pi^* . $$
+We know that the pullback along an open embedding is just the restriction, so we may write $j^*$ as $\bul|_V$ and $i^*$ as $\bul|_U$.
+Thus we have, for a quasicoherent sheaf $\F\in\Mod_Y$:
+$$ (\pi^*\F)|_U = \bar\pi^*(\F|_V) , $$
+and as $\F|_V$ is quasicoherent and $\bar\pi$ is a morphism of affine schemes, $\bar\pi^*(\F|_V)$ is quasicoherent.
+And so $(\pi^*\F)|_U$ is quasicoherent, and as we can cover $X$ with such $U$s, we see that $\pi^*\F$ is quasicoherent.
+
+In particular we know what $\pi^*\F$ looks like affine-locally.
+If $\spec A\subseteq X$ is mapped into $\spec B\subseteq Y$, then for a quasicoherent sheaf $\F\in\QCoh_Y$ which looks like $\tilde M$
+on $\spec B$, then $\pi^*\F$ looks like $\tilde{M\otimes_BA}$ on $\spec A$.
+
+We have proven the following.
+
+\bprop
+
+    Let $\pi\colon X\to Y$ be a morphism of schemes.
+    Then the pullback maps quasicoherent sheaves to quasicoherent sheaves, that is it forms a cocontinous functor
+    $$ \pi^*\colon\QCoh_Y\to\QCoh_X . $$
+
+\eprop
+
+So while the pushforward need not preserve quasicoherence, the pullback always does.
+
+Note that right-exactness follows because if we extend our view to arbitrary $\O$-modules, then $\pi^*$ is left-adjoint.
+Thus it preserves colimits, and then if we restrict ourselves back to quasicoherent modules, $\pi^*$ still preserves colimits as the
+colimits in $\QCoh_X$ are the same as those in $\Mod_X$.
+
+\bcoro
+
+    The pullback of a finite type (resp.\ finitely presented) quasicoherent sheaf is of finite type (resp.\ finitely presented).
+    In particular a pullback along a morphism between locally Noetherian schemes maps coherent sheaves to coherent sheaves.
+
+\ecoro
+
+\bproof
+
+    Let $\pi\colon X\to Y$ be a morphism of schemes.
+    Let $\F$ be of finite type (resp.\ finitely presented), so we can cover $Y$ with opens $U$ such that there is an exact sequence
+    $$ \O_U^{\oplus n} \to \F|_U \to 0 \qquad (\text{resp.\ } \O_U^{\oplus m} \to \O_U^{\oplus n} \to \F|_U \to 0 ). $$
+    Because $\pi_*$ is right-exact, this gives a right-exact
+    $$ \pi^*\O_U^{\oplus n} \to \pi^*\F|_U \to 0 \qquad (\text{resp.\ } \pi^*\O_U^{\oplus m} \to \pi^*\O_U^{\oplus n} \to \pi^*\F|_U \to 0 ). $$
+    Now let $V=\pi^{-1}U$, then we see by definition $\pi^*\O_U=\O_V$, and so this exact sequence is isomorphic to
+    $$ \O_V^{\oplus n} \to (\pi^*\F)|_V \to 0 \qquad (\text{resp.\ } \O_V^{\oplus m} \to \O_V^{\oplus n} \to (\pi^*\F)|_V \to 0 ). $$
+    Showing that $\pi^*\F$ is of finite type (resp.\ finitely presented).
+    \qed
+
+\eproof
+

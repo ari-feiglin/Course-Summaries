@@ -1,0 +1,422 @@
+\input ../preamble
+
+\def\printmcount{\the\counter{section}.\the\counter{math counter}}
+\setcounter{section}{3}
+
+\centerline{\setfontandscale{bf}{20pt}Algebraic Geometry}
+\medskip
+\centerline{\bf Exercise \the\counter{section}}
+\smallskip
+\centerline{\it Ari Feiglin}
+
+\bprob[title={Hartshorne II.3.5}]
+
+    A morphism of schemes $f\colon X\to Y$ is {\emphcolor quasi-finite} if $f^{-1}y\subseteq X$ is a finite set for all $y\in Y$.
+    \benum
+        \item Show that finite morphisms are quasi-finite.
+        \item Show that finite morphisms are (topologically) closed.
+        \item Show that a surjective, finite-type, quasi-finite morphism need not be finite.
+    \eenum
+
+\eprob
+
+\benum
+    \item For $y\in Y$ let $y\in\spec B$ be an affine neighborhood so that $f^{-1}\spec B=\spec A\subseteq X$ is affine and
+    $f\colon\spec A\to\spec B$ induces a finite morphism $B\to A$.
+    Then $f^{-1}y\subseteq\spec A$, so we may assume from the get-go that $X=\spec A$ and $Y=\spec B$.
+    Now, $f^{-1}y$ is the fiber product (as a scheme; or at least homeomorphic to)
+    $$ f^{-1}y = \spec A\times_{\spec B}\spec\kappa(y) = \spec A\otimes_B\kappa(y) . $$
+    So we want to show that $A\otimes_B\kappa(y)$ has finitely many prime ideals.
+
+    Now $A\otimes_B\kappa(y)$ is a finite $\kappa(y)$-algebra.
+    This is because in general finite morphisms are preserved by base change.
+    In particular it is Artinian (as finitely generated modules over an Artinian ring are Artinian, and fields are Artinian),
+    and thus has finitely many prime ideals.
+    Thus $f^{-1}y\cong\spec(A\otimes_B\kappa(y))$ is finite.
+
+    \item Being a closed map is local on the target: suppose $f\colon X\to Y$ is a topological map and $Y=\bigcup_iU_i$ is an open
+    cover and $f\colon V_i\to U_i$ is closed where $V_i=f^{-1}U_i$, then $f$ is closed.
+    Indeed, let $Z\subseteq X$ be closed, so that $f(Z\cap V_i)=f(Z)\cap U_i\subseteq U_i$ is closed.
+    Being closed is local, so $f(Z)$ is closed.
+
+    Thus it is sufficient to show that if $f\colon\spec A\to\spec B$ is finite, then $f$ is closed.
+    So suppose $\phi\colon B\to A$ be a finite morphism of rings, then we claim that
+    $$ \phi^*\vof_A(I) = \vof_B(\phi^{-1}I) $$
+    for all ideals $I\leq A$.
+    If $I\leq\p$ then $\phi^{-1}I\leq\phi^{-1}\p$, so that $\phi^*\vof_A(I)\subseteq\vof_B(\phi^{-1}I)$.
+    Conversely if $\phi^{-1}I\leq\q\leq B$ is a prime ideal, then we want to show that $\q=\phi^{-1}\p$ for some prime ideal $\p\leq A$.
+
+    Note that $\spec A/I\to\spec A\to\spec B$ remains finite, and we are trying to show that its image is closed.
+    Thus we may assume that $I=0$.
+    We are trying to show that the image of $\spec A$ is $\spec B/\ker(B\to A)$, and the quotient $B/\ker\to A$ remains finite, so we may
+    replace $B$ with the quotient $B/\ker(B\to A)$.
+    We also already know that the image of $\spec A$ lies in the spectrum of this quotient, so we can do this.
+
+    So we have reduced the claim to: if $B\inj A$ is an injective finite morphism of rings, then $\spec A\to\spec B$ is surjective.
+    We proved this last year.
+
+    \item Let $k$ be a field and consider the morphism
+    $$ \phi\colon (\bA^1_k-0)\amalg\spec k \to \bA^1_k . $$
+    Here by $0$ I mean the maximal ideal $(x)\in\bA^1_k$.
+    The morphism $\bA^1_k-0\inj\bA^1_k$ corresponds to the open embedding, and $\spec k\to\spec\bA^1_k$ corresponds to the ring map $k[x]\to k$ given by
+    evaluation at zero.
+    Because $\bA^1_k-0\inj\bA^1_k$ is not a closed map, as $\bA^1_k-0$ is not closed in $\bA^1_k$, $\phi$ is not closed.
+    Thus by (2), $\phi$ is not finite.
+
+    But the image of $\spec k$ is $0$ (the kernel of evaluation by $0$), so that $\phi$ is surjective.
+    Furthermore both components $\bA^1_k-0\to\bA^1_k$ and $\spec k\to\bA^1_k$ are quasi-finite (the former is injective, and the second's domain is finite),
+    so that $\phi$ is quasi-finite.
+    And $\phi$ is locally of finite type: $\bA^1_k-0\cong\spec k[x]_{(x)}$ is a finite-type $k[x]$-algebra, and $k[x]\to k$ is surjective.
+
+    So $\phi$ is surjective, quasi-finite, and locally of finite type, but not finite.
+\eenum
+
+\bprob[title={Hartshorne II.3.9}]
+
+    \benum
+        \item Let $k$ be a field.
+        Show that
+        $$ \bA^1_k\times_k\bA^1_k \cong \bA^2_k , $$
+        but that the underlying set is not the product of sets $\bA^1_k\times\bA^1_k$.
+
+        \item Describe the fiber product
+        $$ \spec k(t)\times_k\spec k(s) . $$
+    \eenum
+
+\eprob
+
+\benum
+    \item This is a fiber product of affine varieties so
+    $$ \bA^1_k\times_k\bA^1_k = \spec k[x]\otimes_kk[y] , $$
+    and we claim that $k[x]\otimes_kk[y]\cong k[x,y]$, so that this is isomorphic to $\bA^2_k$.
+
+    The ring $k[x,y]$ has the universal property that it is the free $k$-algebra on two generators.
+    We show that $k[x]\otimes_kk[y]$ is as well.
+    Let $A$ be a $k$-algebra and $a,b\in A$; we need to show that there is a unique map $k[x]\otimes_kk[y]\to A$ mapping $x\otimes1\mapsto a$
+    and $1\otimes y\mapsto b$.
+    Let us define
+    $$ k[x]\otimes_kk[y] \to A,\qquad p(x)\otimes q(y)\mapsto p(a)q(b) . $$
+    Notice that if such a map exists, then it must be this map.
+    And this map is well-defined, as it is $k$-bilinear.
+    So we have $k[x]\otimes_kk[y]\cong k[x,y]$ as desired.
+
+    Furthermore following this proof, we see that this isomorphism is given by $p(x)\otimes q(y)\mapsto p(x)q(y)$.
+    The inverse is then given by $x\mapsto x\otimes1$ and $y\mapsto1\otimes y$.
+
+    There is a natural (set-theoretic) map $\bA^1_k\times\bA^1_k\to\bA^2_k$ mapping $(f(x)),(g(y))$ to $(f(x),g(y))$.
+    But this is not surjective: for instance $(x+y)\in\bA^2_k$ is prime and has no origin.
+    Indeed $(x+y)$ has Krull height $1$, but $(f,g)$ has Krull height $2$ when $f,g\neq0$.
+    And $(f(x))\neq(x+y)$ by considering degrees.
+
+    \item This is a fiber product of affine schemes, so
+    $$ \spec k(s)\times_k\spec k(t) \cong \spec k(s)\otimes_kk(t) . $$
+    Now we claim that if $A,B$ are $k$-algebras ($k$ may be a ring) and $S\subseteq A$ and $T\subseteq B$ are multiplicatively closed,
+    then
+    $$ A[S^{-1}]\otimes_k B[T^{-1}] \cong (A\otimes_kB)[R^{-1}],\qquad R = \set{s\otimes t}[s\in S,t\in T] . $$
+    We define a map in one direction
+    $$ A[S^{-1}]\otimes_k B[T^{-1}] \to (A\otimes_kB)[R^{-1}],\qquad \frac as\otimes\frac bt \mapsto \frac{a\otimes b}{s\otimes t} . $$
+    This is well-defined: if $a/s=a'/s'$ then there is a $s''\in S$ such that $s''(as'-a's)=0$ and then
+    $$ (s''\otimes1)((a\otimes b)(s'\otimes t)-(a'\otimes b)(s\otimes t)) = (s''(as'-a's))\otimes bt = 0 , $$
+    so that $a/s,b/t$ and $a'/s',b/t$ are mapped to the same element.
+    And this is $k$-bilinear clearly.
+
+    In the reverse direction, take the tensor of the localization maps
+    $$ A\otimes_kB \to A[S^{-1}]\otimes_kB[T^{-1}],\qquad a\otimes b\mapsto a\otimes b . $$
+    Then for $s\otimes t\in W$, its image in $A[S^{-1}]\otimes_k B[T^{-1}]$ has inverse $(1/s)\otimes(1/t)$.
+    Thus this descends into the localization
+    $$ (A\otimes_kB)[W^{-1}] \to A[S^{-1}]\otimes_kB[T^{-1}],\qquad \frac{a\otimes b}{s\otimes t}\mapsto \frac as\otimes\frac bt . $$
+    These two maps are clearly inverses, as desired.
+
+    In our case,
+    $$ k(s)\otimes_kk(t) \cong k\bracks{s,\frac 1s}\otimes_kk\bracks{t,\frac1t} \cong (k[s]\otimes_kk[t])\bracks{(s^i\otimes t^j)^{-1}} , $$
+    and following the inverse from (1), we have
+    $$ \cong k[s,t]\bracks{\parens{\frac1{s^it^j}}} \cong k\bracks{s,t,\frac1s,\frac1t} . $$
+    We note that this is {\it not\/} $k(s,t)$, as e.g.\ $1+s$ it not invertible.
+
+    We can characterize the prime ideals of this ring as it is a localization of $k[s,t]$.
+    Prime ideals of $k[s,t,1/s,1/t]$ are prime ideals of $k[s,t]$ which do not contain any elements of the form $s^it^j$.
+    That is, primes $\p\leq k[s,t]$ such that $s^it^j\notin\p$.
+    This is equivalent to $s,t\notin\p$ because $\p$ is prime.
+
+    So
+    $$ \spec k(s)\times_k\spec k(t) \cong \set{\text{prime ideals of $k[s,t]$ not containing $s$ or $t$}} . $$
+\eenum
+
+\bprob[title={Hartshorne II.3.10}]
+
+    %Show the following:
+    \benum
+        \item Let $f\colon X\to Y$ be a morphism of schemes and $y\in Y$.
+        Show that the scheme-theoretic fiber of $f$ over $y$ is homeomorphic to $f^{-1}y$ with the subspace topology.
+        \item Let $X=\spec k[s,t]/(s-t^2)$, $Y=\spec k[s]$.
+        Let $f\colon X\to Y$ be determined by mapping $s\mapsto s$.
+        Let $y\in Y$ be the point $a\in k$ (meaning $(x-a)$) with $a\neq0$, show that $X_y$ has two points, each with residue field $k$.
+        And if $a=0$, then $X_y$ is a non-reduced one-point scheme.
+        And if $\eta$ is the generic point of $Y$, then $X_\eta$ is a one-point scheme whose residue field is an extension of degree two of the residue
+        field of $\eta$.
+
+        Here $k$ is algebraically closed.
+    \eenum
+
+\eprob
+
+\benum
+    \item We may show this affine-locally.
+    That is, for $\spec A\subseteq X$ mapped into an affine neighborhood $\spec B\subseteq Y$ of $y$, then the fibers of $y$ in $\spec A$ are the same
+    (the scheme-theoretic and topological).
+    We can do this because the fibers over such $\spec A$ form an open cover of both fibers.
+
+    So we may assume that $X=\spec A$ and $Y=\spec B$ are affine, and $f\colon X\to Y$ corresponds to the ring map $\phi\colon B\to A$.
+    Let $y\in Y$ correspond to the prime ideal $\p\in\spec B$.
+    Then the scheme-theoretic fiber is
+    $$ f^{-1}y = X \otimes_Y \spec\kappa(y) = \spec A \otimes_{\spec B} \frac{B_\p}{\p B_\p} \cong \spec\parens{A\otimes_B\frac{B_\p}{\p B_\p}} . $$
+    And now
+    $$ A\otimes_B\frac{B_\p}{\p B_\p} \cong (A\otimes_BB_\p)\otimes_{B_\p}\frac{B_\p}{\p B_\p} \cong A_\p \otimes_{B_\p} \frac{B_\p}{\p B_\p}
+    \cong \frac{A_\p}{\p A_\p} , $$
+    where use the fact that $\bul\otimes_{B_\p}B_\p\cong\bul$ and for the last isomorphism $A\otimes_B B/I\cong A/IA$.
+
+    Prime ideals of $A_\p/\p A_\p$ correspond to prime ideals of $A_\p$ containing $\p A_\p$.
+    Prime ideals of $A_\p$ correspond to prime ideals of $A$ which don't intersect the localizing set: $\phi(B-\p)$.
+    If $\q A_\p$ is such a prime ideal, it contains $\p A_\p$ iff $\phi(\p)\leq\q$, as $\phi(\p)$ generates $\p A_\p$.
+    Thus
+    $$ \spec\frac{A_\p}{\p A_\p} \cong \set{\q\in\spec A}[\phi(B-\p)\cap\q=\emptyset\text{ and }\phi(\p)\leq\q] \subseteq\spec A. $$
+    This isomorphism is a homeomorphism, as the correspondences are (for example, the correspondence $\spec S^{-1}A\cong\set{\q\in\spec A}[S\cap\q=\emptyset]$).
+
+    Now,
+    $$ f^{-1}y = \set{\q\in\spec A}[\phi^{-1}\q=\p] , $$
+    and we claim that this is equivalent to $\phi(B-\p)\cap\q=\emptyset$ and $\phi(\p)\leq\q$.
+    Indeed, if $\phi^{-1}\q=\p$ then $\phi(\p)=\phi(\phi^{-1}\q)\subseteq\q$ and for $b\in B-\p$ then $b\notin\phi^{-1}\q$ so $\phi(b)\notin\q$.
+    And conversely if $\phi(\p)\leq\q$ then $\p\leq\phi^{-1}\phi(\p)\leq\phi^{-1}\q$.
+    And if $\phi(B-\p)\cap\q=\emptyset$ then $\phi^{-1}\q\leq\p$, so $\phi^{-1}\q=\p$.
+    Thus we have that
+    $$ X_y = \spec\frac{A_\p}{\p A_\p} \cong f^{-1}y $$
+    as desired.
+
+    \item Let
+    $$ A = \frac{k[s,t]}{(s-t^2)},\qquad B=k[s],\qquad \phi\colon B\to A,\quad s\mapsto s . $$
+    Then by (1), topologically the fiber is
+    $$ f^{-1}y = \set{\p\in\spec A}[\phi^{-1}\p=y] . $$
+    Note that $\phi^{-1}\p$ just consists of all polynomials in $s$ lying in $\p$.
+    So if $\phi^{-1}\p=(s-a)$ then viewing $\p$ as a prime ideal of $k[s,t]$, both $(s-a)$ and $(s-t^2)$ are contained in $\p$.
+    Note that
+    $$ (s-a,s-t^2) = (s-a,t^2-a) = (s-a,(t-\sqrt a)(t+\sqrt a)) . $$
+    The only prime ideals containing this are
+    $$ \p = (s-a,t\pm\sqrt a) , $$
+    as all prime ideals of $k[s,t]$ have height bound by $2$.
+
+    So if $a\neq0$ then
+    $$ f^{-1}(s-a) = \set{(s-a,t\pm\sqrt a)} $$
+    while if $a=0$ then
+    $$ f^{-1}(s) = \set{(s,t)} . $$
+
+    Note that as for a prime $\p\in\spec B$,
+    $$ f^{-1}\p = \spec\frac{A_\p}{\p A_\p} =\spec\parens{\frac{A}{\p A}}_\p, $$
+    if $\q\in f^{-1}\p$ then the stalk of $f^{-1}\p$ at $\q$ is
+    $$ \parens{\frac{A_\p}{\p A_\p}}_\q = \frac{A_\q}{\p A_\q} . $$
+    This remains a local ring with maximal ideal $\q A_\q$, so the residue field at $\q$ is just $A_\q/\q A_\q$.
+    That is, the residue fields of the points in the fiber $f^{-1}y$ are the same as the residue fields as in $X$:
+    $$ \kappa_{X_y}(x) \cong \kappa_X(x) . $$
+    In our case, the residue fields of $(s-a,t\pm\sqrt a)$ in $A$ are just $k$.
+    This is because $\m=(s-a,t\pm\sqrt a)$ is maximal and thus
+    $$ \kappa_X(x) = \frac{A_\m}{\m A_\m} \cong \Frac(A/\m) \cong A/\m \cong \frac{k[s,t]}{(s-a,t\pm\sqrt a)} \cong k . $$
+
+    When $a=0$ we want to show that the stalk of $X_y$ at its unique point is reducible.
+    We know that it is equal to
+    $$ \frac{A_{(s,t)}}{(s)A_{(s,t)}} . $$
+    Notice that $A\cong k[t]$ via $s\mapsto t^2$, so that $A_{(s,t)}$ is $k[t]_{(t)}$ and thus the stalk is
+    $$ \frac{k[t]_{(t)}}{(t^2)k[t]_{(t)}} , $$
+    and we see that this is reducible as $t^2=0$ but $t\neq0$.
+
+    Now we consider $y=\eta=(0)$.
+    We will again use $A\cong k[t]$, and so
+    $$ f^{-1}y = \set{\p\in\spec k[t]}[\phi^{-1}\p=0] . $$
+    Prime ideals of $k[t]$ are of the form $(t-a)$ for $a\in k$ or $(0)$, and $\phi^{-1}(t-a)$ is nonzero.
+    This is because
+    $$ (t-a)^2 - 2a(t-a) = t^2 - 2ta + a^2 - 2ta + 2a^2 = t^2 + 3a^2 , $$
+    which is the image of $s^2+3a^2$.
+    Thus
+    $$ f^{-1}\eta = \set{(0)\leq k[t]} . $$
+    As before, the residue field of $(0)$ in $f^{-1}(0)$ is just the residue field in $X$, which is
+    $$ k[t]_{(0)} = k(t) . $$
+    The residue field of $\eta$ in $Y$ is $k(s)$, and the induced map $k(s)\to k(t)$ is given by $s\mapsto t^2$.
+    And clearly $[k(t):k(t^2)]=2$.
+\eenum
+
+\bprob[title={Hartshorne II.3.11(d)}, name={schemetheoreticimage}]
+
+    Let $f\colon Y\to X$ be a morphism of schemes.
+    Show that there is a unique closed subscheme $Z\inj X$ such that $f$ factors through $Z\inj X$, and if $f$ factors through any other
+    closed subscheme $Z'\inj X$, then $Z\inj X$ factors as $Z\inj Z'\inj X$.
+
+\eprob
+
+Let $\set{Z_i\inj X}_i$ be a collection of closed subschemes, then we claim there exists a closed subscheme $Z\inj X$ which factors as $Z\inj Z_i\inj X$
+for all $i$ (it is a closed subscheme of all $Z_i$).
+For an affine open $\spec A\subseteq X$, we know that $Z_i\cap\spec A\cong\spec A/I_i$ for some ideal $I_i\leq A$.
+And then let us define the ideal $I_A=\sum_iI_i\leq A$.
+
+Now we want that $Z\cap\spec A=\spec A/I_A$; so we want to glue the $\spec A/I_A$s together.
+If $\spec B\subseteq X$ is another affine open, then $Z\cap\spec B=\spec B/I_B$.
+Let us cover $\spec A\cap\spec B$ by open subschemes which are simultaneously distinguished open in $\spec A$ and $\spec B$; i.e.\ those of the form $\spec A_f=\spec B_g$.
+Notice that $Z_i\cap\spec A_f=\spec(A/I_i)_f=\spec A_f/(I_i)_f$, so that
+$$ I_{A,f} = \sum_i(I_i)_f = \parens{\sum_iI_i}_f = (I_A)_f . $$
+Furthermore we have $Z_i\cap\spec A_f=Z_i\cap\spec B_g$ for all $i$ so that we see that under the isomorphism $A_f\cong B_g$ we have $I_{A,f}\cong I_{B,g}$.
+
+And so we see that we can form a closed subscheme of $\spec A\cap\spec B$, by gluing these $\spec A_f/I_{A,f}$ and $\spec B_g/I_{B,g}$s together.
+This is furthermore an open subscheme of $\spec A/I_A$, which we denote by $Z\cap\spec A$.
+Call this $Z\cap\spec A\cap\spec B$, and we see that there is a canonical isomorphism with $Z\cap\spec B\cap\spec A$.
+The cocycle condition is seen to be true, so that we may glue the $Z\cap\spec A$s together along the $Z\cap\spec A\cap\spec B$s to form a sheaf $Z$.
+
+On $\spec A\subseteq X$ we have that $Z\cap\spec A$ is precisely what we defined to be $Z\cap\spec A$, that is $\spec A/I_A$.
+Thus we may define $Z\to Z_i$ affine-locally by the projections $\spec A/I_A\to\spec A/I_i$, which is then clearly a closed embedding.
+And $Z\inj Z_i\inj X$ is just the closed embedding $Z\inj X$.
+Call $Z$ the intersection of the $Z_i$s.
+
+Now let $Z_i$ be the collection of closed subschemes of $X$ through which $f$ factors, and let $Z$ be their intersection.
+Let $\spec B\subseteq Y$ be affine open which maps by $f$ into affine open $\spec A\subseteq X$.
+Let $Z_i\cap\spec A=\spec A/I_i$, so that $f$ factors as $\spec B\to\spec A/I_i\inj\spec A\inj X$.
+So the ring map $A\to B$ factors through each $A/I_i$, thus it must factor uniquely through $A/I_A$ (where $I_A=\sum_iI_i$), thus $f$ factors uniquely as
+$\spec B\to\spec A/I_A=Z\cap\spec A\inj Z$.
+By uniqueness, we see that these glue to form a map $Y\to Z$ through which $f$ factors.
+Explicitly, if $\spec B_g=\spec B'_{g'}$ then the maps $\spec B_g\to Z$ and $\spec B'_{g'}\to Z$ are the same (by uniqueness), so $\spec B\to Z$ and $\spec B'\to Z$
+agree on their intersection.
+
+So $f$ factors through $Z\inj X$.
+Conversely if $f$ factors through any other closed subscheme, by definition it is one of the $Z_i$s.
+And by definition $Z\inj X$ factors through $Z_i\inj X$.
+
+Uniqueness is more clear.
+If $Z'$ were another such closed subscheme, then by definition $Z\inj X$ factors through $Z'\inj X$ and vice versa (because $f$ factors through $Z$ and $Z'$).
+That is, there are closed embeddings $Z\inj Z'$ and $Z'\inj Z$ through which $Z\inj X$ and $Z'\inj X$ factor.
+These must be inverses because embeddings are monic.
+Explicitly, we have the following commutative diagram
+
+\diagram{
+    Z&X\cr
+    Z'
+}{
+    \diagarrow{from={1,1}, to={1,2}, left cap={(}, text=j, y distance=.15cm}
+    \diagarrow{from={1,1}, to={2,1}, left cap={(}, text=i, x distance=-.2cm, x off=-.1cm}
+    \diagarrow{from={2,1}, to={1,1}, left cap={(}, text=i', x distance=.2cm, x off=.1cm}
+    \diagarrow{from={2,1}, to={1,2}, left cap={(}, text=j', y distance=-.15cm}
+}
+So that
+$$ j\circ i'\circ i = j'\circ i = j , $$
+and since $j$ is monic we see $i'i=\id$.
+And similarly $ii'=\id$.
+
+Thus $Z=Z'$, and $Z$ is unique as desired.
+
+\bprob[title={Hartshorne II.4.6}]
+
+    Let $f\colon X\to Y$ be a proper morphism of affine varieties.
+    Show that $f$ is finite.
+
+\eprob
+
+Let $X=\spec A$ and $Y=\spec B$ so that $f$ is induced by an algebra map $\phi\colon B\to A$.
+Because $f$ is proper, thus finite type, this means $\phi$ is finite type.
+To show that $f$ is finite, we want to show that $\phi$ is an integral map.
+
+Because $X$ and $Y$ are varieties, this means $A$ and $B$ are domains.
+Let $K$ be the field of fractions of $A$; we will show that $B$'s integral closure in $K$ contains $A$.
+To show this it is sufficient to show that if $R\subseteq K$ is a valuation ring of $K$ containing $\phi(B)$, then it contains $A$.
+Consider the following commutative diagram
+
+\diagram{
+    K&A\cr
+    R&B
+}{
+    \diagarrow{from={1,2}, to={1,1}, left cap={(}}
+    \diagarrow{from={2,1}, to={1,1}, left cap={(}}
+    \diagarrow{from={2,2}, to={1,2}, text=\phi, x distance=.15cm}
+    \diagarrow{from={2,2}, to={2,1}}
+}
+
+By the valuative criterion for properness, there is a (unique) morphism $A\to R$ making this diagram commute:
+
+\diagram{
+    K&A\cr
+    R&B
+}{
+    \diagarrow{from={1,2}, to={1,1}, left cap={(}}
+    \diagarrow{from={2,1}, to={1,1}, left cap={(}}
+    \diagarrow{from={2,2}, to={1,2}, text=\phi, x distance=.15cm}
+    \diagarrow{from={2,2}, to={2,1}}
+    \diagarrow{from={1,2}, to={2,1}}
+}
+
+We see that this arrow must be an inclusion as the top triangle commutes, so that $A\subseteq R$.
+And thus
+$$ A \subseteq \bigcap_{\phi(B)\subseteq R\text{ valuation ring}}R , $$
+which is the integral closure of $\phi(B)$.
+Thus $\phi\colon A\to B$ is integral and of finite type, so it is finite.
+
+\bprob[title={Hartshorne II.4.10}]
+
+    The goal of this exercise is to prove {\emphcolor Chow's lemma}, which says as follows.
+    Let $X$ be proper over a Noetherian scheme $S$.
+    Then there is a scheme $X'$ and a morphism $g\colon X'\to X$ such that $X'$ is projective over $S$, and there is an open dense
+    $U\subseteq X$ such that $g$ induces an isomorphism $g^{-1}U\isoto U$.
+
+    Prove this as follows.
+    \benum
+        \item Reduce to the case that $X$ is irreducible.
+        \item Show that $X$ can be covered with finitely many open subschemes $U_i$, for $i=1,\dots,n$, each of which is quasiprojective over $S$.
+        Let $U_i\inj P_i$ be an open embedding into a scheme which is projective over $S$.
+        \item Define $U=\bigcap_iU_i$ and consider the map
+        $$ f\colon U \to X\times_SP_1\times_S\cdots\times_SP_n , $$
+        induced from the universal property of the fiber product and the open embeddings $U\inj X$ and $U\inj P_i$.
+        Let $X'$ be the scheme-theoretic image of $U$ and $g\colon X'\to X$ the projection onto the first factor.
+        Define $h\colon X'\to P_1\times_S\cdots\times_SP_n$ be the projection onto the remaining factors.
+        Show that $h$ is a closed embedding, so that $X'$ is projective over $S$.
+        \item Show that $g^{-1}U\to U$ is an isomorphism, completing the proof.
+    \eenum
+
+\eprob
+
+\benum
+    \item Because $X\to S$ is a proper morphism and thus of finite type over a Noetherian scheme, $X$ is also Noetherian.
+    In particular it has finitely many irreducible components $X_1,\dots,X_n$.
+    Suppose that for each $i$ there is a morphism $g_i\colon X'_i\to X_i$ and open $U_i$ satisfying the lemma.
+    Because $X_i$ is irreducible, all nonempty open subsets are dense, and thus we may replace $U_i$ with the smaller $U_i-\bigcup_{j\neq i}X'_j$ so that it is disjoint from the
+    other $X'_j$s.
+    Then define $X'=\coprod_iX'_i$ and $U=\bigsqcup_iU_i\subseteq X$; because $U\cap Z_i=U_i$, it restricts to an open subset in each element of a finite closed cover, so $U$ is open.
+    The morphism $g\colon X'\to X$ is given by the $g_i$s, and we see that $g^{-1}U=\coprod_ig^{-1}_iU_i\cong\bigsqcup_iU_i=U$.
+    The disjoint finite union of projective schemes is projective, so $X'$ is projective over $S$.
+
+    This last claim is because we can embed $\bP^n\amalg\bP^m\inj\bP^{n+m+1}$ intuitively by mapping the homogeneous coordinates of $\bP^n$ to the first $(n+1)$ of $\bP^{n+m+1}$
+    and those of $\bP^m$ to the last $(m+1)$.
+    More explicitly, consider the projections $\bZ[x_0,\dots,x_n,y_0,\dots,y_m]\to\bZ[x_0,\dots,x_n],\bZ[y_0,\dots,y_m]$.
+    We see that the preimage of a homogeneous prime under these projections is an homogeneous prime, and following the solution in the previous homework (Hartshorne II.2.14) we see
+    that these induce maps $\bP^n,\bP^m\to\bP^{n+m+1}$.
+    These are closed embeddings, as the preimage of $D_+^{n+m+1}(x_i)\cong\bA^{n+m+1}$ in $\bP^n$ is $D_+^n(x_i)\cong\bA^n$ and empty in $\bP^m$.
+    The induced ring maps are both surjective.
+
+    Because fiber products commute with disjoint unions, $\bP^n_S\amalg\bP^m_S\cong(\bP^n\amalg\bP^m)\times S$.
+    And closed embeddings are closed under products, so the map $(\bP^n\amalg\bP^m)\times S\inj\bP^{n+m+1}\times S=\bP^{n+m+1}_S$ is a closed embedding.
+
+    So if $X'_i\inj\bP^{n_i}_S$ are projective, then $X'\inj\coprod_i\bP^{n_i}_S$ is projective as well.
+
+    \item Cover $S$ with finitely many affine open subschemes $\spec B_i$, and because $X\to S$ is of finite type the preimage of each $\spec B_i$ can be covered with finitely
+    many affine open subschemes $\spec A_{ij}$ such that $B_i\to A_{ij}$ is of finite type.
+    This means that there is a surjection $B_i[\bar x]\to A_{ij}$ so that there is a closed embedding $\spec A_{ij}\inj\bA^{n_{ij}}_{B_i}$.
+    And $\bA^{n_{ij}}_{B_i}=\bA^{n_{ij}}\times\spec B_i\inj\bA^{n_{ij}}\times S$ is an open embedding, and we can take an open embedding $\bA^{n_{ij}}\inj\bP^{n_{ij}}$.
+    Thus we have a composition of embeddings
+    $$ \spec A_{ij} \xinj{\text{closed}} \bA^{n_{ij}}_S \xinj{\text{open}} \bP^{n_{ij}}_S , $$
+    so that we have a locally clolsed embedding $\spec A_{ij}$ into projective space.
+
+    But we want to reverse the embeddings: first we want an open embedding, and then a closed one.
+    In general this is not possible, but here our schemes are Noetherian so we can.
+    That is, if $X\xinj{\text{closed}}U\xinj{\text{open}}Y$ is a locally closed embedding with $Y$ Noetherian, then $X$ is an open subscheme of its scheme-theoretic image
+    (defined in \refmath{schemetheoreticimage}).
+    To do this we can show that the scheme-theoretic image may be computed locally, and thus $X=Z\cap U$ where $Z$ is $X$'s scheme-theoretic image.
+    The only proof of this I am familiar with uses quasicoherent sheaves, I am not sure if this result was discussed in class.
+
+    Reindexing $\spec A_{ij}$ as $U_i$, we see that these $U_i$ are open subschemes of projective schemes, as desired.
+
+    \item 
+\eenum
+
+\bye
+
