@@ -1,4 +1,7 @@
-\subsection{Locally free sheaves}
+\CompileThis
+\subsection{Invertible sheaves, aka line bundles}
+
+\subsubsection{Locally free sheaves}
 
 Recall that a vector bundle on a manifold $M$ is a map $V\to M$ where the manifold $V$ locally looks like $M\times\bR^n$.
 That is, there are local trivializations: $M$ is covered by open subsets $U$ where $V|_U\cong U\times\bR^n$ (here $V|_U$ is
@@ -128,4 +131,329 @@ We now turn to the setting of schemes, and locally free sheaves on schemes.
 Clearly locally free sheaves are quasicoherent: they locally look like $\spec A^{\oplus I}=\tilde{A^{\oplus I}}$.
 They are also further clearly finitely presented sheaves.
 
+\subsubsection{The quasicoherent sheaf of a graded module}
+
+Let $S_\bul$ be a graded $A$-scheme, so that it defines the $A$-scheme $\Proj S_\bul$ whose points are relevant prime ideals, and its distinguished
+open subsets are $\dof_+(f)=\set{\p\in\Proj S_\bul}[f\notin\p]$ where $f$ is homogeneous of positive degree, and this has the 
+structure of the affine scheme $\spec S_\bul[1/f]_0$.
+Here $S_\bul[1/f]_0$ is the degree-$0$ part of $S_\bul[1/f]$.
+
+Now let $M_\bul$ be a graded $S_\bul$-module.
+That is, $M_\bul=\bigoplus_nM_\bul$ and multiplication by $S_\bul$ respects grading: $S_n\cdots M_m$ maps into $M_{n+m}$.
+Here we allow $M_\bul$ to have negative grading.
+
+For $f\in S_\bul$ homogeneous of positive degree, $M_\bul[1/f]_0$ is an $S_\bul[1/f]_0$-module.
+Thus consider the quasicoherent sheaf $\tilde{M_\bul[1/f]_0}$ on $\dof_+(f)$.
+On $D_+(fg)$ there is an obvious isomorphism $\tilde{M_\bul[1/f]_0}|_{\dof_+(fg)}\cong\tilde{M_\bul[1/g]_0}|_{\dof_+(fg)}$
+as both are associated to $M_\bul[1/fg]_0$.
+These isomorphisms are easily seen to satisfy the cocycle condition, so we may glue them together to form a sheaf $\tilde{M_\bul}$
+on $\Proj S_\bul$.
+Clearly $\tilde{M_\bul}$ is quasicoherent, as locally it looks like the associated module $\tilde{M_\bul[1/f]_0}$.
+
+Let $\p\in\Proj S_\bul$ and let $f$ be homogeneous of positive degree so that $\p\in\dof_+(f)$.
+Then the stalk of $\tilde{M_\bul}$ at $\p$ is
+$$ \tilde{M_\bul}_\p = (M_\bul[1/f]_0)_{(\p_f)_0} , $$
+where $\p_f\leq S_\bul[1/f]$ is the localized prime ideal, and $(\p_f)_0$ is its zero-degree part.
+We claim that there is a natural isomorphism
+$$ (M_\bul[1/f]_0)_{(\p_f)_0} \cong (M_\bul)_{\p,0} \quad\text{(the zero-degree part of $(M_\bul)_\p$)} . $$
+
+In general if $T$ is a homogeneous multiplicatively closed subset of $S_\bul$, then
+$$ M_\bul[T^{-1}]_0 \cong M_0[T^{-1}_0] , $$
+where $T_0$ is the set of degree-zero elements of $T$.
+Indeed, $T_0$ acts bijectively on $M_\bul[T^{-1}]_0$, so there is a canonical map from the right to the left.
+And we can see that this is an isomorphism.
+
+Thus
+$$ (M_\bul[1/f]_0)_{(\p_f)_0} \cong ((M_\bul[1/f])_{\p_f})_0 \cong ((M_\bul)_\p)_0 , $$
+where the last isomorphism is because localizing first on a smaller set and then on a larger one is the same as localizing at the larger one.
+So we have a natural isomorphism
+$$ \tilde{M_\bul}_\p \cong ((M_\bul)_\p)_0 . $$
+By natural we mean that any $f$ gives the same isomorphism.
+
+If $\phi\colon M_\bul\to N_\bul$ is a morphism of graded modules, then it defines a morphism of quasicoherent sheaves $\tilde\phi\colon\tilde{M_\bul}\to\tilde{N_\bul}$.
+On $\dof_+(f)$ we have a unique morphism $M_\bul[1/f]_0\to N_\bul[1/f]_0$ induced by $\phi$ which defines $\tilde{M_\bul}|_{\dof_+(f)}\to\tilde{N_\bul}_{\dof_+(f)}$.
+By uniqueness, these morphisms glue together to give $\tilde\phi$.
+This is clearly functorial, so we have a functor
+$$ \GrMod_{S_\bul} \to \QCoh_{\Proj S_\bul} . $$
+Note that this functor is exact.
+This is because localization is exact, and so the local construction is exact.
+
+Note that in particular
+$$ \tilde{S_\bul} = \Proj S_\bul . $$
+
+\bremark
+
+    This is not an equivalence of categories, as it may map non-isomorphisms to isomorphisms.
+    For instance if $M_\bul$ and $N_\bul$ agree for large enough degrees, then $\tilde{M_\bul}\cong\tilde{N_\bul}$.
+    This is because our construction above can be restricted to $\dof_+(f)$ for $f$ of large enough degrees; these still cover $\Proj S_\bul$.
+
+\eremark
+
+Note that $M_0$ can be mapped into every $M_\bul[1/f]_0$ canonically.
+Thus by uniqueness, this defines a morphism $M_0\to\Gamma(\Proj S_\bul,\tilde{M_\bul})$ of $S_0$-modules.
+We take an $m_0\in M_0$ and look at the local sections $m_0\in M_\bul[1/f]_0$, and these glue together to give a global section.
+
+\bremark
+
+    Let $I_\bul\leq S_\bul$ be a graded ideal.
+    Then $\tilde{I_\bul}$ is a quasicoherent sheaf of ideals of $\Proj S_\bul$.
+    It being a sheaf of ideals is immediate from $\tilde\bul$ being exact and $\tilde{S_\bul}=\Proj S_\bul$.
+    Thus it forms a closed subscheme of $\Proj S_\bul$.
+    It is easy to see that this is just $\Proj(S_\bul/I_\bul)$.
+
+\eremark
+
+\subsubsection{Serre's twisting sheaves}
+
+\bdefn
+
+    Let $M_\bul$ be a graded $S_\bul$-module and $m\in\bZ$ be an integer.
+    Define $M(m)_\bul$ to be the graded $S_\bul$-module obtained by shifting $M_\bul$'s grading:
+    $$ M(m)_n = M_{m+n} . $$
+    Then one has that $M(m)_\bul[1/f]_0\cong M_\bul[1/f]_m$ for all homogeneous $f\in S_+$.
+    Thus $\tilde{M(m)_\bul}$ is $\tilde{M_\bul[1/f]_m}$ on $\dof_+(f)$.
+
+    Define {\emphcolor Serre's twisting sheaf} $\O_{\Proj S_\bul}(m)$ to be $\tilde{S(m)_\bul}$.
+    This is a quasicoherent sheaf on $\Proj S_\bul$.
+    We may also write this as $\O(m)$ if $S_\bul$ is understood.
+
+\edefn
+
+Recall that a graded ring $S_\bul$ is {\emphcolor generated in degree $1$} if $S_1$ generates $S_\bul$ as an $S_0$-algebra.
+
+\blemm
+
+    If $S_\bul$ is generated in degree $1$, then $\O(m)$ is an invertible sheaf for all $m$.
+
+\elemm
+
+\bproof
+
+    We will show that $\O(m)$ is trivial on $\dof_+(f)$ where $f$ has degree $1$.
+    Because $S_\bul$ is generated in degree $1$, these distinguished opens cover $\Proj S_\bul$ and this is sufficient.
+
+    Now, $\O(m)$ on $\dof_+(f)$ is $\tilde{S(m)_\bul[1/f]_0}=\tilde{S_\bul[1/f]_m}$.
+    And $\Proj S_\bul$ on $\dof_+(f)$ is $\spec S_\bul[1/f]_0$.
+    So we want to show that $S_\bul[1/f]_m\cong S_\bul[1/f]_0$ as $S_\bul[1/f]_0$-modules.
+    Define
+    $$ \displaylines{
+        \phi\colon S_\bul[1/f] \to S_\bul[1/f],\qquad \phi(x) = x\cdot f^m\cr
+        \psi\colon S_\bul[1/f] \to S_\bul[1/f],\qquad \phi(x) = x\cdot\frac1{f^m} .
+    } $$
+    These are morphisms of $S_\bul[1/f]$-modules, and are mutual inverses.
+    Restricting to degrees $0$ and $m$ we see that these form $S_\bul[1/f]_0$-module isomorphisms
+    $$ \phi\colon S_\bul[1/f]_0 \cong S_\bul[1/f]_m \colon\psi $$
+    as desired.
+    \qed
+
+\eproof
+
+\bexam
+
+    Consider $\O(m)$ on $\bP^n_A$.
+    A global section of $\O(m)$ is a tuple $f_i\in A[x_0,\dots,x_n,1/x_i]_m$ for $i=0,\dots,n$ such that $f_i|_{\dof_+(x_ix_j)}=f_j|_{\dof_+(x_ix_j)}$ for all
+    $i,j$.
+    If $f_i(\bar x)=p_i(\bar x)/x_i^{k_i}$ for a homogeneous polynomial $p_i\in A[x_0,\dots,x_n]$, then the restriction of $f_i$ is
+    $$ \res f_i = \frac{p_i\cdot x_j^{k_i}}{(x_ix_j)^{k_i}} . $$
+    Thus we have
+    $$ \frac{p_i\cdot x_j^{k_i}}{(x_ix_j)^{k_i}} = \frac{p_j\cdot x_i^{k_j}}{(x_ix_j)^{k_j}} . $$
+    Multiplying out we have
+    $$ p_i\cdot x_j^{k_j} = p_j\cdot x_i^{k_i} . $$
+    Now $x_i$ is prime, and since it doesn't divide $p_i$ we must have that $x_i^{k_i}$ divides $p_i$ in $k[x_0,\dots,x_n]$.
+    That is to say, the $f_i$ are just homogeneous $m$-polynomials which all are equal.
+
+    Thus
+    $$ \Gamma(\bP^n_A,\O(m)) = \set{\text{homogeneous polynomials of degree $m$}} . $$
+    When $A=k$ is a field, the dimension of this over $k$ is $\binom{n+m}m$.
+    In particular, we see that $\O(m_1)$ and $\O(m_2)$ are not isomorphic when $m_1\neq m_2$.
+
+\eexam
+
+\bdefn
+
+    Let $S_\bul$ be generated in degree $1$.
+    Let $\F$ be a quasicoherent sheaf over $\Proj S_\bul$, then for $m\in\bZ$ define $\F(m)=\F\otimes\O(m)$.
+    This is called the {\emphcolor twisting of $\F$} (by $m$ or $\O(m)$).
+
+\edefn
+
+\blemm
+
+    Let $M_\bul$ be a graded $S_\bul$-module, then $\tilde{M_\bul}(m)\cong\tilde{M(m)_\bul}$.
+
+\elemm
+
+\bproof
+
+    On $\dof_+(f)$, $\tilde{M_\bul}$ is $\spec M_\bul[1/f]_0$ and $\O(m)$ is $\spec S_\bul[1/f]_m$.
+    Then consider
+    $$ M_\bul[1/f]_0 \otimes S_\bul[1/f]_m \to M_\bul[1/f]_m $$
+    given by multiplication: $x\otimes s\mapsto xs$.
+    We see that these glue together to give
+    $$ \tilde{M_\bul}(m) \to \tilde{M(m)_\bul} . $$
+    If $f$ has degree $1$ then this has an inverse given by mapping $x$ to $x/f^m\otimes f^m$.
+    Thus this is an isomorphism.
+    \qed
+
+\eproof
+
+\bcoro
+
+    $\O(m_1)\otimes\O(m_2)\cong\O(m_1+m_2)$.
+
+\ecoro
+
+\bproof
+
+    By the previous lemma
+    $$ \O(m_1)\otimes\O(m_2) = \O(m_1)(m_2) \cong \tilde{S_\bul(m_1)(m_2)} = \tilde{S_\bul(m_1+m_2)} = \O(m_1+m_2) . \qed $$
+
+\eproof
+
+Let $S_\bul$ and $T_\bul$ be graded rings and $\phi\colon S_\bul\to T_\bul$ a morphism of graded rings (i.e.\ it preserves degrees).
+Then define
+$$ U = \set{\p\in\Proj T_\bul}[\phi(S_+)\nsubseteq\p] \subseteq \Proj T_\bul , $$
+which is the union of $\dof_+(\phi f)$ for homogeneous $f\in S_+$, and is thus open.
+Then we can define $\phi^*\colon U\to\Proj S_\bul$ by mapping $\p$ to $\phi^{-1}\p$.
+The preimage of a homogeneous ideal under a morphism of graded rings is homogeneous, so this is well-defined.
+Furthermore
+$$ (\phi^*)^{-1}\dof_+(f) = \set{\p\in U}[f\notin\phi^{-1}\p] = U\cap\dof_+(\phi f) = \dof_+(\phi f) $$
+so that $\phi^*$ is continuous.
+We can define a morphism of schemes by restricting to the affine case: $\phi^*\colon\dof_+(\phi f)\to\dof_+(f)$ corresponds to the map
+$S_\bul[1/f]_0\to T_\bul[1/\phi f]_0$ given by localization.
+These maps glue together to give a morphism of schemes.
+
+Thus we see that $\Proj$ is not exactly functorial, at least not from the category of graded rings.
+Note that $U=\Proj T_\bul$ iff $\vof(\phi(S_+))=\emptyset$, which is iff $T_+\subseteq\sqrt{\phi(S_+)}$.
+So we could restrict our category to the category of graded rings with morphisms satisfying $T_+\subseteq\sqrt{\phi(S_+)}$.
+
+\blemm
+
+    Let $\phi\colon S_\bul\to T_\bul$ be a morphism of graded rings which induces the morphism of schemes $\hat\phi\colon U\to\Proj S_\bul$
+    defined above.
+    Then for any graded $S_\bul$-module $M_\bul$, $\hat\phi^*(\tilde{M_\bul})=\tilde{M_\bul\otimes_{S_\bul}T_\bul}|_U$.
+    And for a graded $T_\bul$-module $N_\bul$, $\hat\phi_*(\tilde{N_\bul}|_U)=\tilde{(N_\bul)_{S_\bul}}$.
+
+    Here $(N_\bul)_{S_\bul}$ is the restriction of $N_\bul$ to $S_\bul$; we will denote it by $N_{S,\bul}$.
+
+\elemm
+
+\bproof
+
+    We can look at the pullback affine-locally, so that $\hat\phi$ looks like the $\spec T_\bul[1/\phi f]_0\to\spec S_\bul[1/f]_0$ given by
+    localizing $\phi$.
+    Then $\tilde{M_\bul}$ is $\tilde{M_\bul[1/f]_0}$ and pulling it back is the sheaf associated to $M_\bul[1/f]_0\otimes_{S_\bul[1/f]_0}T_\bul[1/\phi f]_0$.
+    And $\tilde{M_\bul\otimes_{S_\bul}T_\bul}$ on $\spec T_\bul[1/\phi f]_0$ is the sheaf associated to
+    $(M_\bul\otimes_{S_\bul}T_\bul)[1/\phi f]_0$, and because localization (and taking degree-zero) commutes with tensoring, this is just
+    $M_\bul[1/f]_0\otimes_{S_\bul[1/f]_0}T_\bul[1/f]_0$ as desired.
+
+    For the pushforward, we have that
+    $$ \Gamma(\spec S_\bul[1/f]_0,\hat\phi_*(\tilde{N_\bul}|_U)) \cong \Gamma(\spec T_\bul[1/\phi f]_0,\tilde{N_\bul}) = N_\bul[1/\phi f]_0 . $$
+    And this is just the sections of $(N_\bul)_{S_\bul}$ on $\spec S_\bul[1/f]_0$.
+    \qed
+
+\eproof
+
+\bcoro
+
+    Let $S_\bul,T_\bul$ be graded rings which are both generated in degree $1$.
+    Let $\phi\colon S_\bul\to T_\bul$ be a morphism of graded rings inducing the morphism of schemes $\hat\phi\colon U\to\Proj S_\bul$.
+    Then $\hat\phi^*(\O_{S_\bul}(n))=\O_{T_\bul}(n)|_U$ and $\hat\phi_*(\O_{T_\bul}(n)|_U)=(\hat\phi_*\O_U)(n)$.
+
+    Recall that $\F(n)=\F\otimes_{\O_X}\O_X(n)$.
+
+\ecoro
+
+\subsubsection{Morphisms to projective space}
+
+We geometrically view $\bP^n$ as lines in $\bA^{n+1}$ which pass through the origin.
+When our base ring is an algebraically closed field, there is a correspondence between the closed points of $\bP^n$ and these lines.
+In any case, classically points of $\bP^n$ are represented by $[x_0:\cdots:x_n]$ with $x_i$ not all zero, and equivalence given by scalar multiplication:
+$[x_0:\cdots:x_n]=[\lambda x_0:\cdots:\lambda x_n]$.
+Then we should have a projection $\bA^{n+1}-0\to\bP^n$ by $(x_0,\dots,x_n)\mapsto[x_0:\cdots:x_n]$.
+
+In the language of schemes such a morphism can be constructed.
+Recall that for homogeneous $f$ of positive degree, $\dof_+(f)=\spec A[x_0,\dots,x_n,1/f]_0$ and $\dof(f)=\spec A[x_0,\dots,x_n,1/f]$.
+Thus we can form a morphism $\dof(f)\to\dof_+(f)$ given by inclusion.
+These morphisms clearly agree on overlaps, so that these form a morphism from $\bigcup_{\deg f>0}\dof(f)\to\bP^n$.
+Note that $\bigcup_{\deg f>0}\dof(f)$ is everything but the maximal ideal $(x_1,\dots,x_n)$, which we view as the point $0$ (not $(0)$) in $\bA^{n+1}$.
+Thus we have a morphism $\bA^{n+1}-0\to\bP^n$.
+
+Now suppose $X$ is an $A$-scheme and $f_0,\dots,f_n\in\Gamma(X,\O_X)$ are $(n+1)$-global sections with no common zeros.
+This means that for all $p\in X$, there is an $f_i$ such that $f_i(p)\neq0$, i.e.\ $(f_i)_p\notin\m_{X,p}$.
+Then these define a morphism $X\to\bP^n$, which think of as mapping $p\in X$ to $[f_0(p),\dots,f_n(p)]$.
+
+First of all, $\bar f=(f_0,\dots,f_n)$ defines a morphism $A[x_0,\dots,x_n]\to\Gamma(X,\O_X)$ which defines a morphism $\bar f\colon X\to\bA^{n+1}$.
+We claim that $0$ is not in the image of this morphism, so that we can restrict it to $X\to\bA^{n+1}-0$.
+According to the construction in \refmath[lemma]{specadjconstruction}, the morphism $X\to\bA^{n+1}$ is given by mapping $p\in X$ to the preimage
+of $\m_{X,p}\leq\O_{X,p}$ in $A[x_0,\dots,x_n]\to\Gamma(X,\O_X)\to\O_{X,p}$.
+That is,
+$$ \bar f(p) = \set{q(x_0,\dots,x_n)}[q(f_0,\dots,f_n)_p\in\m_{X,p}] . $$
+So we see $\bar f(p)=(x_0,\dots,x_n)$ iff $f_i\in\m_{X,p}$ for all $i$, which cannot occur.
+Thus $0$ is not in the image of $\bar f$, and so we have a composition
+$$ X \xtos{(f_0,\dots,f_n)} \bA^{n+1} - 0 \xtos{[x_0:\cdots:x_n]} \bP^n . $$
+
+Now let $g$ be a section of $X$ which is never zero.
+Then $gf_i$ are still never zero, so we have another morphism $X\xtos{[gf_0:\cdots:gf_n]}\bP^n$.
+We claim that this is the same as $[f_0:\cdots:f_n]$.
+On the topological level, $g\bar f\colon X\to\bA^{n+1}-0$ maps $p\in X$ to $g\bar f(p)=\set{q}[q(g\bar f)\in\m_{X,p}]$.
+Then if $x_i\notin\bar f(p)$, $x_i\notin g\bar f(p)$, because $gf_i\in\m_{X,p}$ iff $f_i\in\m_{X,p}$.
+And the morphism $\dof(x_i)\to\dof_+(x_i)$ is given by mapping a prime ideal $\p\in\dof(x_i)$ to $\p[1/x_i]_0$.
+Thus $g\bar f(p)$ is mapped to
+$$ \set{\frac q{x_i^k}}[\text{$q$ homogeneous of degree $k$ and $q(g\bar f)(p)=0$}] . $$
+If $q$ is homogeneous of degree $k$, then $q(g\bar f)=g^kq(\bar f)$ which is zero at $p$ iff $q(\bar f)$ is.
+Thus this is equal to the image of $\bar f(p)$.
+So the two maps are the same topologically.
+
+We can similarly see that the morphisms are the same on the level of sheaves.
+
+\blemm
+
+    Let $f_0,\dots,f_n\in\Gamma(X,\O_X)$ be global sections with no common zero.
+    Then these define a morphism of schemes $X\to\bP^{n+1}$ denoted $[f_0:\cdots:f_n]$.
+    If $g\in\Gamma(X,\O_X)$ has no zeros, then there is an equality of morphisms $[gf_0:\cdots:gf_n]=[f_0:\cdots:f_n]$.
+
+\elemm
+
+We can generalize this.
+Let $\F$ be a locally free sheaf on a scheme $X$, and let $s\in\Gamma(X,\F)$ be a global section.
+Then $s$ defines a morphism $s\colon\F^\vee\to\O_X$ by the isomorphism $\F\cong\F^{\vee\vee}$.
+The image of this morphism is then a quasicoherent sheaf (as it is an Abelian category), and so it defines a closed subscheme of $X$.
+Call this closed subscheme $\vof(s)$.
+
+Let us consider this locally.
+Let $\spec A\subseteq X$ be an affine open over which $\F$ is trivial: $\F|_{\spec A}\cong\O_{\spec A}^{\oplus n}$.
+Then $s=\bar s=(s_1,\dots,s_n)\in A^{\oplus n}$.
+And $s\colon\F^\vee\to\O_X$ is locally $s\colon\O_{\spec A}^{\oplus n,\vee}\to\O_{\spec A}$ which maps $(\phi_1,\dots,\phi_n)$ to
+$\sum_i\phi_i(s_i)$.
+Under the isomorphism $\O_{\spec A}^\vee\cong\O_{\spec A}$, this corresponds to $s\colon\O_{\spec A}^{\oplus n}\to\O_{\spec A}$ which maps
+$(t_1,\dots,t_n)$ to $\sum_is_it_i$.
+Thus its image is just the ideal $(s_1,\dots,s_n)$.
+
+And thus $\vof(s)\cap\spec A=\vof(s_1,\dots,s_n)$.
+Note that $(s_1,\dots,s_n)\leq\p$ for prime $\p\leq A$ iff $(s_i)_\p\in\m_{X,\p}$ for all $i$.
+Thus on $\spec A$, $\vof(s)$ is the set of points $\p$ where $s_i(\p)=0$ for all $i$.
+
+\blemm
+
+    Let $X$ be a scheme and $\L$ an invertible sheaf on $X$.
+    Furthermore let $s_0,\dots,s_n\in\Gamma(X,\L)$ be $(n+1)$ global sections of $\L$ with no common zeros.
+    Then there is a morphism $[s_0:\cdots:s_n]\colon X\to\bP^n$.
+
+\elemm
+
+\bproof
+
+    Suppose $\L$ is trivial on $U$, so that $s^U_0,\dots,s^U_n\in\Gamma(U,\O_U)$ have no common zeros.
+    These then define $U\to\bP^n$ by the above lemma.
+    Now if $\L$ is also trivial on $V$ (with a potentially different trivialization), then let $g\colon\O_{U\cap V}\isoto\O_{U\cap V}$
+    be the transition function so that $s^V_i|_{U\cap V}=g(s^U_i|_{U\cap V})$.
+    We can view $g$ as an element of $\O_{U\cap V}$, so that $s^V_i=gs^U_i$ on $U\cap V$.
+    Because $g$ is an isomorphism, it has no zeroes, and thus by the above lemma $[s^V_0:\cdots:s^V_n]=[s^U_0:\cdots:s^U_n]$.
+    Thus we may glue these morphisms together to give $[s_0:\cdots:s_n]$.
+
+    Note in particular that this definition is independent of choice of trivialization.
+    \qed
+
+\eproof
 
