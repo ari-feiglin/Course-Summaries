@@ -1,0 +1,326 @@
+\subsection{Stabilization}
+
+By a {\emphcolor pointed space} we mean a topological space $X$ with a distinguished point $*\in X$.
+A map of pointed spaces $(X,x)\to(Y,y)$ is a continuous map $X\to Y$ which maps $x$ to $y$.
+Thus we may form a category of pointed spaces $\Top_*$.
+A {\emphcolor pointed homotopy} is a continuous map $F\colon[0,1]\times(X,x)\to(Y,y)$ such that
+$F(t,x)=y$ for all $t$ ($F_t$ is a pointed map).
+
+We write $[(X,x),(Y,y)]$ for the set of pointed homotopy classes of maps $(X,x)\to(Y,y)$.
+If we wish to leave the distinguished points implicit, we may write $[X,Y]_*$.
+
+Note that $\Top_*$ may be viewed as the comma category $*/\Top$.
+Thus it is a complete category.
+Let $(X_i,*_i)$ be pointed spaces, then their coproduct in $\Top_*$ is the {\emphcolor wedge sum}:
+$$ X_1\vee X_2 = \frac{X_1\amalg X_2}{*_1\amalg*_2} , $$
+i.e.\ we identify the two base points in $X_1\amalg X_2$.
+The base point of the wedge product is the class of $[*_1]=[*_2]$.
+
+The product of pointed spaces is just their product as topological spaces, where the distinguished point is
+$(*_1,*_2)$.
+But the product doesn't have many desired properties.
+We may though define a pointed map
+$$ X_1\vee X_2 \to X_1\times X_2,\qquad x_1\mapsto(x_1,*_2)\text{ and }x_2\mapsto(*_1,x_2) . $$
+This is clearly injective, and quotienting by its image yields the {\emphcolor smash product}:
+$$ X_1\wedge X_2 = \frac{X_1\times X_2}{X_1\vee X_2} . $$
+The {\emphcolor suspension} of $X$ is
+$$ \Sigma X = S^1\wedge X , $$
+where we can choose anypoint in $S^1$ to be distinguished.
+
+\blemm
+
+    The wedge sum and smash product are bifunctors $\Top_*\times\Top_*\to\Top_*$.
+
+\elemm
+
+\bproof
+
+    If $f_i\colon X_i\to Y_i$ are pointed maps, then the map
+    $f_1\amalg f_2\colon X_1\amalg X_2\to Y_1\amalg Y_2$ quotients to give
+    $f_1\vee f_2\colon X_1\vee X_2\to Y_1\vee Y_2$.
+    This is easily seen to be functorial.
+
+    Then $f_1\times f_2\colon X_1\times X_2\to Y_1\times Y_2$ can also be quotiented to give
+    $X_1\wedge X_2\to Y_1\wedge Y_2$.
+    This is also seen to be functorial.
+    \qed
+
+\eproof
+
+\blemm
+
+    The smash product is commutative and associative, up to a natural isomorphism.
+    Furthermore the two-point space $S^0$ is a unit for the smash product:
+    $X\wedge S^0\cong S^0\wedge X\cong X$.
+
+    That is to say, $(\Top_*,\wedge)$ is a symmetric monoidal category.
+
+\elemm
+
+\bproof
+
+    We need to find a pointed homeomorphism
+    $$ \phi\colon X\wedge(Y\wedge Z) \isoto (X\wedge Y)\wedge Z . $$
+    We can identify both spaces with a quotient of $X\times Y\times Z$, in which case we see that both
+    spaces are the same.
+    Commutativity is clear.
+
+    Let $S^0=\set{*,0}$ where $*$ is distinguished.
+    Then
+    $$ X\wedge S^0 = \frac{X\times*\amalg X\times0}{X\times*\amalg*\times0} \cong X . $$
+    The coherence conditions are readily checked.
+    \qed
+
+\eproof
+
+\blemm
+
+    $S^k\wedge S^\ell\cong S^{k+\ell}$.
+
+\elemm
+
+\bproof
+
+    We identify (here $D=D^1$)
+    $$ S^n \cong \frac{D^{\times n}}{\partial D^{\times n}} , $$
+    where the distinguished point is the class of the boundary $\partial D^{\times n}$.
+    Then
+    $$ S^k\wedge S^\ell = \frac{S^k\times S^\ell}{S^k\times*\amalg*\times S^\ell} , $$
+    and we may define $D^k\times D^\ell\to S^k\times S^\ell$ by the product of quotients, which
+    composes to give $D^{k+\ell}\to S^k\wedge S^\ell$.
+    We note that
+    $$ \partial D^{k+\ell} = (\partial D^k\times D^\ell)\cup(D^k\times\partial D^\ell) , $$
+    and because $\partial D^k$ is quotiented to the distinguished point of $S^k$, we see that
+    this is mapped into the quotient.
+    That is to say, the map $D^{k+\ell}\to S^k\wedge S^\ell$ quotients to
+    $$ S^{k+\ell} \to S^k\wedge S^\ell . $$
+    Furthermore we can see that this is bijective.
+    As the domain is compact, this must be a homeomorphism (continuous maps from a compact domain are closed).
+    \qed
+
+\eproof
+
+Thus we see that the $k$-fold suspension is
+$$ \Sigma^k X \cong S^k\wedge X . $$
+
+\blemm
+
+    The smash product respects homotopy.
+    That is, if $f\sim f'$ and $g\sim g'$ are homotopic maps, then $f\wedge g\sim f'\wedge g'$.
+
+    In particular suspension respects homotopy.
+
+\elemm
+
+\bproof
+
+    Suppose $f,f'\colon X\to Y$ and $g\colon X'\to Y'$.
+    Let $F$ be a homotopy from $f$ to $f'$, so $F\colon[0,1]\times X\to Y$.
+    Define $g\wedge F\colon[0,1]\times(X'\wedge X)\to Y'\wedge Y$ by
+    $$ (g\wedge F)_t = g\wedge(F_t) , $$
+    that is
+    $$ (g\wedge F)(t,x'\wedge x) = g(x')\wedge F(t,x) . $$
+    We see that
+    $$ (g\wedge F)_0 = g\wedge f,\qquad (g\wedge F)_1 = g\wedge f' , $$
+    so this forms a homotopy from $g\wedge f$ to $g\wedge f'$.
+    We get a similar result on $g$.
+    \qed
+
+\eproof
+
+Recall that the {\emphcolor $n$th homotopy group} of a space $(X,x)$ is
+$$ \pi_n(X,x) = [S^n,(X,x)] . $$
+These have a group structure: if $\gamma_1,\gamma_2\colon S^n\to X$ are pointed maps, we define
+$$ \gamma_1\cdot\gamma_2 S^n \to S^n\vee S^n \xtos{\gamma_1,\gamma_2} X , $$
+where the map $S^n\to S^n\vee S^n$ is the ``squeezing map'' which squeezes $S^n$ along an equator.
+The map $S^n\vee S^n\to X$ is given by the universal property of the coproduct.
+It can be shown that these are homotopy invariant.
+
+The constant map $S^n\to x\inj X$ is the identity of $\pi_n(X,x)$, and the inverse of $\gamma$ is $-\gamma$
+which is the composition of $S^n\to S^n\to X$ where the first arrow is multiplication by $-1$.
+It is a classic result that these are indeed groups for $n\geq1$, and Abelian for $n\geq2$.
+
+Consider the sequence
+$$ [S^{n+k},S^k] \xtos\Sigma{} [S^{n+k+1},S^{k+1}]\xtos\Sigma{} [S^{n+k+2},S^{k+2}] \to\cdots . $$
+Note that we may write this as
+$$ \pi_{n+k}S^k \xtos\Sigma{} \pi_{n+k+1}S^{k+1} \xtos\Sigma{} \pi_{m+k+2}S^{k+2} \to\cdots .\eqcnt $$
+A result by Freudenthal is that this sequence stabilizes: eventually all the arrows are isomorphisms.
+We will now prove this.
+
+\bdefn
+
+    Consider the sequence \gotoleqn.
+    Define its direct limit
+    $$ \pi_n^s = \colim_k \pi_{n_k}(S^k) , $$
+    this is {\emphcolor $n$th stable homotopy group of the sphere}.
+
+\edefn
+
+We now restrict ourselves to a nicer category of spaces.
+
+\bdefn
+
+    A Hausdorff space $Z$ is {\emphcolor compactly generated} if $A\subseteq Z$ is closed iff $A\cap K$
+    is closed for every compact $K\subseteq Z$.
+
+    Let $\CGHaus\subseteq\Top$ be the full subcategory of compactly generated Hausdorff spaces.
+
+\edefn
+
+\blemm
+
+    The inclusion $\CGHaus\inj\Haus$ is a left adjoint.
+    Its right adjoint is called {\emphcolor k-ification}.
+
+\elemm
+
+\bproof
+
+    Let $X$ be a Hausdorff space, then define its {\emphcolor k-ification} $kX$ to be the topological space
+    whose underlying set is $X$, and $A\subseteq \k X$ is closed iff $A\cap K\subseteq K$ is closed for all
+    compact $K\subseteq X$.
+    This is easily seen to be a topology.
+
+    This is also a finer topology than that on $X$: if $A\subseteq X$ is closed, then clearly $A\subseteq \k X$
+    is.
+    Thus we see that it is also Hausdorff.
+    Furthermore it is compactly generated.
+
+    To show this, we claim that $K\subseteq \k X$ is compact iff $K\subseteq X$ is.
+    Note that if $K\subseteq X$ is compact, then for $A\subseteq K$, $A$ is closed in $\k X$ iff $A\subseteq K$
+    is closed.
+    Thus the subspace topology of $K$ in $X$ is the same as in $\k X$: so $K\subseteq \k X$ is compact.
+    And because the map $\k X\to X$ is continuous (on the level of sets it is the identity), if $K\subseteq \k X$
+    is compact then its image in $X$, which is $K$, is also compact.
+    Thus $K\subseteq X$ is compact iff $K\subseteq \k X$ is.
+
+    So we see that $\k X$ is indeed compactly generated.
+    For $A\subseteq\k X$, if $A\cap K$ is closed for all compact $K\subseteq \k X$, then this is true for all
+    compact $K\subseteq X$, and so by definition it is closed in $\k X$.
+
+    Now we need to show that k-ification is right adjoint.
+    That is, we want a bijection
+    $$ \CGHaus(Z,\k X) \cong \Haus(Z,X) $$
+    for $Z\in\CGHaus$.
+    We take $\k X\to X$ as the counit, so that $\CGHaus(Z,\k X)\to\Haus(Z,X)$ is given by postcomposition with
+    $\k X\to X$.
+    So we want to show that if $f\colon Z\to X$ is continuous, it is also continuous as $Z\to \k X$.
+    Let $A\subseteq \k X$ be closed, and $K\subseteq Z$ compact.
+    Then $f(K)\subseteq X$ is compact, and thus $A\cap f(K)$ is closed in $X$.
+    Thus $f^{-1}A\cap f^{-1}(fK)$ is closed, and contains $f^{-1}A\cap K$.
+    Intersecting it then with $K$ means that $f^{-1}A\cap K\subseteq K$ is closed.
+    This is true for all compact $K$, so that $f^{-1}A\subseteq Z$ is closed, as desired.
+    \qed
+
+\eproof
+
+\bdefn
+
+    Let $X$ and $Y$ be topological spaces.
+    Then consider $\Map(X,Y)$, the set of continuous maps $X\to Y$.
+    For $K\subseteq X$ compact and $U\subseteq Y$ open, define
+    $$ V(K,U) = \set{f\colon X\to Y}[f(K)\subseteq U] , $$
+    then the collection of all such $V(K,U)$s forms a subbase for a topology on $\Map(X,Y)$ which we call the {\emphcolor compact-open topology}.
+
+    When dealing with compactly generated spaces, we take $\Map(X,Y)$'s topology to be the k-ification of the compact-open topology.
+    When we need to differentiate between these topologies we will denote them by $\Map(X,Y)_\co$ and $\k\Map(X,Y)$ for the compact-open
+    and its k-ification respectively.
+
+\edefn
+
+If $X$ and $Y$ are Hausdorff, then so too is $\Map(X,Y)_\co$ and thus $\k\Map(X,Y)$.
+Indeed if $f,g\colon X\to Y$ are distinct maps then $f(x)\neq g(x)$ for some $x$, so if we let $f(x)\in U$ and $g(x)\in U$ be disjoint then
+$V(x,U)$ and $V(x,V)$ are disjoint neighborhoods of $f$ and $g$.
+
+\bdefn
+
+    If $X$ and $Y$ are pointed spaces, then let $\Map_*(X,Y)$ be the subspace of $\Map(X,Y)$ (with either topology) consisting of basepoint-preserving maps.
+    It itself is a pointed space, whose distinguished point is the constant map to $Y$'s distinguished point.
+
+\edefn
+
+\blemm
+
+    Let $X$ be compactly generated Hausdorff, then any closed subspace is also compactly generated Hausdorff.
+
+\elemm
+
+\bnote
+
+    In general subspaces of $X\in\CGHaus$ need not be compactly generated.
+
+\enote
+
+\bproof
+
+    Let $Z\subseteq X$ be closed, then compact subspaces of $Z$ are compact subspaces of $X$ (because $X$ is Hausdorff, consider the finite intersection
+    criterion).
+    Thus if $A\subseteq Z$ is a subset such that $A\cap K\subseteq K$ is closed for all compact $K\subseteq Z$, then this is true for all compact $K\subseteq X$.
+    So that $A$ is closed in $X$ and thus in $Z$.
+    \qed
+
+\eproof
+
+From this lemma we have that
+$$ \Map_*(X,Y) = V(*,Y-*)^c $$
+is closed and thus compactly generated when $X$ and $Y$ are in $\CGHaus$.
+
+\bprop
+
+    The map
+    $$ \ev\colon\Map_*(X,Y)\wedge X\to Y,\qquad \ev(f\wedge x) = f(x) $$
+    is continuous, granted that all the spaces here are compactly generated Hausdorff.
+
+\eprop
+
+\bproof
+
+    Firstly it is well-defined: for $f=*$ or $x=*$ then $f(x)=*$, so $\ev$ respects the quotient.
+    \TODO{This}
+
+\eproof
+
+\bprop
+
+    The smash product is closed as a monoidal product of $\CGHaus_*$; its internal hom is $\Map_*$.
+    That is to say, there is a natural isomorphism
+    $$ \Map_*(X\wedge Y,Z) \cong \Map_*(X,\Map_*(Y,Z)) , $$
+    and this isomorphism is actually a homeomorphism.
+
+\eprop
+
+\bproof
+
+    This is essentially just currying.
+    Define
+    $$ \Phi\colon\Map_*(X\wedge Y,Z) \to \Map_*(X,\Map_*(Y,Z)),\qquad \Phi(f)(x)(y) = f(x\wedge y) . $$
+    That is, for $f\colon X\wedge Y\to Z$ define $\Phi(f)\colon X\to\Map_*(Y,Z)$ which maps $x\in X$ to the morphism $y\mapsto f(x\wedge y)$.
+    Conversely define
+    $$ \Psi\colon\Map_*(X,\Map_*(Y,Z)) \to \Map_*(X\wedge Y,Z),\qquad \Psi(f)(x\wedge y) = f(x)(y) . $$
+    If these maps are well-defined, then they are clearly inverses.
+
+    We need to show that if $f\colon X\wedge Y\to Z$ is continuous, so too is $\Phi(f)$.
+    Because k-ification is right-adjoint to inclusion, $\Phi(f)$ is continuous into $\k\Map_*(Y,Z)$ iff it is into $\Map_*(Y,Z)_\co$.
+    So let $K\subseteq Y$ be compact and $U\subseteq Z$ be open, then
+    $$ \Phi(f)^{-1}V(K,U) = \set{x\in X}[\forall y\in K,\ f(x\wedge y)\in U] = \set{x\in X}[x\wedge K\subseteq f^{-1}U] . $$
+    In general if $K\subseteq Y$ is compact and $U\subseteq X\times Y$ is open, then the set $\set{x\in X}[x\times K\subseteq U]$ is open.
+    By considering the quotient $X\times Y\to X\wedge Y$, this gives us what we want (we also need to consider compact subsets of the usual wedge product
+    and reduce to this case).
+    Indeed, if $x\times K\subseteq U$ then for $y\in K$ there are open neighborhoods $x\in U_i$ and $y\in V_i$ such that $U_i\times V_i\subseteq U$.
+    These $V_i$ cover $U$ so we may take a finite subcover $V_1,\dots,V_n$.
+    Then let $U'=U_1\cap\cdots\cap U_n$; for $x'\in U'$ and $y\in K$ we have that $(x',y)\in U_i\times V_i\subseteq U$ for some $i$ as desired.
+
+    Now $\Psi(f)$ is just $X\wedge Y\to \Map_*(Y,Z)\wedge Y\xtos\ev Z$ which is continuous.
+    \qed
+
+\eproof
+
+In particular we define the {\emphcolor loop space}
+$$ \Omega X = \Map_*(S^1,X) , $$
+so that suspension and the loop space are adjoints:
+$$ \Map_*(\Sigma X,Y) \cong \Map_*(X,\Sigma Y) . $$
+So \gotoleqn{} can be written as
+$$ [S^n,S^0] \to [S^{n+1},S^1] \to [S^{n+2},S^2] \to \cdots \qquad\cong\qquad [S^n,S^0] \to [S^n,\Omega^1S^1] \to [S^n,\Omega^2S^2] \to \cdots , $$
+i.e.\ as
+$$ \pi_n(S^0) \to \pi_n(\Omega^1S^1) \to \pi_n(\Omega^2S^2) \to\cdots\to \pi_n(\Omega^kS^k) \to \cdots . $$
+
