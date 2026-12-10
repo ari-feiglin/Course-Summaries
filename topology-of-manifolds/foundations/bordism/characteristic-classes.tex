@@ -373,3 +373,156 @@ Thus there are $n$ tautological line bundles $L^i\to\bF(E)$, whose fiber over $V
 
 If $E\to M$ is a vector bundle, we can associate to it the fiber bundle $\bF(E)\to M$ whose fiber over $p\in M$ is $\bF(E_p)$.
 
+\TODO{Continue}
+
+\subsubsection{The Thom isomorphism}
+
+We begin with a technical result.
+
+\bprop
+
+    Let $X$ be a topological space and $A\subseteq X$ closed such that it has a neighborhood $U$ in which $A$ is a deformation retract.
+    Then the relative co/homology of $(X,A)$ is isomorphic to the reduced co/homology of $X/A$ (which is the relative co/homology of $(X/A,A/A)$).
+
+    Such a pair is often called a {\emphcolor good pair}.
+
+\eprop
+
+\bproof
+
+    Let $j\colon A\inj U$ be the inclusion, and consider the diagram with the obvious inclusion/quotient maps
+
+    \diagram{
+        (X,A)&(X,U)&(X-A,U-A)\cr
+        (X/A,A/A)&(X/A,U/A)&(X/A-A/A,U/A-A/A)
+    }{
+        \diagarrow{from={1,1}, to={1,2}}
+        \diagarrow{from={1,1}, to={2,1}}
+        \diagarrow{from={1,2}, to={2,2}}
+        \diagarrow{from={1,3}, to={1,2}}
+        \diagarrow{from={1,3}, to={2,3}}
+        \diagarrow{from={2,1}, to={2,2}}
+        \diagarrow{from={2,3}, to={2,2}}
+    }
+
+    The rightmost vertical arrow is a homeomorphism.
+    Then we have the following diagram where the denoted arrows are isomorphisms
+
+    \diagram{
+        H_n(X,A)&H_n(X,U)&H_n(X-A,U-A)\cr
+        H_n(X/A,A/A)&H_n(X/A,U/A)&H_n(X/A-A/A,U/A-A/A)
+    }{
+        \diagarrow{from={1,1}, to={1,2}, text=\sim, y distance=.15cm}
+        \diagarrow{from={1,1}, to={2,1}}
+        \diagarrow{from={1,2}, to={2,2}}
+        \diagarrow{from={1,3}, to={1,2}, text=\sim, y distance=.15cm}
+        \diagarrow{from={1,3}, to={2,3}, text=\sim, x distance=.15cm}
+        \diagarrow{from={2,1}, to={2,2}, text=\sim, y distance=.15cm}
+        \diagarrow{from={2,3}, to={2,2}, text=\sim, y distance=.15cm}
+    }
+
+    The left horizontal arrows are isomorphisms because $A\inj U$ is a deformation retract.
+    The right horizontal arrows are isomorphisms by excision.
+    The rightmost vertical arrow is induced from a homeomorphism.
+    Thus the remaining arrows are compositions of isomorphisms and thus themselves isomorphisms.
+    \qed
+
+\eproof
+
+Now let $V$ be a vector space with an inner product and let $C_r(V)=V-B_r(V)$ be the complement of the open ball of radius $r>0$.
+The pair $(V,C_r(V))$ is clearly a good pair and $V/C_r(V)\cong S^{k-1}$ for $k=\dim V$.
+Thus we see
+$$ H^q(V,C_r(V);A) = \bZ\text{ when $q=k$ and otherwise $0$.} $$
+This isomorphism is again determined uniquely by sign, and so is a $\bZ/2$ torsor (a $G$-torsor is a free transitive $G$-set).
+In fact we can identify it with $\o(V)$: an orientation $o\in\o(V)$ orients $S_r(V)$ (the $r$-sphere in $V$) and thus determines
+a class of orientation-preserving diffeomorphisms $V/C_r(V)\cong S_r(V)$ to $S^{k-1}$.
+These each will yield the same map $H^p(V,C_r(V);A)\to\bZ$ and thus determine the sign.
+
+\bdefn
+
+    Let $E\to M$ be a vector bundle, then we can give it a metric.
+    Then for $r>0$, define $C_r(E)\to M$ be the fiber bundle whose fibers are $C_r(E_p)\subseteq E_p$.
+    Define the {\emphcolor Thom space} of $E$ to be the {\it topological\/} quotient $E/C_r(E)$ and is denoted $\Th(E)$.
+
+    Note here we are taking the topological quotient, not the fiberwise quotient.
+
+\edefn
+
+\bremark
+
+    Clearly here the choice of $r$ is immaterial, as different choices will result in isomorphic fiber bundles.
+    There is another way of describing the Thom space: we can form the disk bundle $D_r(E)$ whose fibers are the
+    closed balls of radius $r$ in $E_p$, and quotient it by the sphere bundle $S_r(E)$.
+
+    In general $D_r(V)/S_r(V)$ and $V/C_r(V)$ are homeomorphic.
+    Indeed, consider $V\to D_r(V)$ which maps $v\in D_r(V)$ to itself and otherwise normalizes $v$.
+    Then all elements of $C_r(V)$ are mapped onto $S_r(V)$ and this defines a map $V/C_r(V)\to D_r(V)/S_r(V)$ which has an
+    obvious map given by quotienting inclusion $D_r(V)\inj V$.
+
+    This extends to a homeomorphism $D_r(E)/S_r(E)\cong E/C_r(E)$ by maps with essentially the same formulas.
+
+\eremark
+
+Note that $C_r(E)\subseteq E$ is a good subset, because as with vector spaces it is a deformation retract of say $B_{r+1}(E)$.
+Thus
+$$ H^\bul(E,C_r(E);A) \cong H^\bul(\Th(E);A) , $$
+where $\Th(E)$ is the Thom space of $E$, viewed as a pointed topological space (i.e.\ the cohomology group on the right is reduced).
+
+\bdefn
+
+    A {\emphcolor Thom class} for a rank-$k$ vector bundle $E\to M$ is a cohomology class $U_E\in H^k(E,C_r(E);\bZ)$ such that
+    $i_p^*U_E$ is a generator for $H^k(E_p,C_r(E_p);\bZ)$ for all $p\in M$.
+
+\edefn
+
+Note that if $E\to M$ has a Thom class $U_E$, then $i_p^*U_E\in H^k(E_p,C_r(E_p);\bZ)$ determines an orientation for $E_p$.
+If $E|_W\cong W\times\bR^n$ is trivial, then $i_p^*U_E$ chooses the same orientation for each fiber over $W$ (assuming it is connected).
+Thus this orientation is continuous, so $E\to M$ is orientable.
+The converse is also true.
+
+\bprop
+
+    If $E\to M$ is oriented, then it has a Thom class.
+
+\eprop
+
+\bproof
+
+    Denote $\E=(E,C_r(E)$ and let the typical fiber of $E$ be $V$.
+    The manifold $M$ admits a CW structure, so it is the gluing of a collection of cells $\set{e_i}_{i\in I}$.
+    So there are continuous maps $\Phi_i\colon D_i\to M$ where $D_i$ is a closed ball, which restricts to a homeomorphism from the open ball
+    onto $e_i\subseteq M$.
+    Because $D_i$ is contractible, all vector bundles over it are trivial.
+    Thus $\Phi_i^*E\to D_i$ is trivial, and so $\Phi_i^*\E=(D_i\times V,D_i\times C_r(V))$.
+    This pair has the structure of a (relative) CW complex given by a single cell, $D_i\times e^k$.
+
+    Because $E\to M$ is orientable, we can choose an orientation and this induces an orientation of $\Phi_i^*E\to D_i$.
+    Thus it uniquely determines the attaching map of $e^k$ to $C_r(V)$ to give $V$ (by the canonical isomorphism with $\o(V)$).
+    Now we define $f_i=e_i\times e^k$, and this forms a relative CW structure for $\E$.
+
+    Thus we see that the cellular complex for $\E$ is obtained by shifting the cellular complex for $M$ by $k$-indices.
+    Thus there is an isomorphism
+    $$ H^\bul(M;\bZ) \lisoto H^{\bul+k}(E,C_r(E);\bZ) . $$
+    If we take the image of $1\in H^0(M;\bZ)$ in $H^k(\E;\bZ)$ then this gives us the desired Thom class.
+    \qed
+
+\eproof
+
+It then follows from \refmath{lerayhirsch} that $U_E$ freely generates $H^\bul(\E;\bZ)$ as an $H^0(M;\bZ)$-module.
+That is to say, there is an isomorphism of Abelian groups
+$$ H^\bul(M;\bZ) \xtos{U_E\cup\pi^*\bul} H^{\bul+k}(E,C_r(E);\bZ) . $$
+This is the {\emphcolor Thom isomorphism}.
+
+\bthrm[title={Thom isomorphism}, name={thomintiso}]
+
+    If $E\to M$ is an oriented vector bundle, then the Thom class $U_E\in H^k(E,C_r(E);\bZ)$ induces an isomorphism
+    $$ H^\bul(M;\bZ) \xtos{U_E\cup\pi^*\bul} H^{\bul+k}(E,C_r(E);\bZ) . $$
+
+\ethrm
+
+\bnote
+
+    Compare this with \refmath*[theorem]{thomiso}.
+
+\enote
+
