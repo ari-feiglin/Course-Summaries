@@ -1,0 +1,177 @@
+\subsection{Homology with Coefficients}
+
+If $R$ is a ring, then we could form singular homology with coefficients in $R$ by defining singular chains to be freely generated as an $R$-module
+by singular simplices:
+$$ S_\bul(X;R) = R[\Sin_\bul(X)] . $$
+All of the results before hold for homology with coefficients.
+That is, $S_\bul(\bul;R)$ is an ordinary additive homology theory whose coefficients are $S_\bul(*;R)=R$.
+
+Note that there is an isomorphism of chain complexes (over $R$):
+$$ S_\bul(X;R) \cong S_\bul(X)\otimes_\bZ R . $$
+Indeed in general
+$$ R^{\oplus I} \cong \bZ^{\oplus I}\otimes_\bZ R . $$
+Thus we can generalize this construction.
+If $C_\bul$ is a chain complex of $R$-modules (here $R=\bZ$), and $M$ is an $R$-module (here $M=R$), then we can take the chain complex
+$C_\bul\otimes_R M$ where we just tensor each chain module $C_n$ with $M$.
+The differentials are
+$$ \d\colon C_{n+1}\otimes M \to C_n\otimes M,\qquad \d = \d_C\otimes\id_M . $$
+
+It is possible to prove the following universal coefficient theorem (UCT) (see for instance my notes on homological algebra).)
+
+\bthrm
+
+    Let $C_\bul$ be a chain of flat $R$-modules such that the boundary submodules $B_\bul(C_\bul)=\d C_{\bul+1}$ are also flat.
+    Then for any $R$-module $M$, there is an exact sequence
+    $$ 0 \to H_n(C_\bul)\otimes M \to H_n(C_\bul\otimes M) \to \Tor^R_1(H_{n-1}(C_\bul),M) \to 0 . $$
+    If $R$ is a PID and each $C_n$ is free, then this sequence splits noncanonically.
+
+\ethrm
+
+In particular knowing $H_n(X;\bZ)$ tells us what $H_n(X;A)$ for any Abelian group $A$.
+We can actually generalize this to tensors of complexes.
+
+\bthrm
+
+    Let $C_\bul,D_\bul$ be chain complexes such that $C_n$ and $B_n(C_\bul)$ are all flat $R$-modules, then there is an exact sequence
+    $$ 0 \to \bigoplus_{p+q=n}H_p(C_\bul)\otimes H_q(D_\bul) \to H_n(C_\bul\otimes D_\bul) \to \bigoplus_{p+q=n-1}\Tor^R_1(H_p(C_\bul),H_q(D_\bul))
+    \to 0 . $$
+    If $R$ is a PID and $C_n$ are all free, then this sequence splits noncanonically.
+
+\ethrm
+
+We now focus on computing the homology of the product of spaces.
+
+\bdefn
+
+    Let $\C$ be a category, and let $\bM\subseteq\C$ be a set of objects which we call {\emphcolor models}.
+    Then a functor $F\colon\C\to\Ab$ is {\emphcolor $\bM$-free} if it is of the form
+    $$ \C \xtos{\coprod_i\hom(M_i,\bul)} \Set \xtos{\bZ[\bul]} \Ab $$
+    for some subset $\set{M_i}_{i\in I}\subseteq\bM$.
+    I.e.\ $F$ is of the form
+    $$ F(X) = \bZ\bracks{\coprod_i\hom(M_i,X)} . $$
+
+\edefn
+
+\bexam[name={multfree}]
+
+    Consider the category $\Top^2$ and the functor $S_n\colon\Top^2\to\Ab$ by $(X,Y)\mapsto S_n(X\times Y)$.
+    Our set of models will be $\set{(\Delta^p,\Delta^q)}_{p,q\geq0}$.
+    Then
+    $$ S_n(X\times Y) = \bZ[\Top(\Delta^n,X\times Y)] \cong \bZ[\Top^2((\Delta^n,\Delta^n),(X,Y))] $$
+    so that $S_n$ is $\bM$-free.
+
+    Now consider the functor
+    $$ (S_\bul(X)\otimes S_\bul(Y))_n = \bigoplus_{p+q=n}S_p(X)\otimes S_q(X) . $$
+    This is also $\bM$-free as it has basis
+    $$ \coprod_{p+q=n}\Sin_p(X)\times\Sin_q(Y) = \coprod_{p+q=n}\Top^2((\Delta^p,\Delta^q),(X,Y)) . $$
+
+\eexam
+
+\bdefn
+
+    A natural transformation $\theta\colon F\to G$ from $\C\to\Ab$ is an {\emphcolor $\bM$-epimorphism} if $\theta_M\colon F(M)\to G(M)$
+    is surjective for all $M\in\bM$.
+    A {\emphcolor complex} of functors is a sequence $G\to G'\to G''$ whose composition is the zero transformation (its components are all zero).
+    A complex $0\to G\to G'\to G''\to0$ is {\emphcolor $\bM$-exact} if $0\to G(M)\to G'(M)\to G''(M)\to0$ is exact for all $M\in\bM$.
+
+\edefn
+
+\bexam[name={multexact}]
+
+    The complex
+    $$ \cdots\to S_n(X\times Y) \to \cdots \to S_0(X\times Y) \to H_0(X\times Y) \to 0 $$
+    is $\bM$-exact.
+    Indeed this is because $\Delta^p\times\Delta^q$ is contractible, and this computes its reduced homology.
+    Because $S_\bul(X)\to H_0(X)\to0$ is exact for $X=\Delta^n$, taking the tensor shows that
+    $$ \cdots\to(S_\bul(X)\otimes S_\bul(Y))_n\to\cdots\to S_0(X)\otimes S_0(Y) \to H_0(X)\otimes H_0(Y) \to 0 $$
+    is also $\bM$-exact.
+    This is not immediate, but can be shown.
+
+\eexam
+
+\blemm
+
+    Let $\C$ be a category with models $\bM$ and $F,G,G'\colon\C\to\Ab$ be functors.
+    Suppose $F$ is $\bM$-free and $G'\to G$ is an $\bM$-epimorphism.
+    Then for any natural transformation $f\colon F\to G$, there is a lifting to $\tilde f\colon F\to G'$.
+
+\elemm
+
+\bproof
+
+    We may assume that $F(X)=\bZ\C(M,X)$ for some $M\in\bM$.
+    Now first assume that $X=M$, so that we have $f_M\colon\bZ\C(M,M)\to G(M)$.
+    If we consider $f_M(1)\in G(M)$, then it has a preimage in $G'(M)$, say by $c_M\in G'(M)$.
+    Then define $\tilde f_M(1)=c_M$.
+
+    Now if $\phi\colon M\to X$ is any morphism then we must have a commutative square
+    \commsq{\C(M,M)&G'(M)\cr\C(M,X)&G'(X)}
+        {\tilde f_M}{\tilde f_X}{\phi_*}{G'\phi}
+    so that
+    $$ \tilde f_X(\phi) = \tilde f_X(\phi_*(1_M)) = G'\phi(\tilde f_M(1_M)) = G'\phi(c_M) , $$
+    and extend linearly.
+    \qed
+
+\eproof
+
+An {\emphcolor augmentation} of a chain complex $C_\bul$ by $C\in\Ab$ is a map $C_0\to C$ such that $C_\bul\to C$ is a chain complex.
+And an augmentation of a functor $F_\bul\colon\C\to\Ch(\Ab)$ by a functor $F$ is a natural transformation $F_0\to F$ making $F_\bul\to F$
+a chain complex.
+
+\bthrm
+
+    Let $\C$ be a category with a set of models $\bM$.
+    Let $\theta\colon F\to G$ be a natural transformation of functors $\C\to\Ab$.
+    Let $F_\bul,G_\bul$ be functors from $\C$ to chain complexes with augmentations $F_\bul\to F$ and $G_\bul\to G$.
+
+    Suppose that each $F_n$ is $\bM$-free and that $G_\bul\to G\to0$ is $\bM$-exact.
+    Then there is a unique chain homotopy $F_\bul\to G_\bul$ extending $\theta$.
+
+\ethrm
+
+\bproof
+
+    The proof is essentially the same as the ``fundamental theorem of homological algebra'' or the ``comparison theorem'' (see my homological
+    algebra notes).
+    \qed
+
+\eproof
+
+By uniqueness we have the following corollary.
+
+\bcoro
+
+    In the conditions of the theorem above, suppose $\theta$ is a natural isomorphism.
+    Further suppose that each $G_n$ is $\bM$-free and $F_\bul\to F\to0$ is an $\bM$-exact sequence.
+    Then any extension of $\theta$ to $F_\bul\to G_\bul$ is a chain homotopy equivalence.
+
+\ecoro
+
+In general there is a natural isomorphism
+$$ H_0(X;R)\otimes_RH_0(Y;R) \cong H_0(X\times Y) $$
+as they are both freely generated by the connected components of $X\times Y$.
+Thus by the above theorem, this, \refmath[example]{multfree}, \refmath[example]{multexact}, we get the following.
+
+\bthrm[title={Eilenberg-Zilber}]
+
+    There is a unique chain homotopy equivalence
+    $$ S_\bul(X)\otimes_RS_\bul(Y) \cong S_\bul(X\times Y) $$
+    which is induced from any extension of the usual isomorphism
+    $$ H_0(X;R)\otimes_RH_0(Y;R) \cong H_0(X\times Y) . $$
+    Thus there is a natural isomorphism
+    $$ H_\bul(S_\bul(X)\otimes_RS_\bul(Y)) \cong H_\bul(X\times Y) . $$
+
+\ethrm
+
+Thus the Eilenberg-Zilber product introduced before is a chain homotopy.
+Let us denote the Eilenberg-Zilber product by $\gamma_{XY}\colon S_\bul(X)\otimes S_\bul(Y)\to S_\bul(X\times Y)$.
+
+Furthermore by uniqueness and naturality, we see that $\gamma$ is commutative.
+Indeed consider the commutative square
+\commsq{S_\bul(X)\otimes S_\bul(Y)&S_\bul(X\times Y)\cr S_\bul(Y)\otimes S_\bul(X)&S_\bul(Y\times X)}
+    {\gamma_{XY}}{\gamma_{YX}}{\sim}{\sim}
+Then $\gamma_{YX}$ is another map which extends the usual isomorphism $H_0(X)\otimes H_0(Y)\cong H_0(X\times Y)$.
+Thus $\gamma_{XY}$ and $\gamma_{YX}$ are naturally chain homotopic.
+
+Similarly we see that $\gamma$ is associative and unital in the correct sense.
+

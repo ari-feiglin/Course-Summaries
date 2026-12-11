@@ -1,0 +1,259 @@
+\subsection{CW Complexes}
+
+Given a space $X$ with a subspace $A\subseteq X$, and a specified map $\alpha\colon A\to Y$, then {\emphcolor gluing $X$ to $Y$ along $A$} is
+the space given by the pushforward
+\diagram{
+    A&X\cr
+    Y&X\cup_\alpha Y
+}{
+    \diagarrow{from={1,1}, to={1,2}, left cap={(}}
+    \diagarrow{from={1,1}, to={2,1}, text=\alpha, x distance=-.15cm}
+    \diagarrow{from={2,1}, to={2,2}}
+    \diagarrow{from={1,2}, to={2,2}}
+}
+We also write $X\cup_AY$ if we don't want to specify $\alpha$.
+We have that
+$$ X\cup_\alpha Y = (X\amalg Y)/\sim $$
+where the equivalence is given by
+$$ a\sim\alpha(a)\text{ for $a\in A$.} $$
+Note that equivalence classes in $X\cup_\alpha Y$ are of one of the following forms:
+\benum
+    \item singletons $\set{x}$ for $x\in X-A$,
+    \item $\set{y}\sqcup\alpha^{-1}y$ for $y\in Y$.
+\eenum
+In particular we have that
+$$ X\cup_\emptyset Y = X\amalg Y,\qquad X\cup_A* = X/A . $$
+
+We can successively glue things together.
+But sometimes we want to glue multiple things together at once (think attaching two sticks to a circle).
+While this can be done successively if we want to glue finitely many things, if we wish to glue infinitely many things together we can do it all at once.
+
+Suppose we have a collection $\set{A_i\subseteq X_i}_{i\in I}$ along with attaching maps $\alpha_i\colon A_i\to Y$.
+Then these assemble to form a single attaching map $\alpha\colon\coprod_iA_i\to Y$ for the subspace $\coprod_iA_i\subseteq\coprod_iX_i$.
+And then we glue these all together:
+$$ Y\cup_\alpha\coprod_iX_i . $$
+
+The most important instance of this is when we want to glue an $n$-disk $D^n$ to a space $X$ along its boundary $\partial D^n=S^{n-1}$.
+
+\bdefn
+
+    A {\emphcolor CW complex} is a space $X$ equipped with a sequence of subspaces
+    $$ \emptyset = \Sk_{-1}(X) \subseteq \Sk_0(X) \subseteq \Sk_1(X) \subseteq\cdots , $$
+    such that:
+    \benum
+        \item $X$ is the topological union of this sequence:
+        $$ X = \bigcup_i\Sk_i(X) $$
+        and $U\subseteq X$ is open iff $U\cap\Sk_i(X)\subseteq\Sk_i(X)$ is open for all $i$.
+        That is to say, $X$ has the {\emphcolor weak topology} relative to this sequence.
+
+        \item For every $n$, $\Sk_n(X)$ is the result of gluing $n$-disks to $\Sk_{n-1}(X)$ along their boundaries.
+        That is to say, there is a pushforward
+        \diagram{
+            \coprod_{i\in I_n}S^{n-1}_i&\coprod_{i\in I_n}D^n_i\cr
+            \Sk_{n-1}(X)&\Sk_n(X)
+        }{
+            \diagarrow{from={1,1}, to={1,2}, left cap={(}}
+            \diagarrow{from={1,1}, to={2,1}, text=\alpha_n, x distance=-.15cm}
+            \diagarrow{from={2,1}, to={2,2}}
+            \diagarrow{from={1,2}, to={2,2}, text=\beta_n, x distance=.15cm}
+        }
+        Here $S^n_i,D^n_i$ are copies of the unit sphere and ball $S^n,D^n$.
+        The maps $\alpha_n$ are called the {\emphcolor attaching maps} and $\beta_n$ are the {\emphcolor characteristic maps}.
+    \eenum
+    A {\emphcolor cellular structure} is a filtration $\Sk_n(X)$ along with attaching and characteristic maps.
+
+\edefn
+
+\bdefn
+
+    A CW complex is {\emphcolor finite dimensional} if $\Sk_nX=X$ for some $n$ (i.e.\ all larger skeleta are empty).
+    It is of {\emphcolor finite type} if each $I_n$ is finite, and {\emphcolor finite} if it is finite dimensional and of finite type.
+
+\edefn
+
+A {\emphcolor cell} of a CW complex is the image of a characteristic map.
+The {\emphcolor interior} of a cell is just the image of the open ball $B_n$ under the characteristic map.
+The cell interiors clearly partition $X$.
+
+\bdefn
+
+    Let $X$ be a CW complex with cell structure $\set{\beta_i\colon D^n_i\to X_n}_{i\in I_n}$.
+    A {\emphcolor subcomplex} is a subspace $Y\subseteq X$ such that for all $n$, $Y_n=Y\cap X_n$ gives $Y$ a CW complex structure with
+    characteristic maps $\set{\beta_j}_{j\in J_n}$ for a subset $J_n\subseteq I_n$.
+
+\edefn
+
+For instance $X_n\subseteq X$ is a CW subcomplex.
+It is also clear that the union and intersection of subcomplexes is a subcomplex.
+
+\bexam
+
+    The $n$-sphere $S^n$ is a CW complex where $\Sk_i(S^n)=*$ is a point for all $i<n$, and we attach $D^n$ to $*$ via collapsing its boundary
+    to a point.
+
+\eexam
+
+The homology of CW complexes is of interest.
+Consider the following commutative diagram
+\diagram{
+    \coprod_{i\in I_k}S^{k-1}_i&\coprod_{i\in I_k}D^k_i&\bigvee_{i\in I_k}S^k_i\cr
+    X_{k-1}&X_k&X_k/X_{k-1}
+}{
+    \diagarrow{from={1,1}, to={1,2}, left cap={(}}
+    \diagarrow{from={2,1}, to={2,2}, left cap={(}}
+    \diagarrow{from={1,2}, to={1,3}}
+    \diagarrow{from={2,2}, to={2,3}}
+    \diagarrow{from={1,1}, to={2,1}}
+    \diagarrow{from={1,2}, to={2,2}}
+    \diagarrow{from={1,3}, to={2,3}}
+}
+The top right arrow is given by quotienting out $D^k_i/S^{k-1}_i=S^k_i$ and then quotienting out by a common base point.
+The right vertical arrow exists as the boundaries of the $D^k_i$ all lie in $X_{k-1}$ which is quotiented, and thus the map
+$\coprod D^k_i\to X_k/X_{k-1}$ agrees with the quotient $\coprod D^k_i\to\bigvee S^k_i$.
+Furthermore we can see that the right vertical arrow is a homeomorphism.
+
+The pair $(X_k,X_{k-1})$ is good/excisive and so
+$$ H_n(X_k,X_{k-1}) \to H_n(X_k/X_{k-1},*) = \bar H_n(X_k/X_{k-1}) $$
+is an isomorphism.
+Furthermore we have the following.
+
+\blemm
+
+    Let $(X_i,*_i)$ be a collection of spaces which are good in the sense that each $*_i$ has a contractible neighborhood.
+    Then the natural isomorphism from inclusions is an isomorphism
+    $$ H_\bul\parens{\bigvee_iX_i,*} \cong \bigoplus_i H_\bul(X_i,*_i) . $$
+
+\elemm
+
+\bproof
+
+    Because $(X_i,*_i)$ are good, so too is $\coprod_iX_i$ with $\set{*_i}_i$.
+    Thus we have an isomorphism
+    $$ H_\bul\parens{\coprod X_i,\set{*_i}_i} \cong H_\bul\parens{\coprod X_i/\set{*_i}_i,*} = H_\bul\parens{\bigvee X_i,*} . $$
+    And the lefthand side is isomorphic to $\bigoplus_iH_\bul(X_i,*_i)$.
+    \qed
+
+\eproof
+
+Thus
+$$ \bar H_n(X_k/X_{k-1}) = \bigoplus_{i\in I_k}H_n(S^k_i) = \cases{\bZ[I_k]&n=k\cr0&else} . $$
+
+\bdefn
+
+    Let $X$ be a CW complex, then define its {\emphcolor cellular $n$-chains} to be
+    $$ C_n(X) = H_n(X_n,X_{n-1}) , $$
+    so that a choice of $n$-cells gives an isomorphism $C_n(X)\cong\bZ[I_n]$.
+
+\edefn
+
+Consider the long exact sequence for $(X_k,X_{k-1})$:
+$$ \cdots\to H_{n+1}(X_k,X_{k-1}) \to H_n(X_{k-1}) \to H_n(X_k) \to H_n(X_k,X_{k-1}) \to \cdots , $$
+so we know then that for $n\neq k,k-1$ inclusion induces an isomorphism $H_n(X_{k-1})\isoto H_n(X_k)$.
+And the remaining terms give an exact sequence
+$$ 0 \to H_k(X_k) \xtos{j_k} C_k(X) \xtos{\partial_{k-1}} H_{k-1}(X_{k-1}) \to H_{k-1}(X_k) \to 0 . \eqcnt $$
+
+\bprop
+
+    For a CW complex $X$,
+    $$ H_n(X_k) = 0 \text{ for $k<n$} $$
+    and
+    $$ H_n(X_k) \isoto H_n(X)\text{ for $k>n$.} $$
+    In particular $H_n(X)=0$ if $n$ exceeds $X$'s dimension.
+
+\eprop
+
+\bproof
+
+    If $k<n$ then $H_n(X_{k-1})\isoto H_n(X_k)$ and continuing inductively we have $H_n(X_k)\cong H_n(X_0)$.
+    But $X_0$ is a discrete collection of points, whose higher homology is zero.
+
+    If $k>n$ then $H_n(X_k)\isoto H_n(X_{k+1})$ and thus $H_n(X_k)\isoto H_n(X_\ell)$ for all $\ell\geq k$.
+    We then see that $H_n(X)$ is isomorphic to this stable image $H_n(X_k)$.
+    This is because any $n$-simplex has compact image and thus lies in some $X_\ell$.
+    Thus any chain in $X$ is a chain in some $X_\ell$, and thus $H_n(X_k)\to H_n(X)$ is surjective, and it is also injective.
+    \qed
+
+\eproof
+
+We have a group of cellular chains, and so we can define a chain complex on it.
+Define the differential $\d$ by
+$$ \d\colon C_n(X) = H_n(X_n,X_{n-1}) \xtos{\partial_{n-1}} H_{n-1}(X_{n-1}) \xtos{j_{n-1}} H_{n-1}(X_{n-1},X_{n-2}) = C_{n-1}(X) . $$
+Where we take the maps from \gotoleqn.
+This is indeed a differential because
+$$ \d^2 = j_{n-1} \circ \partial_{n-1} \circ j_n \circ \partial_n , $$
+and $\partial_{n-1}\circ j_n=0$ as they are adjacent arrows in the long exact sequence associated to $(X_n,X_{n-1})$.
+This chain complex is the {\emphcolor cellular chain complex} of $X$.
+
+We want to compute its homology.
+Now, $j_{n-1}$ is injective so
+$$ \ker\d = \ker(j_{n-1}\circ\partial_{n-1}) = \ker\partial_{n-1} = \im j_n = H_n(X_n) . $$
+And
+$$ \im\d = j_n(\im\partial_n) = \im\partial_n \subseteq H_n(X_n) . $$
+Thus
+$$ H_n(C_\bul(X)) = H_n(X_n)/\im\partial_n = H_n(X_{n+1}) = H_n(X) . $$
+The second-to-last equality is because $C_{n+1}(X)\xtos\partial H_n(X_n)\to H_n(X_{n+1})\to H_n(X_{n+1},X_n)=0$ is exact.
+
+Thus the cellular chain complex computes the singular homology of $X$.
+
+\bthrm
+
+    For a CW complex $X$, there is an isomorphism
+    $$ H_\bul(C_\bul(X)) \cong H_\bul(X) . $$
+
+\ethrm
+
+\bremark
+
+    In the above proofs, we only used the Eilenberg-Steenrod axioms for (additive) homology.
+    Thus the homology of a CW complex can be computed with cellular homology for any homology theory.
+
+\eremark
+
+\bcoro
+
+    If a CW complex $X$ only has even cells, then $H_\bul(X)\cong C_\bul(X)$.
+
+\ecoro
+
+\bdefn
+
+    Let $A$ be a finitely generated Abelian group, then define its torsion elements to be
+    $$ A_\tor = \set{a\in A}[na=0\text{ for some $n\neq0$}] , $$
+    which is a subgroup of $A$.
+    $A$ is {\emphcolor torsion-free} if $A_\tor=0$.
+    In general $A/A_\tor$ is torsion-free and finitely-generated, thus isomorphic to $\bZ^r$ for some $r\geq0$ called $A$'s {\emphcolor rank}.
+
+\edefn
+
+It is not hard to see that
+$$ \rank A = \dim_\bQ A\otimes_\bZ\bQ . $$
+In particular we see then that if
+$$ 0 \to A \to B \to C \to 0 $$
+is a short exact sequence, then
+$$ \rank B = \rank A + \rank C . $$
+
+\bdefn
+
+    Let $X$ be a topological space such that only finitely many $H_k(X)$ are nonzero, then define its {\emphcolor Euler characteristic} to be
+    $$ \chi(X) = \sum_{k=0}^\infty(-1)^k\rank H_k(X) . $$
+    We also define the {\emphcolor Betti numbers} of $X$ to be
+    $$ \beta_k = \rank H_k(X) . $$
+
+\edefn
+
+In general we may define the Euler characteristic of any bounded chain complex $C_\bul$ (i.e.\ only finitely many $C_n$ are nonzero).
+Then by exactness of $0\to Z_k\to C_k\to B_{k-1}\to0$ and $0\to B_k\to Z_k\to H_k\to0$ we have
+$$ \sum_k(-1)^k\rank C_k = \sum_k(-1)^k(\rank Z_k+\rank B_{k-1}) = \sum_k(-1)^k(\rank H_k+\rank B_k+\rank B_{k-1}) , $$
+and because the sum is alternating, the $\rank B_k$ and $\rank B_{k-1}$ cancel out.
+Thus
+$$ \sum_k(-1)^k\rank C_k = \sum_k(-1)^kH_k = \chi(C_\bul) . $$
+And so we have proven the following.
+
+\bthrm
+
+    Let $X$ be a finite CW complex, with a cellular structure such that it has $c_k$ $k$-cells.
+    Then its Euler characteristic is
+    $$ \chi(X) = \sum_k(-1)^kc_k . $$
+
+\ethrm
+
