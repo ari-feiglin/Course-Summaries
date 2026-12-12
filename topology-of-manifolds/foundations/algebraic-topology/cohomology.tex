@@ -1,0 +1,141 @@
+\subsection{Cohomology}
+
+If $C_\bul$ is a chain complex, then if $F$ is an additive functor (possibly contravariant) so too is $FC_\bul$ whose differentials are $F\d$.
+In particular take $F=\hom(\bul,A)$ so that we have a cochain complex $\hom(C_\bul,A)$ whose differentials are
+$$ \d^n\colon\hom(C_n,A) \to \hom(C_{n+1},A),\qquad \d^n(\sigma) = \sigma\circ\d^{n+1} . $$
+
+\bdefn
+
+    The {\emphcolor singular cochain complex} of a space $X$ with coefficients in $A\in\Ab$ is given by the cochain complex
+    $$ S^\bul(X;A) = \Ab(S_\bul(X),A),\qquad \d(\phi) = \phi\circ\d . $$
+    The {\emphcolor singular cohomology} of $X$ with coefficients in $A$ is the cohomology of this complex and is denoted by
+    $$ H^\bul(X;A) = H^\bul(S^\bul(X;A)) . $$
+
+\edefn
+
+If $M\in\Mod_R$ is an $R$-module then $H^\bul(X;M)$ is an $R$-module as well.
+
+Notice that singular cohomology is contravariantly functorial.
+That is if $f\colon X\to Y$ is continuous, then it induces $f^*\colon H^\bul(Y;M)\to H^\bul(X;M)$ by $f^*[\phi]=[\phi\circ f_*]$.
+
+Furthermore as additive functors preserve chain homotopy (this is easy to see), we see that if $f,g\colon X\to Y$ are homotopic then
+$f^*,g^*\colon H^\bul(Y;M)\to H^\bul(X;M)$ are chain homotopic (as they are the image of the chain homotopic $f_*,g_*$).
+In particular singular cohomology is a homotopy invariant.
+
+Let us compute $H^0(X;M)$.
+A $0$-cochain is a function $f\colon\Sin_0(X)=X\to N$, then $\d f\colon\Sin_1(X)\to N$ is defined by mapping a $1$-simplex $\sigma\colon\Delta^1\to X$
+to
+$$ \d f(\sigma) = f(\d\sigma) = f(\sigma(1)-\sigma(0)) = f(\sigma(1)) - f(\sigma(0)) . $$
+This is zero for all $\sigma$ iff $f$ is constant on $X$'s path components.
+That is, the cocycles are the maps $\pi_0(X)\to N$.
+
+\blemm
+
+    $H^0(X;N)=\Set(\pi_0(X),N)$.
+
+\elemm
+
+We define the {\emphcolor Kronecker pairing} to be
+$$ \iprod{\bul,\bul}\colon H^n(X;M)\otimes H_n(X) \to M,\qquad \iprod{[\phi],[\sigma]} = \phi(\sigma) . $$
+We see that if either $\phi$ or $\sigma$ is a boundary (and the other is a cycle) then this is zero, so this is well-defined.
+
+If $A\subseteq X$ is a subspace then there is a monomorphism $\Sin(A)\inj\Sin(X)$ which then gives a surjection
+$S^n(X;M)\to S^n(A;M)$.
+
+\bdefn
+
+    Let $A\subseteq X$ be a subspace, then define the {\emphcolor relative cochain complex} to be
+    $$ S^\bul(X,A;M) = \ker(S^\bul(X;M)\to S^\bul(A;M)) . $$
+    This is a subcomplex of $S^\bul(X;M)$ and its cohomology is denoted by
+    $$ H^\bul(X,A;M) = H^\bul(S^\bul(X,A;M)) . $$
+
+\edefn
+
+\bremark
+
+    We could also consider the cochain complex induced from $S_\bul(X)/S_\bul(A)$.
+    There is a natural isomorphism
+    $$ \hom(S_\bul(X)/S_\bul(A),M) \cong \ker(S^\bul(X;M) \to S^\bul(A;M)) . $$
+    This is seen easily enough directly, or by abstract nonsense.
+    The functor $\hom(\bul,M)$ is contravariantly exact: it maps cokernels to kernels.
+    Thus
+    $$ \multline{
+        \hom(S_\bul(X)/S_\bul(A),M) = \hom(\coker(S_\bul(A)\to S_\bul(X)),M)\cr
+        = \ker(\hom(S_\bul(X),M)\to\hom(S_\bul(A),M)) = \ker(S^\bul(X;M)\to S^\bul(X;A)) .
+    } $$
+
+\eremark
+
+So there is an exact sequence
+$$ 0 \to S^\bul(X,A;M) \to S^\bul(X;M) \to S^\bul(A;M) \to 0 $$
+which gives a long exact sequence in cohomology
+$$ \cdots \to H^n(X,A;M) \to H^n(X;M) \to H^n(A;M) \xtos\delta H^{n+1}(X,A;M) \to \cdots . $$
+
+There is a universal coefficient theorem for cohomology.
+
+\bthrm
+
+    Let $M$ be an $R$-module and $C_\bul$ a chain complex of projective $R$-modules such that each $\d C_\bul$ is projective.
+    Then there is a short exact sequence
+    $$ 0 \to \Ext^1_R(H_{n-1}(C_\bul),M) \to H^n(\hom_R(C_\bul,M)) \to \hom_R(H_n(C_\bul),M) \to 0 $$
+    which is non-canonically split if $R$ is a PID and $C_\bul$ are free.
+
+\ethrm
+
+\subsubsection{Cohomology products}
+
+Consider the natural map, called the {\emphcolor Alexander-Whitney} map
+$$ \alpha\colon S_{p+q}(X\times Y) \to S_p(X)\otimes S_q(Y) , $$
+which we define.
+Consider the simplicial maps (i.e.\ morphisms in the simplex category)
+\benum
+    \item $\lambda_{p,q}\colon[p]\to[p+q]$ which is just the inclusion.
+    Geometrically this is
+    $$ \lambda_{p,q}\colon \Delta^p\to\Delta^{p+q},\qquad \lambda_{p,q}(t_0,\dots,t_p) = (t_0,\dots,t_p,0,\dots,0) . $$
+    \item $\rho_{q,p}\colon[q]\to[p+q]$ which maps $i$ to $i+p$.
+    Geometrically this is
+    $$ \rho_{q,p}\colon \Delta^q\to\Delta^{p+q},\qquad \rho_{q,p}(t_0,\dots,t_q) = (0,\dots,0t_0,\dots,t_q) . $$
+\eenum
+The maps $\lambda,\rho$ are called the {\emphcolor front} and {\emphcolor back face} maps respectively.
+
+Now if we have a $(p+q)$-simplex in $X\times Y$, i.e.\ $\sigma\colon\Delta^{p+q}\to X\times Y$, then taking coordinates this gives
+simplices $\sigma_1\colon\Delta^{p+q}\to X$ and $\sigma_2\colon\Delta^{p+q}\to Y$.
+We want to get a $p$-simplex in $X$ and a $q$-simplex in $Y$, so we just precompose with the front and back face maps.
+That is, define
+$$ \alpha(\sigma) = (\sigma_1\circ\lambda_{p,q})\otimes(\sigma_2\circ\rho_{p,q}) . $$
+This can be checked to be a chain map
+$$ \alpha\colon S_\bul(X\times Y) \to S_\bul(X)\otimes S_\bul(Y) , $$
+and it lifts the isomorphism $H_0(X\times Y)\isoto H_\bul(X)\otimes H_\bul(Y)$, so it forms a chain homotopy.
+
+For a ring $R$, taking the dual we get a cochain map
+$$ \alpha^*\colon \hom(S_\bul(X)\otimes S_\bul(Y),R) \to \hom(S_\bul(X\times Y),R) = S^\bul(X\times Y;R) . $$
+Now in general for chain complexes $C_\bul,D_\bul$ there is a natural map
+$$ \hom_R(C_\bul,R)\otimes\hom_R(D_\bul,R) \to \hom(C_\bul\otimes D_\bul,R) $$
+defined by mapping $f\otimes g$ to the map which maps $x\otimes y$ to $(-1)^{pq}f(x)g(y)$ if $x,f$ both have degree $p$ and $y,g$ have degree $q$
+and otherwise $0$.
+Thus there is a natural map
+$$ S^\bul(X;R)\otimes S^\bul(Y;R) \to S^\bul(X\times Y;R) , $$
+defined by
+$$ (f\times g)(\sigma) = (-1)^{pq}f(\sigma_1\circ\lambda_p)g(\sigma_2\circ\rho_q) , $$
+and this gives us a morphism
+$$ H^\bul(S^\bul(X;R)\otimes S^\bul(Y;R)) \to H^\bul(X\times Y;R) . $$
+There is an obvious map
+$$ H^\bul(X;R)\otimes H^\bul(Y;R) \to H^\bul(S^\bul(X)\otimes S^\bul(Y;R)), $$
+and putting all of this together gives the {\emphcolor cohomology cross product}:
+$$ H^\bul(X;R)\otimes H^\bul(Y;R) \to H^\bul(X\times Y;R) . $$
+
+\bdefn
+
+    The {\emphcolor cup product} of a space $X$ with coefficients in $R$ is the map
+    $$ \cup\colon H^\bul(X)\otimes H^\bul(X) \xtos\times H^\bul(X\times X) \xtos{\Delta^*} H^\bul(X) $$
+    where $\Delta\colon X\to X\times X$ is the diagonal map.
+
+\edefn
+
+It can be seen directly from the definition that the cross product is associative on the level of chains.
+It can then be seen that the cup product is also associative.
+It is easily seen then that the cup product makes $H^\bul(X;R)$ into a graded $R$-algebra (its unit is the cochain $f\colon S_0(X)\to R$ which maps
+every chain to $1$).
+Moreover, it is {\emphcolor (graded) commutative} in the sense that
+$$ f\cup g = (-1)^{pq} g\cup f . $$
+
