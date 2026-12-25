@@ -1,5 +1,7 @@
 \subsection{Divisors}
 
+\subsubsection{Weil divisors}
+
 In what follows $X$ is a Noetherian integral (reduced and irreducible) scheme.
 
 \bdefn
@@ -221,7 +223,7 @@ Thus restriction forms an isomorphism $\Cl(X)\cong\Cl(X-Z)$.
 
 \eremark
 
-\bexam
+\bexam[name={coneexam}]
 
     Let $k$ be a field of characteristic not $2$.
     Consider the {\emphcolor cone}:
@@ -441,4 +443,149 @@ So we call a normal curve {\emphcolor regular}.
     \qed
 
 \eproof
+
+If $f\colon X\to Y$ is a morphism of curves which induces $f^*\colon k(Y)\to k(X)$, the degree of this field extension is finite.
+This is because
+$$ 1 = \trdeg_kk(X) = \trdeg_{k(Y)}k(X) + \trdeg_kk(Y) = \trdeg_{k(Y)}k(X) + 1 , $$
+so the transcendence degree of $f^*$ is zero, so it is a finite extension.
+Thus we define the {\emphcolor degree} of $f$ to be the degree of the field extension $k(Y)\inj k(X)$.
+
+\bprop
+
+    If $f\colon X\to Y$ is surjective map of curves, then for any divisor $D$ of $Y$, $\deg(f^*D)=(\deg f)(\deg D)$.
+
+\eprop
+
+\bproof
+
+    We may assume $D=[y]$ for a closed point $y$ of codimension $1$.
+    Then
+    $$ \deg(f^*[y]) = \sum_{x\mapsto y}e(x,y)[\kappa(x):k],\qquad e(x,y) = \ord_x(f^*\pi_y) $$
+    where $\pi_y$ is the uniformizer of $y$.
+    \TODO{Continue}
+    \qed
+
+\eproof
+
+\bcoro
+
+    On a regular curve $X$ the degree of a principal divisor is zero.
+    Thus $\deg$ descends to a surjection $\deg\colon\Cl X\to\bZ$.
+
+\ecoro
+
+\bproof
+
+    For $f\in k(X)^\times$ then we have a map $\phi\colon X\to\bP^1$.
+    This is because $f$ is a map $U\to\bA^1$ for $U\subseteq X$ open dense, and because $X$ is a nice curve we may extend this to
+    $X\to\bP^1$.
+    Then $\div f=\phi^*(0-\infty)$ and since $0-\infty$ is a divisor on $\bP^1$, and so by the above proposition
+    the degree of $\div f$ is zero.
+    And the degree of a point is one, so that this map is surjective.
+    \qed
+
+\eproof
+
+\subsubsection{Cartier divisors}
+
+In this section we need not assume $X$ is Noetherian, integral, regular in codimension one.
+
+Consider a ring $A$, then define its {\emphcolor total quotient ring} to be its localization by its non-zero divisors.
+If $A$ is a domain then this is just its fraction field.
+Denote its total quotient ring by $\Tot A$.
+This is not in general functorial, as a map of rings need not map non-zero divisors to non-zero divisors.
+
+Because this is not functorial, the construction $U\mapsto\Tot(\Gamma(U,\O_X))$ does not in general form a presheaf on a ringed space $X$.
+Instead, for $U\subseteq X$ open let $S(U)\subseteq\Gamma(U,\O_X)$ be the set of sections which are non-zero divisors in every stalk $\O_p$
+for $p\in U$.
+Then $U\mapsto S(U)^{-1}\Gamma(U,\O_X)$ is clearly a presheaf.
+The associated sheaf (the sheafification) is denoted $\K$ and called the {\emphcolor sheaf of total quotient rings} on $X$.
+
+If $X$ is a scheme and $U=\spec A$, then $s\in S(U)\subseteq A$ iff $s_\p$ is a non-zero divisor for all $\p\in\spec A$.
+Notice that $s\in A$ is a non-zero divisor iff $\ker(A\xto{\times s}A)$ is zero.
+This is iff its localization by all prime ideals is zero, and as localization is exact, this is iff $\ker(A_\p\xto{\times s_\p}A_\p)=0$
+iff $s_\p\in A_\p$ is a non-zero divisor.
+Thus we see $S(\spec A)^{-1}A=\Tot(A)$, so for a scheme the definition is simpler.
+
+For a sheaf of rings $\O$, denote by $\O^\times$ the sheaf of units of $\O$, i.e.\ $\O^\times(U)=\O(U)^\times$.
+This is clearly a sheaf of Abelian groups because if $s_i\in\O(U_i)^\times$ are sections which agree on their overlaps, there are inverses $t_i\in\O(U_i)^\times$
+which must agree on their overlaps so that they glue together to give $s,t\in\O(U)$ and $(st)|_{U_i}=1$ for all $i$ so $st=1$, meaning $s\in\O(U)^\times$.
+
+Clearly $\O^\times$ is a subsheaf of $\K^\times$.
+
+\bdefn
+
+    Let $X$ be a scheme.
+    A {\emphcolor Cartier divisor} on $X$ is a global section of the sheaf $\K^\times_X/\O^\times_X$.
+    Because $\K^\times_X/\O^\times_X$ is a sheaf of Abelian groups, the collection of Cartier divisors forms an Abelian group under multiplication.
+
+\edefn
+
+More concretely, a Cartier divisor is given by the following data: an open cover $U_i$ of $X$ and local sections $f_i\in\K^\times(U_i)$ such that
+$f_i/f_j|_{U_i\cap U_j}$ is a local section $\O_X^\times(U_i\cap U_j)$.
+Two Cartier divisors $(f_i,U_i)$ and $(g_i,V_i)$ are equal if when we refine the open covers to a common one $(f_i,W_i),(g_i,W_i)$ then
+$f_i/g_i$ is a section of $\O_X^\times(U_i)$.
+
+\bdefn
+
+    Consider the natural map $\Gamma(X,\K^\times)\to\Gamma(X,\K^\times/\O^\times)$.
+    Elements of its image are {\emphcolor principal Cartier divisors}.
+    That is, functions $f=a/b$ where $a,b$ are non-zero divisors of $\Gamma(X,\O_X)$ (in the precise sense above).
+
+    Define the {\emphcolor Cartier class group} to be the quotient of the group of Cartier divisors by the principal Cartier divisors:
+    $$ \CaCl(X) = \frac{\text{Cartier divisors}}{\text{principal Cartier divisors}} = \coker(\Gamma(X,\K^\times)\to\Gamma(X,\K^\times/\O^\times)) . $$
+    Two Cartier divisors are {\emphcolor linearly dependent} if their projections are equal, i.e.\ they differ by a principal Cartier divisor.
+
+\edefn
+
+If $X$ is Noetherian, integral, regular in codimension $1$ then there is a natural map
+$$ \CaCl(X) \to \Cl(X) $$
+defined by mapping $(f_i,U_i)$ to the Weil divisor $\sum_Z\ord_Z(f_i)[Z]$ where for each prime divisor $Z$ we choose some $i$ such that $U_i\cap Z\neq\emptyset$
+and take $\ord_Z(f_i)$.
+This is independent of choice of $i$: if $U_i,U_j$ both intersect $Z$ then $f_i$ and $f_j$ differ by a unit so their valuations are equal.
+And this maps principal Cartier divisors to principal Weil divisors as $(f,X)$ is mapped to $\div f$.
+
+This morphism is injective: if $\sum_Z\ord_Z(f_i)[Z]=\div g=\sum_Z\ord_Z(g)[Z]$ then we claim $(f_i,U_i)$ and $(g,X)$ are linearly dependent.
+Indeed $f_i/g,g/f_i$ have valuation zero over every $Z$, which means affine-locally $f_i/g,g/f_i$ are in every height-one prime.
+So by algebraic Hartog's, $f_i/g,g/f_i$ are sections $\Gamma(U_i,\O_X)^\times$ for affine $U_i$ and thus they are equal as Cartier divisors.
+
+But this map is not surjective in general.
+Indeed in \refmath[example]{coneexam}, $\CaCl X=0$.
+In order for this map to be an isomorphism we need every Weil divisor to be locally principal.
+Because we know the preimage of a principal Weil divisor, so if a Weil divisor is locally principal we just glue these together.
+But asking this is just the same as requiring that for every $x\in X$, every height one prime in $\O_{X,x}$ is principal.
+But this is equivalent to requiring that $\O_{X,x}$ is a UFD.
+
+Call a scheme $X$ {\emphcolor locally factorial} if $\O_{X,x}$ is a UFD for all $x\in X$.
+So for a locally factorial $X$, $\CaCl(X)\to\Cl X$ is an isomorphism.
+
+\bdefn
+
+    A Noetherian local ring $(A,\m)$ is {\emphcolor regular} (or {\emphcolor non-singular}) when $\dim_k\m/\m^2=\dim A$ where $k=A/\m$.
+
+\edefn
+
+In general one has $\dim_k\m/\m^2\geq\dim A$.
+Indeed if $x_1,\dots,x_n\in\m$ form a $k$-basis for $\m/\m^2$ then by Nakayama $x_1,\dots,x_n$ generate $\m$ as an ideal.
+By Krull's principal ideal theorem $\hgt\m\leq n$ and because $\dim A=\hgt\m$ we have the desired inequality.
+
+\bdefn
+
+    Let $X$ be a locally Noetherian scheme.
+    Define $X$'s {\emphcolor cotangent space} at $p$ to be the $\kappa(p)$-vector space $\m_{X,p}/\m_{X,p}^2$.
+    Then $X$ is {\emphcolor regular} if all of its stalks are: i.e.\ $\dim_{\kappa(p)}\m_{X,p}/\m_{X,p}^2=\dim\O_{X,p}$ for all $p\in X$.
+
+\edefn
+
+In general a regular local ring is a UFD, so a regular scheme $X$ is locally factorial and thus there is a natural isomorphism $\CaCl(X)\isoto\Cl(X)$.
+
+\bremark
+
+    If $X$ is a closed subscheme of $\bA^n_k$, so of the form $\set{f_1=\cdots=f_m=0}$ then $\dim X=n-m$ and we may define its {\emphcololor Jacobian}
+    to be the matrix $(\partial f_i/\partial x_j)$.
+    Then $X$ is {\emphcolor smooth} if the dimension of the Jacobian is equal to $m$ at every point of $X$.
+
+    Smoothness implies regularity, and the converse is true when $k$ is perfect.
+
+\eremark
 
