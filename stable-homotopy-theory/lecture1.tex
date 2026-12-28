@@ -1,0 +1,416 @@
+\section{Lecture 1}
+
+\subsection{Spectra}
+
+\bnote
+
+    All spaces being discussed are nice, at least CW complexes.
+    So $\Top$ will be the full subcategory consisting of all such spaces, $\Top_*$ the category of all pointed spaces.
+
+\enote
+
+The classical motivation for stable homotopy theory is to try and understand the homotopy groups of the sphere,
+$$ \pi_n(S^d) = [S^n,S^d] . $$
+These are continuous maps $S^n\to S^d$ up to homotopy.
+For $n<d$ all such continuous maps are homotopic, so $\pi_n(S^d)=0$.
+Thus we are only concerned with the case that $n\geq d$, or in other words the homotopy groups $\pi_{n+d}(S^d)$ for $n\geq d$.
+
+Consider the suspension endofunctor $\Sigma\colon\Top_*\to\Top_*$ on the category of pointed spaces which maps
+$X\mapsto X\wedge S^1$.
+Suspension preserves homotopy and $\Sigma S^n\cong S^{n+1}$.
+So it becomes a functor
+$$ \pi_{n+d}(S^d) \to \pi_{n+d+1}(S^{d+1}),\qquad f\mapsto\Sigma f . $$
+
+\bthrm[title={Freudenthal}]
+
+    For $d>n+1$ the suspension functor is an isomorphism.
+
+\ethrm
+
+Freudenthal's theorem is true not just for the sphere spectrum, but for any space $X$.
+
+\bthrm[title={Freudenthal}]
+
+    For any space $X$ and $d>n+1$ the suspension functor $\pi_{n+d}(\Sigma^dX)\to\pi_{n+d+1}(\Sigma^{d+1}X)$ is an isomorphism.
+
+\ethrm
+
+We define the {\emphcolor $n$th stable homotopy group} to be $\pi_{n+d}(S^d)$ for $d$ large enough (as this sequence stabilizes)
+and we denote it by $\pi_n^s$.
+For $n<0$ we know $\pi_{n+d}(S^d)=0$ so that $\pi_n^s=0$ for negative $n$.
+And $\pi_d(S^d)\cong\bZ$ so that $\pi_0^s=0$.
+And for $n\geq1$ a theorem of Serre's is that $\pi_n^s$ is a finite Abelian group.
+
+\bdefn[title={$\Omega$-spectra}]
+
+    An {\emphcolor $\Omega$-spectrum} is a collection of pointed spaces $\bX=\set{X_n}_{n\in\bZ}$ as well as pointed homotopy
+    equivalences $f_n\colon X_n\to\Omega X_{n+1}$.
+
+\edefn
+
+\bexam[name={emsp}]
+
+    For an Abelian group $n$, let $X_n=K(A,n)$ be the Eilenberg-MacLane space of $A$.
+    For $n<0$ take $X_n=*$ and for $X_0=A$.
+    Because
+    $$ \pi_k(\Omega X) = [S^k,\Omega X] = [\Sigma S^k,X] = [S^{k+1},X] = \pi_{k+1}X , $$
+    so that $\pi_k\Omega K(A,n+1)\cong\pi_{k+1}K(A,n+1)$ which is $A$ when $k=n$ and zero otherwise.
+    Thus $\Omega K(A,n+1)$ is homotopic to $K(A,n)$, so that this forms a $\Omega$-spectrum.
+
+\eexam
+
+\bexam[name={unsp}]
+
+    Let $U$ be the colimit of the unitary groups $U(n)$ under inclusion.
+    Then a theorem of Bott is that $\Omega^2U\homot U$, so we may define the $\Omega$-spectrum
+    $$ X_n = \cases{U&$n$ odd\cr\Omega U&$n$ even} . $$
+
+\eexam
+
+\bexam[name={loopsp}]
+
+    Given a space $X$, there is a natural map $X\to\Omega\Sigma X$ given by the unit of the adjunction $\Sigma\dashv\Omega$.
+    This in turn has a natural map $\Omega\Sigma X\to\Omega\Sigma\Omega\Sigma X\to\Omega^2\Sigma^2X$ given by the unit and counit of this adjunction.
+    And so we have a sequence
+    $$ X \to \Omega\Sigma X \to \Omega^2\Sigma^2X \to \cdots . $$
+    We can then take its homotopy colimit.
+    It can be shown that $\Omega$ commutes with these homotopy colimits so we can form the $\Omega$-spectrum
+    $$ Y_n = \colim_d\Omega^{d-n}\Sigma^dX . $$
+
+\eexam
+
+If $\bX=\set{X_n}_n$ is an $\Omega$-spectrum then we have
+$$ \pi_{n+d}(X_d) = \pi_{n+d}(\Omega X_{d+1}) = \pi_{n+d+1}(X_{d+1}) , $$
+and thus we may define the {\emphcolor $n$th homotopy group} of $\bX$ to be
+$$ \pi_n(\bX) = \pi_{n+d}(X_d)\qquad\text{for any $d\in\bZ$} . $$
+Note that this definition is valid for negative $n$, and because we may take $d$ so that $n+d\geq2$, $\pi_n(\bX)$ is Abelian.
+
+\bexam
+
+    Consider the Eilenberg-MacLane spectrum $\HA_n=K(A,n)$ from \refmath[example]{emsp}.
+    Then
+    $$ \pi_n(\HA) = \cases{A&$n=0$\cr0&else} , $$
+    because $\pi_{n+d}(\HA_n)$ is $A$ only when $d=0$.
+
+    We can take the product of spectra, and we may shift by degrees.
+    Thus from this example we see that the homotopy groups of spectra can be any arbitrary collection of Abelian groups.
+
+\eexam
+
+Consider the spectrum from \refmath[example]{loopsp}.
+Now
+$$ \pi_n\Omega^d\Sigma^dX = \pi_{n+d}\Sigma^dX = \pi_n^sX , $$
+and $\pi_n$ commutes with the homotopy colimit so that this $\Omega$-spectrum computes the stable homotopy groups of $X$.
+This spectrum is called the {\emphcolor suspension spectrum} of $X$.
+
+While this is all well and good, it doesn't explain why spectra are a good tool for our purposes.
+We will see that the relation between spectra and spaces is very similar to the relation between Abelian groups and sets.
+In particular consider the free-forgetful functor
+$$ \Set \adjarrow{\bZ[\bul]}{U} \Ab . $$
+Both of these categories are symmetric monoidal, $\Ab$ with the tensor product and $\Set$ with the Cartesian product.
+The free functor is a monoidal functor, as $\bZ[X\times Y]=\bZ[X]\otimes\bZ[Y]$.
+(Note that the right adjoint is not a monoidal functor.)
+
+We can extend this adjunction to a chain
+\diagram{%
+    (\Set,\times,*)&%
+    (\Set_*,\wedge,S^0)&%
+    (\CMon,\otimes,\bN)&%
+    (\Ab,\otimes,\bZ)%
+}{
+    \diagarrow{from={1,1}, to={1,2}, y off=.13cm}
+    \diagarrow{from={1,2}, to={1,3}, y off=.13cm}
+    \diagarrow{from={1,3}, to={1,4}, y off=.13cm}
+    \diagarrow{from={1,2}, to={1,1}, y off=-.13cm}
+    \diagarrow{from={1,3}, to={1,2}, y off=-.13cm}
+    \diagarrow{from={1,4}, to={1,3}, y off=-.13cm}
+    \diagarrow{from={1,1}, to={1,2}, dashed={0,0}, right cap=-, text=\perp}
+    \diagarrow{from={1,2}, to={1,3}, dashed={0,0}, right cap=-, text=\perp}
+    \diagarrow{from={1,3}, to={1,4}, dashed={0,0}, right cap=-, text=\perp}
+}
+The wedge product on $\Set_*$ is defined just as for topological spaces, and $S^0$ is the two-point set with a single distinguished point.
+The free functor $\Set\to\Set_*$ just adjoins a new disjoint point to a set.
+The free functor $\Set_*\to\CMon$ maps $X\in\Set_*$ to the free monoid $\bN[X]$ but where $*\in X$ is made into the unit.
+The free functor $\CMon\to\Ab$ is group completion, which can be constructed explicitly as mapping $M\in\CMon$ to $(M\times M)/{\sim}$
+where we view $(m,n)\in M\times M$ as $m-n$, so $m-n\sim m'-n'$ iff $m+n'+k=m+n+k$ for some $k\in M$.
+
+With this chain of adjunctions in mind, we motivate the following chain of adjunctions for spaces to spectra.
+\diagram[ref={sps-spec}]{
+    (\Top,\times,*)&
+    (\Top_*,\wedge,S^0)&
+    (\CMon\Top,\otimes,\bM)&
+    (\Sp,\otimes,\bS)
+}{
+    \diagarrow{from={1,1}, to={1,2}, y off=.13cm}
+    \diagarrow{from={1,2}, to={1,3}, y off=.13cm}
+    \diagarrow{from={1,3}, to={1,4}, y off=.13cm}
+    \diagarrow{from={1,2}, to={1,1}, y off=-.13cm}
+    \diagarrow{from={1,3}, to={1,2}, y off=-.13cm}
+    \diagarrow{from={1,4}, to={1,3}, y off=-.13cm}
+    \diagarrow{from={1,1}, to={1,2}, dashed={0,0}, right cap=-, text=\perp}
+    \diagarrow{from={1,2}, to={1,3}, dashed={0,0}, right cap=-, text=\perp, x distance=-.1cm}
+    \diagarrow{from={1,3}, to={1,4}, dashed={0,0}, right cap=-, text=\perp, x distance=.4cm}
+}
+Let $\bS\colon\Top\to\Sp$ and $\bar\bS\colon\Top_*\to\Sp$ be left adjoints in the diagram above.
+We will see that
+$$ (\bar\bS[X])_n = \colim\Omega^{d-n}\Sigma^dX , $$
+i.e.\ this is the suspension spectrum.
+
+If we rely on the association here, then we should have that $\bS=\bar\bS[S^0]$ so that
+$$ \pi_n(\bS) = \pi_n^s . $$
+
+\subsection{$\infty$-categories}
+
+\bnote
+
+    This will be a quick intuitive overview as opposed to an in-depth rigorous introduction.
+
+\enote
+
+An $\infty$-category can be thought of as a class of objects, where between two objects $X,Y$ we have a homotopy class $\hom(X,Y)$.
+That is, an equivalence of spaces up to homotopy.
+Composition is then a continuous map $\hom(X,Y)\times\hom(Y,Z)\to\hom(X,Z)$.
+This must of course be done in a homotopy-invariant way, and there must be units in $\hom(X,X)$ such that $1\circ f$ and $f\circ1$
+are homotopic to $f$.
+
+When composing three functions $f,g,h$, we can't require a strict equality $f\circ(g\circ h)=(f\circ g)\circ h$.
+Rather we must instead require that these two points are homotopic.
+When we take higher compositions, we get more homotopies.
+
+\bexam
+
+    Every category $\C$ defines an $\infty$-category whose hom-sets are just the discrete spaces $\C(X,Y)$.
+
+\eexam
+
+\bexam
+
+    If $X$ is a topological space, it defines an $\infty$-category $\Pi_\infty(X)$ whose objects are the points of $X$
+    and the hom-space $\hom(x,y)$ is the space of all paths from $x$ to $y$.
+    Here we do not quotient by homotopy: this does not give the fundamental groupoid of $X$ (which is an ordinary category).
+    This is an $\infty$-category precisely because composition is homotopy invariant: $\gamma_1*(\gamma_2*\gamma_3)$ and
+    $(\gamma_1*\gamma_2)*\gamma_3$.
+
+\eexam
+
+Note that $\Pi_\infty(X)$ is an {\emphcolor $\infty$-groupoid} because every path has an inverse (up to homotopy).
+So we have a sub-$\infty$-category $\Grpd_\infty\subseteq\Cat_\infty$, and a functor $\Top\to\Grpd_\infty$.
+The {\emphcolor homotopy hypothesis} says that this is an equivalence (which is shown by formally defining $\infty$-categories).
+In particular what this means is that because an $\infty$-category's hom-sets are spaces, all higher morphisms are invertible (this is the
+$(\infty,1)$-formalism).
+
+We also have an inclusion $\Cat\subseteq\Cat_\infty$.
+We can then ask what the intersection $\Cat\cap\Grpd_\infty$ is.
+That is, when does a space $X$ define an $\infty$-category which is actually an ordinary category?
+This is iff $\hom(x,y)$ is discrete for all $x,y$, which occurs iff $\hom(x,x)=\Omega_xX$ is discrete (up to homotopy) for all $x$ (because it is a groupoid).
+Now let $G_x=\pi_1(X,x)$, then because $\pi_{n+1}(X,x)=\pi_n(\Omega_xX)=0$ as $\Omega_xX$ is discrete, we see that the connected component of
+$x\in X$ is just the classifying space $\B G_x$.
+
+\blemm[name={spsofgrpd}]
+
+    The intersection $\Cat\cap\Grpd_\infty$ consists of (the $\infty$-categorification of) ordinary groupoids.
+    These are precisely the spaces
+    $$ X = \coprod_i\B G_i $$
+    where $G_i$ is a discrete group.
+    If $\C$ is an ordinary groupoid, then it corresponds to such a space $X$ above where $G_i=\C(x_i,x_i)$
+    and we choose a single $x_i\in\C$ from each connected component.
+
+\elemm
+
+\subsection{Commutative monoids}
+
+Let $X$ be a space, so that it defines an $\infty$-groupoid.
+Then we can speak of functors $X\to\C$ as functors $\Pi_\infty(X)\to\C$, where $\C$ is an $\infty$-category.
+In particular we can talk about this when $\C$ is an ordinary category.
+
+Now a functor $F\colon X\to\Ab$ maps $\hom(x,y)\to\hom(Fx,Fy)$.
+The right-hand side is discrete, and so we see that if $\gamma,\gamma'$ are homotopic then their image in the right-hand side must be equal.
+Thus $F$ factors to be an ordinary functor $\Pi_1(X)\to\Ab$ from the fundamental groupoid.
+This is just a {\emphcolor local system}.
+
+We denote by $\Sps$ the $\infty$-category $\Grpd_\infty$ of $\infty$-groupoids.
+This is called the {\emphcolor category of spaces} (or {\emphcolor animae}).
+
+Now we go back to considering our previous diagram \gotoeqn{sps-spec}.
+Instead of $\Top$ we will consider the $\infty$-category of spaces.
+So we start with
+$$ (\Sps,\times,*) \adjarrow{}{\bul_+} (\Sps_*,\wedge,S^0) . $$
+Here $\Sps_*$ is the $\infty$-undercategory $*/\Sps$ (the undercategory is defined much the same as in ordinary category theory, but given an arrow
+it must compute with the structure morphisms only up to homotopy).
+The wedge sum and smash products are defined as the colimits
+
+\centerline{\commsqed{*&X\cr Y&X\vee Y}{}{}{}{}\hfil\commsqed{X\wedge Y&X\times Y\cr*&X\wedge Y}{}{}{}{}}
+
+To define commutative monoids of spaces, we could just define commutative monoidal objects in an $\infty$-category as one does
+in ordinary categories.
+But this isn't helpful in the $\infty$-category setting, precisely because having a homotopy between adding three elements doesn't
+necessarily allow us to coherently add arbitrarily many elements.
+In a sense, $3$-associativity doesn't give us $n$-associativity.
+The issue is that in the $1$-category setting being a monoid is a property, while in the $\infty$-category setting being a monoid
+carries additional {\it structure}.
+
+So we will approach this by trying to have a better understanding of what commutative monoids should be.
+The idea is that instead of specifying how to add two elements together, we instead specify how to add arbitrarily many together.
+In a sense, we want for every finite set $I$ a function ($M^I$ is the set of all functions $I\to M$)
+$$ M^I \xtos\sum M,\qquad f\mapsto\isum f . $$
+Given such a function, suppose we have a map of finite sets $\alpha\colon I\to J$.
+Then we can define
+$$ \isum_\alpha\colon M^I \to M^J,\qquad \isum_\alpha(f)(j) = \sum_{\alpha^{-1}j}f , $$
+where we could also have written the rightmost sum as $\sum f|_{\alpha^{-1}j}$.
+Notice that this recovers the sum $\sum\colon M^I\to M$ by taking $J=*$.
+Furthermore this defines a functor
+$$ \Fin\to\Set,\qquad I\mapsto M^I,\quad \alpha\mapsto\isum_\alpha . $$
+But of course a commutative monoid is not just any functor $\Fin\to\Set$.
+
+There is another obvious functor given by restricting the restriction of the hom-functor
+$$ \Fin^\op \to \Set,\qquad I \mapsto M^I,\quad \alpha\mapsto\alpha^* $$
+where for $I\xto\alpha J$, $M^J\xto{\alpha^*}M^I$ is postcomposition: $f\mapsto f\circ\alpha$.
+Then given a {\emphcolor span}: a diagram of the form
+
+\def\diagcolbuf{.5cm}
+\diagram{
+    &X\cr
+    I&&J
+}{
+    \diagarrow{from={1,2}, to={2,1}, text=\alpha, x distance=-.15cm}
+    \diagarrow{from={1,2}, to={2,3}, text=\beta, x distance=.15cm}
+}
+we may compose these functors:
+$$ \isum_\beta\circ\alpha^*\colon M^I \to M^J,\qquad f\mapsto\parens{j\mapsto\sum_{\beta^{-1}j}f\circ\alpha} . $$
+
+We can form a category with spans.
+The objects are the finite sets, and a morphism from $I$ to $J$ is a span $\catspan IXJ$.
+But two spans are isomorphic from $I$ to $J$ if there is an isomorphism commuting with the legs of the span:
+\diagram{
+    &X\cr
+    I&&J\cr
+    &Y
+}{
+    \darrow{from={1,2}, to={2,1}}
+    \darrow{from={1,2}, to={2,3}}
+    \darrow{from={3,2}, to={2,1}}
+    \darrow{from={3,2}, to={2,3}}
+    \darrow{from={1,2}, to={3,2}, left cap=<, text=\sim, x distance=.15cm}
+}
+We can compose spans by taking pullbacks:
+
+\diagram{
+    &&X\times_JY\cr
+    &X&&Y\cr
+    I&&J&&K
+}{
+    \darrow{from={2,2}, to={3,1}}
+    \darrow{from={2,2}, to={3,3}}
+    \darrow{from={2,4}, to={3,3}}
+    \darrow{from={2,4}, to={3,5}}
+    \darrow{from={1,3}, to={2,2}}
+    \darrow{from={1,3}, to={2,4}}
+}
+This forms a category which we denote by $\h\Span(\Fin)$.
+Notice that it is self-dual, $\h\Span(\Fin)^\op=\h\Span(\Fin)$ and so limits and colimits coincide.
+Furthermore it has biproducts: the biproduct $I\oplus J$ is just their disjoint union $I\amalg J$.
+The projections $I\amalg J\to I,J$ are given by the spans $\catspan{I\amalg J}[\iota_I]I[\id]I$ and $\catspan{I\amalg J}[\iota_J]J[\id]J$.
+Given an object $K$ with morphisms to $I,J$, so spans $\catspan K[f_1]X[g_1]I$ and $\catspan K[f_2]Y[g_2]J$
+then they define a span $\catspan K[(f_1,f_2)]{X\amalg Y}[g_1\amalg g_2]I\amalg J$.
+And conversely given a span $\catspan K[f]Z[g]I\amalg J$, then setting $X=g^{-1}I$ and $Y=g^{-1}J$ gives spans
+$\catspan K[f]X[g]I$ and $\catspan K[f]Y[g]J$ where $f,g$ here denote their restrictions to $X,Y$.
+It is easy to see that these are inverses.
+
+A commutative monoid then defines a functor $\h\Span(\Fin)\to\Set$:
+$$ I\mapsto M^I,\qquad (\catspan I[\alpha]X[\beta]J) \mapsto \isum_\beta\circ\alpha^* . $$
+Furthermore this functor preserves products, $I\amalg J\mapsto M^{I\amalg J}=M^I\times M^J$ and $\catspan{I\amalg J}II$ is mapped
+to $M^{I\amalg J}\to M^I$ which restricts a function on $I\amalg J$ to $I$, this is just the usual projection map.
+We claim that every product-preserving functor $\h\Span(\Fin)\to\Set$ defines a commutative monoid.
+
+Clearly every object in $\h\Span(\Fin)$ is generated by $*$ under products: every finite set $I$ is just the product of $*$ with itself $I$ times.
+So a product-preserving functor $F\colon\h\Span(\Fin)\to\Set$ is determined by where it maps $*$; let $M=F(*)$.
+Then the sum on $M$ is $M^2=F(2)\to F(*)=M$ given by the image of the span $\catspan2[\id]2*$.
+Indeed if $F$ were defined by a monoid $M$, then this span defines $M^2\to M$ which maps $f\in M^2$ to $\isum f$.
+
+Associativity is given by the fact that $M^2\times M\to M$ and $M\times M^2\to M$ are both given by $F(3)=M^3\to M=F(*)$.
+The unit is $*=M^0\to M$ (here $0=\emptyset$ is the empty set), and it being a unit is because unit multiplication $*\times M\to M$ and $M\times*\to M$
+are just both given by $F(1)\to F(*)$.
+And commutativity is because the product is just $F(2)\to F(*)$.
+
+So we have shown the following.
+
+\blemm
+
+    There is an equivalence of (ordinary) categories
+    $$ \CMon(\Set) \cong \Fun^\times(\h\Span(\Fin),\Set) . $$
+    Here $\Fun^\times$ denotes the category of product-preserving functors.
+
+\elemm
+
+Note that $\h\Span(\Fin)$ is really an $\infty$-category.
+We said that morphisms are spans {\it up to isomorphism}.
+If we instead let morphisms be the space of all spans, then we can view isomorphism of spans as homotopies of morphisms.
+That is, we define the $\infty$-category $\Span(\Fin)$ to have as objects all the finite sets, and the hom-space $\Span(\Fin)(I,J)$
+is just the category of spans from $I$ to $J$ whose morphisms are leg-preserving isomorphisms.
+This is a groupoid and thus by the homotopy hypothesis it is a space.
+Thus we can take the $\infty$-category $\Span(\Fin)$ whose hom-sets are these spaces.
+
+\bremark
+
+    Because $\Span(\Fin)(I,J)$ is an ordinary groupoid, this means that all higher morphisms are strictly invertible.
+    Such $\infty$-categories are called $(2,1)$-categories (all morphisms at levels $\geq2$ are strictly invertible).
+
+\eremark
+
+\bremark
+
+    It may be natural to allow morphisms in $\Span(\Fin)(I,J)$ to not be isomorphisms, but then we cannot form an $\infty$-category from it.
+
+\eremark
+
+\bremark
+
+    The notation $\h\bul$ extends to arbitrary $\infty$-categories.
+    For an $\infty$-category $\C$ we let $\h\C$ be its {\emphcolor homotopy category}: it is the ordinary category whose objects are the same
+    as $\C$'s, and $\h\C(X,Y)=\pi_0\C(X,Y)$ (the connected components of $\C(X,Y)$).
+    That is, we demand an equivalence between homotopic maps.
+
+    This is functorial and forms the left-adjoint to the inclusion $\Cat\inj\Cat_\infty$.
+    Indeed, for $\C\in\Cat_\infty$ and $\D\in\Cat$,
+    $$ \Fun(\h\C,\D) \cong \Fun(\C,\D) $$
+    because a functor $F\colon\C\to\D$ maps $\C(X,Y)\to\D(FX,FY)$ and as the latter is a discrete set, this is the same as mapping
+    $\pi_0\C(X,Y)\to\D(FX,FY)$.
+    Thus the homotopy category construction extends the adjunction $\Set\adjarrow{\pi_0}{}\Top$ categorically.
+
+\eremark
+
+With this motivation in mind, we make the following definition.
+
+\bdefn
+
+    We define the category of {\emphcolor $\infty$-commutative monoids} to be the category of product-preserving functors
+    $$ \CMon(\Sps) = \Fun^\times(\Span(\Fin),\Sps) . $$
+    In general if $\C$ is a category with products we may define
+    $$ \CMon(\C) = \Fun^\times(\Span(\Fin),\C) . $$
+    And we define the category of {\emphcolor symmetric monoidal $\infty$-categories} to be
+    $$ \Cat_\infty^\otimes = \CMon(\Cat_\infty) . $$
+
+\edefn
+
+\bremark
+
+    If $\C$ is an ordinary category then
+    $$ \CMon(\C) = \Fun^\times(\Span(\Fin),\C) = \Fun^\times(\h\Span(\Fin),\C) $$
+    which agrees with our previous definition of ordinary commutative monoid objects.
+    So when our base category is ordinary, $\infty$-commutative monoids are the same as ordinary monoids.
+
+\eremark
+
+If $F\colon\C\to\D$ is a product-preserving functor, then post-composition defines a functor $\CMon(\C)\to\CMon(\D)$.
+In particular the {\emphcolor core functor} $\bul^\homot\colon\Cat_\infty\to\Sps$ which erases all arrows which aren't isomorphisms
+is product-preserving.
+Thus it defines a functor $\Cat_\infty^\otimes\to\CMon(\Sps)$.
+
+Consider the commutative monoid given by the hom-functor
+$$ \Span(\Fin)(*,\bul)\colon \Span(\Fin) \to \Sps . $$
+Its underlying space is $\Span(\Fin)(*,*)$ which just consists of all finite sets whose morphisms are bijections.
+This is because a span $\catspan*I*$ carries no additional data other than $I$.
+Thus $\Span(\Fin)(*,*)$ is just the groupoid $\Fin^\homot$.
+The set of isomorphisms of a finite set of size $n$ is just the symmetric group $\Sigma_n$.
+So by \refmath[lemma]{spsofgrpd}, this is just the space $\coprod_{n\geq0}\B\Sigma_n$.
+
