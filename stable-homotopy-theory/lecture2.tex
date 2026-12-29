@@ -1,0 +1,291 @@
+There is an obvious forgetful functor
+$$ \CMon(\Sps) \to \Sps,\qquad M\mapsto M(*) . $$
+This is a limit-preserving functor because $\CMon(\Sps)=\Fun^\times(\Span(\Fin),\Sps)$ consists of limit-preserving functors
+and thus a limit of those functors is limit-preserving; the limits in $\CMon(\Sps)$ are just the usual limits of functors,
+which are taken pointwise.
+It can be seen that this functor has a left adjoint.
+
+This discussion is valid not just for $\Sps$ but for all categories with products.
+Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero object (its terminal and initial objects are the same).
+
+\blemm
+
+    If $\C,\D$ have products and $\D$ is pointed, then $\Fun^\times(\D,\C)$ is pointed.
+
+\elemm
+
+\bproof
+
+    Let $*_\C\in\C$ be its terminal object, so consider the constant functor $*_\C\in\Fun^\times(\D,\C)$ (it clearly preserves products).
+    Then for any other $M\in\Fun^\times(\D,\C)$:
+    $$ \Fun^\times(\D,\C)(*_\C,M) = \C(*_\C,\lim_\D M) = \C(*_\C,M(\emptyset_\D)) , $$
+    this final equality is because $\D$ has an initial object and thus the limit on $\D$ is just given by evaluating at it.
+    And because $\D$ is pointed $\emptyset_\D=*_\D$ and as $M$ preserves products, $M(*_\D)=*_\C$.
+    Thus this is just a singleton.
+    And so we see that $*_\C$ is the initial object in $\Fun^\times(\D,\C)$ and it is also clearly the terminal object (in $\Fun(\D,\C)$ no less).
+    \qed
+
+\eproof
+
+\bcoro
+
+    For any category with products $\C$, $\CMon(\C)$ is pointed.
+
+\ecoro
+
+\bproof
+
+    We know $\Span(\Fin)$ has products and is also self-dual, so it is pointed.
+    \qed
+
+\eproof
+
+\bdefn
+
+    Let $\C$ be a pointed category with products and coproducts, then for all $x,y\in\C$, define
+    the map $x\amalg y\to x\times y$ given by the matrix
+    $$ N_{x,y}\colon x\amalg y\to x\times y = \pmatrix{\id_x&0_{x\to y}\cr 0_{y\to x}&\id_y} , $$
+    where $0_{x\to y}$ is the unique map factoring through the zero object $x\to0\to y$.
+    We say that $\C$ is {\emphcolor semi-additive} when $N_{x,y}$ is an isomorphism for all $x,y$.
+
+\edefn
+
+\bremark
+
+    If there is a natural isomorphism $x\amalg y\isoto x\times y$ then it can be shown it must be of this form and so $\C$
+    is semi-additive.
+    In particular $\Span(\Fin)$ is semi-additive.
+
+\eremark
+
+\blemm
+
+    If $\D$ is semi-additive and $\C$ has finite products, then $\Fun^\times(\D,\C)$ is semi-additive.
+
+\elemm
+
+\bproof
+
+    Let $M\in\Fun^\times(\D,\C)$ then consider $M\times M\to M$ given by, for $x\in\D$,
+    $$ M(x)\times M(x) \isoto M(x\times x) \isoto M(x\amalg x) \xto{M(\nabla_X)}M(x). $$
+    This gives multiplication on $M$, and we see that it is unitary: $M\cong 0\times M\to M\times M\to M$ where $0$
+    is the zero object of $\Fun^\times(\D,\C)$, is the identity.
+
+    If $\E$ is a pointed category such that there is a natural transformation $\id_\E\times\id_\E\to\id_\E$
+    where $\id_\E\cong0_\E\times\id_\E\to\id_\E\times\id_\E\to\id_\E$ is the identity natural transformation, then $\E$ is semi-additive.
+    Here $\id_\E\colon\E\to\E$ is the identity functor and $0_\E\colon\E\to\E$ is the constant functor valued at $0_\E$.
+    \TODO{Complete this}
+    \qed
+
+\eproof
+
+\bcoro
+
+    $\CMon(\C)$ is semi-additive.
+
+\ecoro
+
+\bprop
+
+    If $\C$ is semi-additive, then the forgetful functor $\CMon(\C)\to\C$ is an equivalence.
+
+\eprop
+
+\bproof
+
+    Let $x\in\C$, then we define a functor $\Span(\Fin)\to\C$ which maps $I$ to $x^I$ (the product of $x$ with itself $I$ times).
+    Then given a span $\catspan IMJ$, we have an obvious map $x^I\to x^M$ (taking products is contravariant).
+    But because $\C$ is semi-additive, $x^I=x\times I$ (the coproduct of $x$ with itself $I$ times), and taking coproducts is
+    covariant so there is a morphism $x^M\to x^J$.
+    Composing these together gives a morphism $x^I\to x^J$.
+
+    It can be seen that this is functorial and an inverse to the forgetful functor.
+    \qed
+
+\eproof
+
+\bdefn
+
+    A category $\C$ is {\emphcolor sifted} if the diagonal functor $\Delta\colon\C\to\C\times\C$ is cofinal.
+    That is to say, for any functor $F\colon\C\times\C\to\D$, the natural map $\colim F\circ\Delta\to\colim F$ is an isomorphism.
+
+    A {\emphcolor sifted colimit} is the colimit of a diagram whose shape is sifted.
+
+\edefn
+
+\blemm
+
+    The inclusion $\Fun^\times(\Span(\Fin),\Sps)\inj\Fun(\Span(\Fin),\Sps)$ preserves sifted colimits.
+
+\elemm
+
+\bproof
+
+    Let $M\colon I\to\CMon(\Sps)$ be a sifted diagram, then we want to show that $\colim_IM\in\Fun(\Span(\Fin),\Sps)$
+    preserves products.
+    $$ (\colim_IM_i)(A\times B) = (\colim_IM_i(A\times B)) = \colim_I(M_i(A)\times M_i(B)) , $$
+    and because $I$ is sifted, this is equal to
+    $$ = \colim_{I\times I}(M_i(A)\times M_j(B)) = (\colim_IM_i(A))\times(\colim_IM_i(B)) . $$
+    The final equality is because in $\Sps$,
+    $$ \colim_{I\times J}(F\times G) = (\colim_IF)\times(\colim_JG) . $$
+    This is not true in general, but in $\Sps$ taking the product $\bul\times A$ is left-adjoint to exponentiation $\bul^A$.
+    Thus multiplication by a constant preserves colimits.
+    So by this and Fubini
+    $$ \colim_{I\times J}(F_i\times G_j) = \colim_J\colim_I(F_i\times G_j) = \colim_J((\colim_IF_i)\times G_j)
+    = (\colim_IF_i)\times(\colim_JG_j) $$
+    as desired.
+    \qed
+
+\eproof
+
+If $\C$ is semi-additive then for $x\in\C$ we have a product-preserving functor $\C(x,\bul)\colon\C\to\Sps$.
+Thus it lifts to a functor $\CMon(\C)\to\CMon(\Sps)$.
+But $\CMon(\C)\cong\C$ so this lifts to $\C\to\CMon(\Sps)$.
+\diagram{
+    \CMon(\C)&\CMon(\Sps)\cr
+    \C&\Sps
+}{
+    \diagarrow{from={1,1},to={1,2}}
+}
+
+The functor $\CMon(\Sps)\to\Sps$ doesn't preserve finite coproducts, because finite coproducts are just finite products, which
+it does preserve (and products and coproducts in $\Sps$ are different).
+
+\btent
+    Given $X\in\Sps$ we define the free monoid $\bM[X]\in\CMon(\Sps)$ to be
+    $$ \bM[X] = \coprod_{n\geq0}X^n\dslash\Sigma_n . $$
+    In particular
+    $$ \bM = \bM[*] = \coprod_{n\geq0}\B\Sigma_n . $$
+
+    This is also just the colimit of $\Fin^\homot\to\Sps$ given by $n\mapsto X^n$.
+
+    If $G$ acts on a space $X$, then $X\dslash G$ is the homotopic quotient of $X$ by $G$.
+    This is just $(X\times\E G)/G$.
+    \note{Do more on this}
+\etent
+
+\subsection{Abelian Groups}
+
+A commutative monoid $M$ is an Abelian group iff the {\emphcolor shear map}
+$$ M\times M \to M\times M,\qquad (a,b) \mapsto (a,a+b) $$
+is an isomorphism.
+The shear map can be written as a span $\catspan{\bul\bul}{\bul\bul\bul}{\bul\bul}$ as follows:
+\btent
+a,b,c
+x,y z,w
+a->x b,c->y
+a,b->z, c->w
+\etent
+Thus we may define commutative groups over any category $\C$ with products as the commutative monoids whose shear map is an isomorphism.
+
+\centerline{\setfontandscale{bf}{20pt}\color{red}The plot was lost here}
+
+\bthrm
+
+    A commutative monoid $M\in\CMon(\Sps)$ is a commutative group iff $\pi_0(M)$ is a commutative group.
+
+\ethrm
+
+\bproof
+
+    Note that $\CMon(\Sps)=\CMon(\Sps_*)$ because a commutative monoid is pointed by its unit.
+    Now consider the functors $\CMon(\Sps_*)\xtos{\pi_n}\CMon(\Set)$ given by composing with the $n$th homotopy group.
+    If $\pi_0(M)=*$ then
+    \TODO{What}
+
+
+\eproof
+
+Now consider
+\diagram{
+    \CGrp(\Sps)&\CMon(\Sps)\cr
+    \CGrp(\Set)&\CMon(\Set)
+}{
+    \diagarrow{from={1,1},to={1,2}}
+}
+Then $\pi_0$ from $\Sps\to\Set$ is the left adjoint of the inclusion $\Set\to\Sps$ and this lifts to the above diagram.
+Note that $\CGrp(\Set)\inj\CMon(\Set)$ has both a left and right adjoint: one given by group completion and the other by
+taking units.
+We have group completion $\CMon(\Sps)\to\CGrp(\Sps)$, and we can also take units and in the above diagram we see that it is a left
+adjoint.
+Thus
+$$ \pi_0(M^\gp) = (\pi_0M)^\gp . $$
+
+Let $\bS$ be the group completion of $\bM$.
+Thus
+$$ \pi_0(\bS) = (\pi_0\bM)^\gp = \bZ^\gp = \bZ . $$
+
+\bexam
+
+    Let $R$ be an ordinary ring, which is not necessarily commutative.
+    Consider the category of finitely generated projective $R$-modules, $\Proj^\fg_R$.
+    This is a semiadditive category under direct sums which is unital with unit $0$.
+    Furthermore it is a symmetric monoidal category, $\Proj^\fg_R\in\CMon(\Cat)$.
+    Consider the composition
+    $$ \CMon(\Cat) \inj \CMon(\Cat_\infty) \xtos{\bul^\homot} \CMon(\Sps) \xtos{\bul^\gp} \CGrp(\Sps) . $$
+    Then $\Proj^\fg_R$'s image under this is the group completion of $((\Proj^\fg_R)^\homot,\oplus,0)$, and is called
+    the {\emphcolor K-theory of $R$} and is denoted $K(R)$.
+
+    If $R=k$ is a field, then $\Proj^\fg_k$ are just finitely generated vector spaces.
+    \tent{This is the group completion of $\bigcup_n\B\GL_n(k)$ and so its $\pi_0$ is the group completion of $\bN$, which is $\bZ$.}
+
+\eexam
+
+\btent
+
+    Working in $\CGrp(\Sps)$, if $f\colon B\to C$ is a morphism, then consider the kernel of its kernel.
+    This is just the pullback of the pullback
+    \diagram{
+        \Omega C&K&0\cr
+        0&B&C
+    }{
+        \diagarrow{from={1,1},to={1,2}}
+    }
+    which is the loop space of $C$, not zero.
+
+    Now consider cokernels, so we have
+    \diagram{
+        A&B&0\cr
+        0&B/A&\Sigma A\note{\Sigma A?}
+    }{
+        \diagarrow{from={1,1},to={1,2}}
+    }
+    The pushout in an $\infty$-category is the simplicial colimit of the simplicial map which maps $[n]\in\Delta$ to $B\amalg A^n\amalg C$.
+    The degeneracy maps $B\amalg A^n\amalg C\to$\note{Two-sided bar construction}
+
+    If have group $G$, then can consider simplicial map $n\mapsto G^n$.
+    The degeneracy/face maps are projections/diagonals.
+    Then we can quotient by $G$, and projections becomes products and diagonals become inserting the unit.
+    This gives the bar diagram.
+
+    This is a sifted colimit so we may compute it in the underlying spaces.
+    Then the diagram $G^\bul$ computes $\E G$, $G^\bul/G$ computes $\B G$.
+    The fiber of $\E G\to\B G$ is $G$.
+
+    Let $\C$ be a pointed category.
+    Consider the functor pushing out $\catspan 0A0$, which is called {\emphcolor suspension}.
+    And there is the {\emphcolor loop} which is the pullback $0\to A\ot0$.
+    These then form an adjunction $\Sigma\dashv\Omega$ so there is a unit $A\to\Omega\Sigma A$.
+    Then when $\C=\CGrp(\Sps)$ then we claim this unit is an isomorphism.
+
+    Now $\CGrp(\Sps)\xtos{\pi_0}\CGrp(\Set)$ preserves colimits and thus $\pi_0(\Sigma_{\CGrp(\Sps)}M)=\Sigma_{\CGrp(\Set)}\pi_0(M)=0$
+    because suspension in $\Ab$ is zero.
+
+    We can see that for all $n\geq0$, $\CGrp(\Sps)_{\geq n+1}\xtos{\Omega}\CGrp(\Sps)_{\geq n}\xtos{\Sigma}\CGrp(\Sps)_{\geq n+1}$ forms an equivalence.
+    Here $\CGrp(\Sps)_{\geq n}$ are those whose homotopy groups of levels $<n$ are trivial.
+
+\etent
+
+Consider $\CGrp(\Sps)\to\Sp$ which maps $M$ to the spectrum $\bX$ where $X_0=M(*)$ and $X_n=\Sigma^n M(*)$, and $X_{-n}=\Omega^n M(*)$.
+Now $X_n$ is $n$-connected, so this lands in $\Sp_{\geq0}$, i.e.\ spectra whose negative homotopy groups are trivial.
+We claim that this functor is an equivalence into $\Sp_{\geq0}$.
+
+We will construct two arrows
+$$ \CGrp(\Sps) \isofrom \CGrp(\Sp_{\geq0}) \isoto \Sp_{\geq0} $$
+which are both equivalences.
+Now $\Sp_{\geq0}$ is semi-additive\note{why, something about $X=\Omega X[1]$}.
+
+Now $\Sp_{\geq0}$ is the limit of $\Sps_{\geq n}$ where $\Sps_{\geq n}\xtos\Omega\Sps_{\geq n+1}$.
+Thus $\CGrp(\Sp_{\geq0})=\CGrp(\lim_n\Sps_{\geq n})=\lim_n\CGrp(\Sps_{\geq n})$ because $\Omega$ preserves products.
+But $\CGrp\Omega$ is an isomorphism so this is just $\CGrp(\Sps_{\geq0})=\CGrp\Sps$.
+
