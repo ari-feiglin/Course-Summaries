@@ -1,3 +1,7 @@
+\section{Lecture 2}
+
+\subsection{Properties of $\CMon(\C)$}
+
 There is an obvious forgetful functor
 $$ \CMon(\Sps) \to \Sps,\qquad M\mapsto M(*) . $$
 This is a limit-preserving functor because $\CMon(\Sps)=\Fun^\times(\Span(\Fin),\Sps)$ consists of limit-preserving functors
@@ -60,6 +64,17 @@ Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero 
 
 \blemm
 
+    Suppose $\C$ is a pointed category such that there is a natural transformation
+    $$ \id_\C\times\id_C \xtos\mu \id_\C , $$
+    which is unital in the sense that if $0_\C$ is the constant functor at $\C$'s zero object then the composition
+    $$ \id_C \isoto 0_\C\times\id_\C \to \id_C\times\id_C \xtos\mu \id_\C $$
+    is the identity.
+    Then $\C$ is semi-additive.
+
+\elemm
+
+\blemm[name={multsemiadd}]
+
     If $\D$ is semi-additive and $\C$ has finite products, then $\Fun^\times(\D,\C)$ is semi-additive.
 
 \elemm
@@ -70,11 +85,7 @@ Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero 
     $$ M(x)\times M(x) \isoto M(x\times x) \isoto M(x\amalg x) \xto{M(\nabla_X)}M(x). $$
     This gives multiplication on $M$, and we see that it is unitary: $M\cong 0\times M\to M\times M\to M$ where $0$
     is the zero object of $\Fun^\times(\D,\C)$, is the identity.
-
-    If $\E$ is a pointed category such that there is a natural transformation $\id_\E\times\id_\E\to\id_\E$
-    where $\id_\E\cong0_\E\times\id_\E\to\id_\E\times\id_\E\to\id_\E$ is the identity natural transformation, then $\E$ is semi-additive.
-    Here $\id_\E\colon\E\to\E$ is the identity functor and $0_\E\colon\E\to\E$ is the constant functor valued at $0_\E$.
-    \TODO{Complete this}
+    By the previous lemma, $\Fun^\times(\D,\C)$ is semi-additive.
     \qed
 
 \eproof
@@ -85,7 +96,7 @@ Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero 
 
 \ecoro
 
-\bprop
+\bprop[name={semiaddequivcmon}]
 
     If $\C$ is semi-additive, then the forgetful functor $\CMon(\C)\to\C$ is an equivalence.
 
@@ -121,7 +132,7 @@ Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero 
 
 \bproof
 
-    Let $M\colon I\to\CMon(\Sps)$ be a sifted diagram, then we want to show that $\colim_IM\in\Fun(\Span(\Fin),\Sps)$
+    Let $M\colon I\to\CMon(\Sps)$ be a sifted diagram, then we want to show that that its colimit $\colim_IM\in\Fun(\Span(\Fin),\Sps)$
     preserves products.
     $$ (\colim_IM_i)(A\times B) = (\colim_IM_i(A\times B)) = \colim_I(M_i(A)\times M_i(B)) , $$
     and because $I$ is sifted, this is equal to
@@ -134,6 +145,20 @@ Now we claim that $\CMon(\C)$ is a {\emphcolor pointed} category: it has a zero 
     $$ \colim_{I\times J}(F_i\times G_j) = \colim_J\colim_I(F_i\times G_j) = \colim_J((\colim_IF_i)\times G_j)
     = (\colim_IF_i)\times(\colim_JG_j) $$
     as desired.
+    \qed
+
+\eproof
+
+\bcoro
+
+    The forgetful functor $\CMon(\Sps)\to\Sps$ preserves sifted colimits.
+
+\ecoro
+
+\bproof
+
+    The functor $\Fun(\Span(\Fin),\Sps)\to\Sps$ preserves all colimits.
+    The result follows from the previous lemma.
     \qed
 
 \eproof
@@ -151,18 +176,18 @@ But $\CMon(\C)\cong\C$ so this lifts to $\C\to\CMon(\Sps)$.
 The functor $\CMon(\Sps)\to\Sps$ doesn't preserve finite coproducts, because finite coproducts are just finite products, which
 it does preserve (and products and coproducts in $\Sps$ are different).
 
-\btent
-    Given $X\in\Sps$ we define the free monoid $\bM[X]\in\CMon(\Sps)$ to be
-    $$ \bM[X] = \coprod_{n\geq0}X^n\dslash\Sigma_n . $$
-    In particular
-    $$ \bM = \bM[*] = \coprod_{n\geq0}\B\Sigma_n . $$
-
-    This is also just the colimit of $\Fin^\homot\to\Sps$ given by $n\mapsto X^n$.
-
-    If $G$ acts on a space $X$, then $X\dslash G$ is the homotopic quotient of $X$ by $G$.
-    This is just $(X\times\E G)/G$.
-    \note{Do more on this}
-\etent
+Given $X\in\Sps$ we define the free monoid $\bM[X]\in\CMon(\Sps)$ to be the functor
+$$ \bM[X]\colon \Span(\Fin) \to \Sps,\qquad \bM[X](I) = \Fin_{/I\times X}^\homot , $$
+where $\Fin_{I/\times X}^\homot$ is the core of the over-category.
+This is easily seen to preserve products.
+The underlying space is $\Fin_{/X}^\homot$, which can be seen to just be
+$$ \bM[X] = \coprod_{n\geq0}X^n\dslash\Sigma_n . $$
+Here $X^n\dslash\Sigma_n$ is the homotopy quotient.
+If a group $G$ acts on a space $X$, then $X\dslash G$ is the homotopy quotient of $X$ by $G$: $(X\times\sE G)/G$.
+In particular if $X=*$ then this is just $\B G$, so
+$$ \bM = \bM[*] = \coprod_{n\geq0}\B\Sigma_n . $$
+This is reminiscient of the free commutative monoid on a set $X\in\Set$:
+$$ \bN[X] = \coprod_{n\geq0}X^n/\Sigma_n . $$
 
 \subsection{Abelian Groups}
 
@@ -170,40 +195,84 @@ A commutative monoid $M$ is an Abelian group iff the {\emphcolor shear map}
 $$ M\times M \to M\times M,\qquad (a,b) \mapsto (a,a+b) $$
 is an isomorphism.
 The shear map can be written as a span $\catspan{\bul\bul}{\bul\bul\bul}{\bul\bul}$ as follows:
-\btent
-a,b,c
-x,y z,w
-a->x b,c->y
-a,b->z, c->w
-\etent
+
+\centerline{\bdrawing
+    \addnode{\@bbox\bcirc}{10}{20}{t1}
+    \addnode{\@bbox\bcirc}{20}{20}{t2}
+    \addnode{\@bbox\bcirc}{30}{20}{t3}
+    \addnode{\@bbox\bcirc}{0}{0}{l1}
+    \addnode{\@bbox\bcirc}{10}{0}{l2}
+    \addnode{\@bbox\bcirc}{30}{0}{r1}
+    \addnode{\@bbox\bcirc}{40}{0}{r2}
+    \drawpath{t1.xcenter}{t1.bottom}{l1.xcenter}{l1.top}{0pt}{0pt}{->}{{}0}{black}
+    \drawpath{t2.xcenter}{t2.bottom}{l1.xcenter}{l1.top}{0pt}{0pt}{->}{{}0}{black}
+    \drawpath{t3.xcenter}{t3.bottom}{l2.xcenter}{l2.top}{0pt}{0pt}{->}{{}0}{black}
+    \drawpath{t1.xcenter}{t1.bottom}{r1.xcenter}{l1.top}{0pt}{0pt}{->}{{}0}{black}
+    \drawpath{t2.xcenter}{t2.bottom}{r2.xcenter}{l1.top}{0pt}{0pt}{->}{{}0}{black}
+    \drawpath{t3.xcenter}{t3.bottom}{r2.xcenter}{l2.top}{0pt}{0pt}{->}{{}0}{black}
+\edrawing}
 Thus we may define commutative groups over any category $\C$ with products as the commutative monoids whose shear map is an isomorphism.
 
-\centerline{\setfontandscale{bf}{20pt}\color{red}The plot was lost here}
+The forgetful functor $\CMon(\C)\to\C$ which maps $M$ to $\ul M=M(*)$ is a conservative functor: a morphism of monoids is an isomorphism
+iff the underlying morphism in $\C$ is.
+This is because $M(I)=\ul M^I$ and then $f\colon M\to N$ factors as $f_I\colon\ul M^I\to\ul N^I$ so that if $\ul f\colon\ul M\to\ul N$
+is an isomorphism so too is $f_I=\ul f^I$.
+So $M\in\CMon(\C)$ being a commutative group is really a condition on the underlying space.
 
-\bthrm
+We can say more than this when $\C=\Sps$.
+The functors $\pi_n\colon\Sps_*\to\Set$ (or to $\Group$ for $n\geq1$) preserve products, so they form functors
+$$ \pi_n\colon\CMon(\Sps_*)\to\CMon(\Set),\qquad M\mapsto \pi_n(\ul M), $$
+and we note that $\CMon(\Sps_*)=\CMon(\Sps)$ because any monoid is pointed by its unit.
 
-    A commutative monoid $M\in\CMon(\Sps)$ is a commutative group iff $\pi_0(M)$ is a commutative group.
+\blemm[name={grpiffpi0}]
 
-\ethrm
+    A commutative monoid $M\in\CMon(\Sps)$ is a commutative group iff $\pi_0(\ul M)\in\CMon(\Set)$ is a commutative group.
+
+\elemm
 
 \bproof
 
-    Note that $\CMon(\Sps)=\CMon(\Sps_*)$ because a commutative monoid is pointed by its unit.
-    Now consider the functors $\CMon(\Sps_*)\xtos{\pi_n}\CMon(\Set)$ given by composing with the $n$th homotopy group.
-    If $\pi_0(M)=*$ then
-    \TODO{What}
+    Recall that if $X\in\Top$ is an h-space then $\pi_0X$ is a group under $[x]\cdot[y]=[xy]$ where $[x]\in\pi_0X$ is $x\in X$'s
+    connected component.
+    Furthermore $\pi_nX$ is also a group $n\geq1$, and by Eckmann-Hilton it is Abelian and its product is given by
+    $$ \gamma,\gamma'\in S^n\to X\mapsto (t\mapsto\gamma(t)\gamma'(t)) . $$
 
+    Now if $M\in\CMon(\Sps_*)$ is a commutative group, then so too is $\ul M\in\Sps$ and thus so is $\pi_0(\ul M)$.
+    Conversely we want to show that if $\pi_0(\ul M)$ is a group, then the shear map $M\times M\to M\times M$ is an isomorphism.
+    Because $M\mapsto\ul M$ is conservative, we want to show that the shear map $\ul M\times\ul M\to\ul M\times\ul M$ is a homotopy
+    equivalence.
+    By Whitehead, it is sufficient to replace $\ul M$ with $\pi_n\ul M$.
+    For $n\geq1$ this is clear because $\pi_n\ul M$ is an Abelian group whose operation is given by $\ul M$'s.
+    And for $n=0$ this is what is given.
+    \qed
 
 \eproof
 
-Now consider
+Now consider the following diagram
+{\def\diagcolbuf{2cm}\def\diagrowbuf{1cm}%
 \diagram{
     \CGrp(\Sps)&\CMon(\Sps)\cr
     \CGrp(\Set)&\CMon(\Set)
 }{
-    \diagarrow{from={1,1},to={1,2}}
-}
-Then $\pi_0$ from $\Sps\to\Set$ is the left adjoint of the inclusion $\Set\to\Sps$ and this lifts to the above diagram.
+    \diagarrow{from={2,1},to={1,1}, left cap={(}, x off=-.1cm}
+    \diagarrow{from={2,2},to={1,2}, left cap={(}, x off=-.1cm}
+    \diagarrow{from={1,1},to={2,1}, text={\pi_0}, x off=.1cm, x distance=.25cm}
+    \diagarrow{from={1,2},to={2,2}, text={\pi_0}, x off=.1cm, x distance=.25cm}
+    \diagarrow{from={1,1},to={2,1}, text={\scriptstyle\vdash}, invisible}
+    \diagarrow{from={1,2},to={2,2}, text={\scriptstyle\vdash}, invisible}
+    \diagarrow{from={1,1}, to={1,2}, left cap={(}}
+    \diagarrow{from={2,1}, to={2,2}, left cap={(}}
+    \diagarrow{from={1,2}, to={1,1}, y off=.2cm, text={\bul^\gp}, y distance=.35cm}
+    \diagarrow{from={1,1}, to={1,2}, y distance=.1cm, text={\scriptstyle\perp}, invisible}
+    \diagarrow{from={1,2}, to={1,1}, y off=-.2cm, text={\bul^\times}, y distance=-.35cm}
+    \diagarrow{from={1,1}, to={1,2}, y distance=-.1cm, text={\scriptstyle\perp}, invisible}
+    \diagarrow{from={2,2}, to={2,1}, y off=.2cm, text={\bul^\gp}, y distance=.35cm}
+    \diagarrow{from={2,1}, to={2,2}, y distance=.1cm, text={\scriptstyle\perp}, invisible}
+    \diagarrow{from={2,2}, to={2,1}, y off=-.2cm, text={\bul^\times}, y distance=-.35cm}
+    \diagarrow{from={2,1}, to={2,2}, y distance=-.1cm, text={\scriptstyle\perp}, invisible}
+}}
+It is clear that $\pi_0$ is the left adjoint of the vertical inclusion arrows, as it lifts from being the left adjoint of the
+inclusion $\Set\inj\Sps$.
 Note that $\CGrp(\Set)\inj\CMon(\Set)$ has both a left and right adjoint: one given by group completion and the other by
 taking units.
 We have group completion $\CMon(\Sps)\to\CGrp(\Sps)$, and we can also take units and in the above diagram we see that it is a left
@@ -211,8 +280,7 @@ adjoint.
 Thus
 $$ \pi_0(M^\gp) = (\pi_0M)^\gp . $$
 
-Let $\bS$ be the group completion of $\bM$.
-Thus
+Let $\bS$ be the group completion of $\bM$, then
 $$ \pi_0(\bS) = (\pi_0\bM)^\gp = \bZ^\gp = \bZ . $$
 
 \bexam
@@ -227,65 +295,135 @@ $$ \pi_0(\bS) = (\pi_0\bM)^\gp = \bZ^\gp = \bZ . $$
     the {\emphcolor K-theory of $R$} and is denoted $K(R)$.
 
     If $R=k$ is a field, then $\Proj^\fg_k$ are just finitely generated vector spaces.
-    \tent{This is the group completion of $\bigcup_n\B\GL_n(k)$ and so its $\pi_0$ is the group completion of $\bN$, which is $\bZ$.}
+    And the groupoid $(\Vec^\fg_k)^\simeq$ has objects $n\in\bN$ and its automorphism groups are just $\GL_n(k)$.
+    Thus it is just $(Vec^\fg_k)^\simeq=\bigcup_n\B\GL_n(k)$, whose $\pi_0$ is $\bN$, and thus $\pi_0(K(k))=\bZ$.
 
 \eexam
 
-\btent
-
-    Working in $\CGrp(\Sps)$, if $f\colon B\to C$ is a morphism, then consider the kernel of its kernel.
-    This is just the pullback of the pullback
-    \diagram{
-        \Omega C&K&0\cr
-        0&B&C
-    }{
-        \diagarrow{from={1,1},to={1,2}}
-    }
-    which is the loop space of $C$, not zero.
-
-    Now consider cokernels, so we have
-    \diagram{
-        A&B&0\cr
-        0&B/A&\Sigma A\note{\Sigma A?}
-    }{
-        \diagarrow{from={1,1},to={1,2}}
-    }
-    The pushout in an $\infty$-category is the simplicial colimit of the simplicial map which maps $[n]\in\Delta$ to $B\amalg A^n\amalg C$.
-    The degeneracy maps $B\amalg A^n\amalg C\to$\note{Two-sided bar construction}
-
-    If have group $G$, then can consider simplicial map $n\mapsto G^n$.
-    The degeneracy/face maps are projections/diagonals.
-    Then we can quotient by $G$, and projections becomes products and diagonals become inserting the unit.
-    This gives the bar diagram.
-
-    This is a sifted colimit so we may compute it in the underlying spaces.
-    Then the diagram $G^\bul$ computes $\E G$, $G^\bul/G$ computes $\B G$.
-    The fiber of $\E G\to\B G$ is $G$.
+\bdefn
 
     Let $\C$ be a pointed category.
-    Consider the functor pushing out $\catspan 0A0$, which is called {\emphcolor suspension}.
-    And there is the {\emphcolor loop} which is the pullback $0\to A\ot0$.
-    These then form an adjunction $\Sigma\dashv\Omega$ so there is a unit $A\to\Omega\Sigma A$.
-    Then when $\C=\CGrp(\Sps)$ then we claim this unit is an isomorphism.
+    We define the {\emphcolor loop} and {\emphcolor suspension} endofunctors to be the pullback and pushouts (respectively)
 
-    Now $\CGrp(\Sps)\xtos{\pi_0}\CGrp(\Set)$ preserves colimits and thus $\pi_0(\Sigma_{\CGrp(\Sps)}M)=\Sigma_{\CGrp(\Set)}\pi_0(M)=0$
-    because suspension in $\Ab$ is zero.
+    \centerline{\commsqed{\Omega X&0\cr0&X}{}{}{}{}\hfil\commsqed{X&0\cr0&\Sigma X}{}{}{}{}}
 
-    We can see that for all $n\geq0$, $\CGrp(\Sps)_{\geq n+1}\xtos{\Omega}\CGrp(\Sps)_{\geq n}\xtos{\Sigma}\CGrp(\Sps)_{\geq n+1}$ forms an equivalence.
-    Here $\CGrp(\Sps)_{\geq n}$ are those whose homotopy groups of levels $<n$ are trivial.
+\edefn
 
-\etent
+\bremark
 
-Consider $\CGrp(\Sps)\to\Sp$ which maps $M$ to the spectrum $\bX$ where $X_0=M(*)$ and $X_n=\Sigma^n M(*)$, and $X_{-n}=\Omega^n M(*)$.
-Now $X_n$ is $n$-connected, so this lands in $\Sp_{\geq0}$, i.e.\ spectra whose negative homotopy groups are trivial.
-We claim that this functor is an equivalence into $\Sp_{\geq0}$.
+    In an ordinary category, these are just $0$.
+    Thus these definitions only make sense as homotopy/$\infty$ (co)limits.
 
-We will construct two arrows
-$$ \CGrp(\Sps) \isofrom \CGrp(\Sp_{\geq0}) \isoto \Sp_{\geq0} $$
-which are both equivalences.
-Now $\Sp_{\geq0}$ is semi-additive\note{why, something about $X=\Omega X[1]$}.
+\eremark
 
-Now $\Sp_{\geq0}$ is the limit of $\Sps_{\geq n}$ where $\Sps_{\geq n}\xtos\Omega\Sps_{\geq n+1}$.
-Thus $\CGrp(\Sp_{\geq0})=\CGrp(\lim_n\Sps_{\geq n})=\lim_n\CGrp(\Sps_{\geq n})$ because $\Omega$ preserves products.
-But $\CGrp\Omega$ is an isomorphism so this is just $\CGrp(\Sps_{\geq0})=\CGrp\Sps$.
+\bremark
+
+    Because (co)limits in $\Sps_*$ coincide with homotopy (co)limits, loop and suspension in $\Sps$ coincide with the usual loop and suspension.
+    For instance for $X\in\Sps$,
+    $$ \Omega X = *\times_X* = *\times_XX^{[0,1]}\times_X* = \Map_*(S^1,X) . $$
+
+\eremark
+
+\bdefn
+
+    Let $X_\bul\colon\Delta^\op\to\C$ be a simplicial object in an $\infty$-category.
+    Then its {\emphcolor geometric realization} is just its $\infty$-colimit, $\abs{X_\bul}=\colim_{\Delta^\op}X_\bul$.
+
+\edefn
+
+In an $\infty$-category $\C$, the pushout of a span $\catspan BAC$ may be computed as the geometric realization of the simplicial object
+$$ X_n = B\amalg A^{\amalg n}\amalg C , $$
+the face maps $d_i\colon X_n\to X_{n-1}$ map $B$ to $B$ and $C$ to $C$, and $d_0$ maps the leftmost $A$ to $B$ (all the other $A$s are mapped
+by the identity), $d_n$ maps the rightmost $A$ to $C$, and $d_i$ collapses $A_{i-1}\amalg A_i\to A_{i-1}$.
+The degeneracy maps are obtained by inserting a copy of $A$.
+
+We can now use this to compute $\Sigma A$ for $A\in\CGrp(\Sps)$, which is the pushout of $\catspan0A0$.
+Because $\CGrp(\Sps)\inj\CMon(\Sps)$ has left and right adjoints, it has biproducts.
+Thus $X_n$ above is just
+$$ X_n = *\oplus A^{\oplus n}\oplus* \cong A^{\oplus n} . $$
+The fold map $A\amalg A\to A$ corresponds to addition $A\oplus A\to A$, and thus $X_n$ is just the usual bar construction $\B_\bul(*,A,*)$.
+Thus
+$$ \Sigma A = \abs{\B_\bul A} . $$
+Now consider $\sE_\bul(A)=\B(A,A,*)$, which has $\sE_nA=A^{n+1}$.
+There is a natural map $\sE_\bul(A)\to\B_\bul(A)$ which then gives $\abs{\sE_\bul(A)}\to\abs{\B_\bul(A)}=\Sigma A$.
+
+Now $\sE(A)$ is contractible, and because $A$ is a group we have a pullback square
+\commsq{A&\sE(A)\cr*&\B(A)}{}{}{}{}
+Because $\sE(A)$ is contractible, this pullback literally computes $\Omega\B(A)=\Omega\Sigma(A)$.
+Thus for $A\in\CGrp(\Sps)$, the unit $A\isoto\Omega\Sigma A$ is an isomorphism.
+This means that $\Sigma$ is fully faithful.
+
+Notice that because suspension in an ordinary category is zero,
+$$ \pi_0(\Sigma A) = \Sigma\pi_0(A) = 0 . $$
+And in general if $\pi_k(A)=0$ then
+$$ \pi_{k+1}(\Sigma A) = \pi_k(\Omega\Sigma A) = \pi_k(A) = 0 , $$
+so that if $A$ is $k$-connected, then $\Sigma A$ is $(k+1)$-connected.
+
+\blemm
+
+    For all $k\geq0$, there is an equivalence of categories
+    $$ \CGrp(\Sps)_{\geq k}\xtof\Sigma\Omega\CGrp(\Sps)_{\geq k+1} $$
+
+\elemm
+
+\bproof
+
+    We show that the counit $\Sigma\Omega A\to A$ is an isomorphism when $A$ is connected.
+    We just need to show that it induces an isomorphism on $\pi_k$s for all $k\geq0$.
+    For $k=0$ this is because as we showed, $\pi_0\Sigma=0$ always.
+    And for $k\geq1$ then
+    $$ \pi_k(\Sigma\Omega A) = \pi_{k-1}(\Omega\Sigma\Omega A) = \pi_{k-1}(\Omega A) = \pi_kA . $$
+    \qed
+
+\eproof
+
+Now again we use the fact that $A\cong\Omega\Sigma A$ when $A$ is a group to define a functor
+$$ \CGrp(\Sps) \to \Spc,\qquad A\mapsto \bX , $$
+where
+$$ \eqalign{
+    \bX_0 &= A(*)\cr
+    \bX_n &= (\Sigma^2A)(*)\cr
+    \bX_{-n} &= (\Omega^nA)(*).
+} $$
+Notice then that $\bX_n\in\Sps_{\geq n}$ for all $n$, and thus the negative homotopy groups of $\bX$ are trivial.
+So this forms a functor to the category of {\emphcolor connective spectra}, i.e.\ those whose negative homotopy groups are trivial:
+$$ \CGrp(\Sps) \to \Spc_{\geq0} . $$
+We claim that this is an equivalence.
+
+\bthrm
+
+    There is an equivalence $\CGrp(\Sps)\isoto\Spc_{\geq0}$.
+
+\ethrm
+
+\bproof
+
+    Firstly we claim that $\Spc_{\geq0}$ is semi-additive.
+    Indeed, if $\bX$ is a spectrum then $\bX\cong\Omega(\bX[1])$.
+    Here $\bX[1]$ shifts the spectrum: $\bX[1]_n=\bX_{n+1}$, and $\Omega\bX$ is taken pointwise.
+    Clearly $\Omega\bX=\bX[-1]$ so that $\bX\cong\Omega(\bX[1])$.
+    Thus every spectrum is a spectrum of loop spaces, and so there is a natural multiplication map $\bX\times\bX\to\bX$
+    (taken as loop concatenation).
+    Thus by \refmath[lemma]{multsemiadd}, $\Spc_{\geq0}$ is semi-additive, and so by \refmath[lemma]{semiaddequivcmon}
+    the $\CMon(\Spc_{\geq0})\to\Spc_{\geq0}$ is an equivalence.
+    As we showed that spectra have group structure, and being a group is a property of the underlying space, this means that
+    $\CMon(\Spc_{\geq0})=\CGrp(\Spc_{\geq0})\cong\Spc_{\geq0}$.
+
+    Now consider the sequence
+    $$ \cdots\to\Sps_{\geq n+1}\xtos\Omega\Sps_{\geq n}\to\cdots\to\Sps_{\geq1}\xtos\Omega\Sps . $$
+    The limit of this sequence is clearly $\Spc_{\geq0}$.
+    Now consider
+    $$ \CMon(\Spc_{\geq0}) = \Fun^\times(\Span(\Fin),\lim_n\Sps_{\geq n}) \cong \lim_n\Fun^\times(\Span(\Fin),\Sps_{\geq n}) = \lim_n\CMon(\Sps_{\geq n}) , $$
+    where the isomorphism is because the maps in the limit $\lim\Spc_{\geq n}$ preserve limits.
+    We further see that $\CGrp(\Spc_{\geq0})=\lim_n\CGrp(\Spc_{\geq n})$ because $\Omega$ preserves the shear map.
+
+    But in the limit sequence
+    $$ \cdots\to\CGrp\Sps_{\geq n+1}\xtos\Omega\CGrp\Sps_{\geq n}\to\cdots\to\CGrp\Sps_{\geq1}\xtos\Omega\CGrp\Sps , $$
+    the functors $\Omega$ are equivalences, by the previous lemma.
+    Thus
+    $$ \CGrp(\Spc_{\geq0}) = \lim_n\CGrp(\Sps_{\geq n}) = \CGrp(\Sps) , $$
+    giving us the desired equivalence $\Spc_{\geq0}\cong\CGrp(\Sps)$.
+    \qed
+
+\eproof
 

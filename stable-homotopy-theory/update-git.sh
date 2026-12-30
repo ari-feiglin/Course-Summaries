@@ -5,7 +5,7 @@ if [[ -n $* ]]; then
     git_message="$*"
 fi
 
-ignore="*.txt"
+ignore="*.txt temp.tex"
 get="*.tex stable-homotopy-theory.pdf *.sh"
 
 get_args() {
